@@ -183,6 +183,12 @@ Artefacts : `prizoop_cw.g3a` (Math+) et `prizoop_cg.g3a` (Graph 90+E).
 6. **Budget** : `PlusOS.g3a` ≤ 1,5 Mo **aussi pour la RAM** (le binaire est copié en RAM, il réduit le tas d'autant).
 7. **Licence** : GPL-3.0 ; s'inspirer de CGDoom (GPL-2.0) sans copier son code ; ne pas redistribuer `mpm.bin`.
 
+## 10 bis. Réponses du propriétaire (30/11/2026)
+
+- **OS de la calculatrice : 02.00.xxxx**. C'est la meilleure cible : MPM 1.1 public + gint.
+- **MPM : pas encore installé.** Il faut l'installer avant le premier test `.g3a` (fin de phase 2). Installeur Windows, lien Planète Casio. **Ne pas mettre à jour l'OS Casio** : on perdrait la compatibilité 02.00.
+- **PC : Windows seul** (pas de WSL2). Les `.g3a` seront compilés par la **CI GitHub (Ubuntu)**, ou en local via Docker/WSL2 si on les installe. La version PC (SDL2) doit compiler nativement sous Windows (MSYS2/MinGW ou MSVC).
+
 ## 11. Questions ouvertes (à vérifier plus tard)
 
 - Méthode fiable pour détecter le mode examen depuis un add-in.

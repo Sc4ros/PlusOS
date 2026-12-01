@@ -339,3 +339,13 @@ void plus_textf(int x, int y, plus_color_t fg, char const *fmt, ...)
     va_end(args);
     plus_text(x, y, fg, buf);
 }
+
+uint32_t plus_utf8_next(char const **s)
+{
+    return utf8_next(s);
+}
+
+bool plus_font_has(uint32_t code)
+{
+    return font_has_glyph(code);
+}

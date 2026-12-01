@@ -1,6 +1,8 @@
 // Lanceur PlusOS : pile d'écrans, boucle principale et démarrage.
 #include "lc.h"
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 #define STACK_MAX 8
 
@@ -17,6 +19,69 @@ static uint32_t dev_refresh = 0;
 
 plus_save_status_t lc_save_status = PLUS_SAVE_NEW;
 
+/* --- Transitions : le nouvel écran glisse sur l'ancien --- */
+
+#define TRANS_MS 160
+
+static plus_color_t *snapshot;     /* image d'avant (allouée au premier usage) */
+static int trans_dir;              /* +1 : ouverture, -1 : retour, 0 : aucune */
+static uint32_t trans_start;
+static bool no_transition;         /* pendant launcher_init */
+
+/* Les boîtes de dialogue et l'animation de démarrage ne glissent pas. */
+static bool overlay(lc_screen_t const *s)
+{
+    return s == &screen_message || s == &screen_confirm || s == &screen_boot;
+}
+
+static void begin_transition(int dir)
+{
+    if(no_transition || !settings.boot_anim) return;
+    if(!snapshot) {
+        snapshot = malloc(sizeof(plus_color_t) * PLUS_W * PLUS_H);
+        if(!snapshot) { no_transition = true; return; }   /* pas de mémoire : tant pis */
+    }
+    memcpy(snapshot, plus_gfx_framebuffer(), sizeof(plus_color_t) * PLUS_W * PLUS_H);
+    trans_dir = dir;
+    trans_start = plus_time_ms();
+}
+
+/* Compose l'image : nouvel écran (déjà dessiné) et ancien, décalés. */
+static void compose_transition(uint32_t now)
+{
+    uint32_t t = now - trans_start;
+    if(t >= TRANS_MS) { trans_dir = 0; return; }
+    int p = (int)(t * 256 / TRANS_MS), q = 256 - p;
+    int e = 256 - q * q / 256 * q / 256;      /* ralentit à l'arrivée */
+    int off = PLUS_W * (256 - e) / 256;
+    if(off <= 0) return;
+
+    plus_color_t *fb = plus_gfx_framebuffer();
+    size_t px = sizeof(plus_color_t);
+    for(int y = 0; y < PLUS_H; y++) {
+        plus_color_t *row = fb + y * PLUS_W, *old = snapshot + y * PLUS_W;
+        if(trans_dir > 0) {
+            /* Ouverture : le nouvel écran arrive par la droite. */
+            memmove(row + off, row, (size_t)(PLUS_W - off) * px);
+            memcpy(row, old + (PLUS_W - off), (size_t)off * px);
+        }
+        else {
+            /* Retour : l'écran précédent revient par la gauche. */
+            memmove(row, row + off, (size_t)(PLUS_W - off) * px);
+            memcpy(row + (PLUS_W - off), old, (size_t)off * px);
+        }
+    }
+    /* Ombre au bord de l'écran qui arrive */
+    int edge = trans_dir > 0 ? off : PLUS_W - off - 1;
+    plus_gfx_vline(edge, 0, PLUS_H - 1, PLUS_RGB(0, 0, 0));
+}
+
+void nav_settle(void)
+{
+    trans_dir = 0;
+    dirty = true;
+}
+
 /* --- Pile d'écrans --- */
 
 static void leave_top(void)
@@ -30,6 +95,7 @@ void nav_push(lc_screen_t const *s)
         plus_log("Pile d'écrans pleine");
         return;
     }
+    if(depth > 0 && !overlay(s)) begin_transition(+1);
     stack[depth++] = s;
     if(s->enter) s->enter();
     dirty = true;
@@ -38,6 +104,7 @@ void nav_push(lc_screen_t const *s)
 void nav_pop(void)
 {
     if(depth <= 1) return;   /* l'accueil reste toujours en bas */
+    if(!overlay(stack[depth - 1])) begin_transition(-1);
     leave_top();
     depth--;
     dirty = true;
@@ -46,6 +113,7 @@ void nav_pop(void)
 void nav_replace(lc_screen_t const *s)
 {
     if(depth == 0) { nav_push(s); return; }
+    if(!overlay(s)) begin_transition(+1);
     leave_top();
     stack[depth - 1] = s;
     if(s->enter) s->enter();
@@ -54,6 +122,7 @@ void nav_replace(lc_screen_t const *s)
 
 void nav_home(void)
 {
+    if(depth > 1 && !overlay(stack[depth - 1])) begin_transition(-1);
     while(depth > 1) {
         leave_top();
         depth--;
@@ -130,6 +199,8 @@ void lc_bar(char const *title)
 void launcher_init(bool safe_boot)
 {
     depth = 0;
+    trans_dir = 0;
+    no_transition = true;   /* rien à faire glisser pendant le démarrage */
     quit = false;
     dirty = true;
     last_minute = -1;
@@ -197,6 +268,7 @@ void launcher_init(bool safe_boot)
     }
 
     if(settings.boot_anim) nav_push(&screen_boot);
+    no_transition = false;
 }
 
 void launcher_event(plus_event_t const *ev)
@@ -253,6 +325,10 @@ bool launcher_frame(void)
     draw_index = depth - 1;
     top->draw();
     draw_index = -1;
+    if(trans_dir) {
+        compose_transition(now);
+        dirty = true;   /* image suivante de la transition */
+    }
     plus_gfx_present();
     fps_frames++;
     return true;

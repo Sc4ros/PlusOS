@@ -94,7 +94,7 @@ static void test_categories(void)
 
     lc_app_t const *apps[16];
     CHECK_EQ(catalog_list(CAT_GAMES, apps, 16), 12);
-    CHECK_EQ(catalog_list(CAT_COURSES, apps, 16), 0);
+    CHECK_EQ(catalog_list(CAT_COURSES, apps, 16), lc_course_count);
     CHECK_EQ(catalog_list(CAT_SETTINGS, apps, 16), 5);
     CHECK_EQ(catalog_list(CAT_SETTINGS, apps, 2), 2);   /* tableau trop petit */
 }

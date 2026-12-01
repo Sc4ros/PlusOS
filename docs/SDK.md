@@ -77,7 +77,8 @@ La police bitmap est un dessin original fait pour PlusOS (`sdk/src/font.c`). Cha
 
 - l'ASCII ;
 - les accents du français : `àâçéèêëîïôùû ÀÇÉÈ` ;
-- les symboles `« » ° ² × ÷ π θ √ ← ↑ → ↓`.
+- les symboles `« » ° ² ± · × ÷ √ ← ↑ → ↓ ⇒ ⇔` ;
+- pour les maths : `π θ α β λ μ σ Δ Ω ≤ ≥ ≠ ≈ ∞ ∑ ∫ ∈ ∪ ∩ ℝ ℕ`.
 
 Un caractère absent s'affiche `?`. Un test vérifie que toutes les chaînes traduites n'utilisent que des caractères de la police.
 

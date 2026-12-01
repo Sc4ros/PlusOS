@@ -14,10 +14,13 @@ set(GAMES_DIR ${LAUNCHER_DIR}/../games)
 set(LAUNCHER_CORE_SOURCES
   ${LAUNCHER_DIR}/src/catalog.c
   ${LAUNCHER_DIR}/src/config.c
+  ${LAUNCHER_DIR}/src/courses.c
+  ${LAUNCHER_DIR}/src/courses_data.c
   ${LAUNCHER_DIR}/src/extras.c
   ${LAUNCHER_DIR}/src/gameshell.c
   ${LAUNCHER_DIR}/src/home.c
   ${LAUNCHER_DIR}/src/nav.c
+  ${LAUNCHER_DIR}/src/pmd.c
   ${LAUNCHER_DIR}/src/screens.c
   ${LAUNCHER_DIR}/src/themes.c
   ${DEMO_DIR}/scene.c

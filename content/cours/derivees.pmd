@@ -1,0 +1,40 @@
+@ordre: 1
+@sujet: maths
+# Dérivées
+
+## Nombre dérivé
+La fonction $f$ est **dérivable** en $a$ si le taux d'accroissement $\frac{f(a+h)-f(a)}{h}$ a une limite finie quand $h$ tend vers 0. Cette limite est le **nombre dérivé** $f'(a)$.
+
+> La tangente à la courbe de $f$ au point d'abscisse $a$ a pour équation :
+> $y = f'(a)(x - a) + f(a)$
+
+## Dérivées usuelles
+- $(k)' = 0$ pour une constante $k$
+- $(x^{n})' = nx^{n-1}$ pour $n \in \N$, $n \geq 1$
+- $(\frac{1}{x})' = -\frac{1}{x^{2}}$ pour $x \neq 0$
+- $(\sqrt{x})' = \frac{1}{2\sqrt{x}}$ pour $x > 0$
+- $(e^{x})' = e^{x}$
+- $(ln\ x)' = \frac{1}{x}$ pour $x > 0$
+- $(cos\ x)' = -sin\ x$ et $(sin\ x)' = cos\ x$
+
+## Opérations
+Pour $u$ et $v$ deux fonctions dérivables :
+- $(u + v)' = u' + v'$ et $(ku)' = ku'$
+- $(uv)' = u'v + uv'$
+- $(\frac{u}{v})' = \frac{u'v - uv'}{v^{2}}$ là où $v \neq 0$
+- $(u^{n})' = nu'u^{n-1}$
+- $(e^{u})' = u'e^{u}$
+- $(\sqrt{u})' = \frac{u'}{2\sqrt{u}}$ là où $u > 0$
+
+## Variations
+> Si $f'(x) > 0$ sur un intervalle $I$, alors $f$ est strictement croissante sur $I$.
+> Si $f'(x) < 0$ sur $I$, alors $f$ est strictement décroissante sur $I$.
+
+Si $f'$ s'annule en $a$ en changeant de signe, alors $f$ admet un **extremum local** en $a$.
+
+## Exemple
+Soit $f(x) = x^{3} - 3x$ sur $\R$.
+$$f'(x) = 3x^{2} - 3 = 3(x - 1)(x + 1)$$
+- $f'(x) > 0$ si $x < -1$ ou $x > 1$ : $f$ est croissante.
+- $f'(x) < 0$ si $-1 < x < 1$ : $f$ est décroissante.
+Donc $f$ a un maximum local $f(-1) = 2$ et un minimum local $f(1) = -2$.

@@ -90,6 +90,8 @@ static void slide_to(int index, bool animate)
 void lc_settle(void)
 {
     slide.on = false;
+    lc_course_settle();
+    nav_settle();
 }
 
 static bool home_tick(uint32_t now)
@@ -270,7 +272,8 @@ static void home_draw(void)
     if(n > 0) {
         /* Cadre de sélection (éventuellement en train de glisser). */
         int hx, hy;
-        if(slide.tx == 0 && slide.ty == 0) tile_pos(s, &slide.tx, &slide.ty);
+        /* Hors animation, le cadre suit toujours la sélection réelle. */
+        if(!slide.on) tile_pos(s, &slide.tx, &slide.ty);
         slide_pos(plus_time_ms(), &hx, &hy);
         plus_gfx_fill_round_rect(hx, hy, TILE_W, TILE_H, 7, t->panel_sel);
         plus_gfx_round_rect(hx, hy, TILE_W, TILE_H, 7, t->accent);

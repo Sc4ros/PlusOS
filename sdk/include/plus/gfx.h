@@ -128,6 +128,10 @@ void plus_textf(int x, int y, plus_color_t fg, char const *fmt, ...)
 int plus_text_width(char const *str);
 /* Nombre de caractères (et non d'octets) d'une chaîne UTF-8. */
 int plus_utf8_length(char const *str);
+/* Lit un caractère UTF-8 et avance *s. */
+uint32_t plus_utf8_next(char const **s);
+/* true si la police a un dessin pour ce caractère. */
+bool plus_font_has(uint32_t code);
 
 #ifdef __cplusplus
 }

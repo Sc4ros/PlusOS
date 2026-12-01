@@ -20,11 +20,19 @@ Aucun écran n'utilise F1 à F6. La barre du haut affiche l'heure (RTC). La batt
 
 Snake, 2048, Blocs, Casse-briques, Démineur, Aligne 4, Morpion, Raquettes, Envol, Sudoku et Mémoire (voir [games/README.md](../games/README.md)), plus la démo du SDK. Chaque jeu a un écran titre avec le record, une pause (BACK) et un écran de fin de partie. Le record est gardé dans `PLUSOS.SAV`.
 
+### Cours
+
+Les fiches de cours (Dérivées, Suites, Probabilités, Lois de Newton) s'ouvrent dans un lecteur : défilement doux, sections, sommaire et position gardée. Voir [COURS.md](COURS.md).
+
+### Transitions
+
+Un écran qui s'ouvre glisse depuis la droite, et revient par la gauche quand on le ferme. Les boîtes de dialogue apparaissent sur place, sur un fond assombri. Le réglage « Animations » coupe les transitions et l'animation de démarrage.
+
 ### Réglages
 
 - **Langue** : français ou anglais.
 - **Thème** : Clair, Sombre, Rétro. Deux thèmes cachés (Néon, Papier) se débloquent dans le menu secret.
-- **Animation** : animation de démarrage (0,7 s, une touche la passe).
+- **Animations** : animation de démarrage (0,9 s, une touche la passe) et transitions entre écrans.
 - **Code** : saisir le code secret.
 - **Sauvegardes** : état de `PLUSOS.SAV` et liste des sections. OK sur une section propose de l'effacer, **elle seule**, après confirmation.
 

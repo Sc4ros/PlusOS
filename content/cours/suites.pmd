@@ -1,0 +1,41 @@
+@ordre: 2
+@sujet: maths
+# Suites
+
+## Définitions
+Une suite $(u_{n})$ associe à chaque entier naturel $n$ un nombre réel $u_{n}$.
+- **Forme explicite** : $u_{n} = f(n)$, par exemple $u_{n} = n^{2} + 1$.
+- **Forme récurrente** : on donne $u_{0}$ et une relation $u_{n+1} = f(u_{n})$.
+
+## Suites arithmétiques
+> On passe d'un terme au suivant en ajoutant la raison $r$ :
+> $u_{n+1} = u_{n} + r$ et $u_{n} = u_{0} + nr$
+
+Somme des premiers entiers :
+$$1 + 2 + ... + n = \frac{n(n + 1)}{2}$$
+
+## Suites géométriques
+> On passe d'un terme au suivant en multipliant par la raison $q$ :
+> $u_{n+1} = q \times u_{n}$ et $u_{n} = u_{0} \times q^{n}$
+
+Pour $q \neq 1$ :
+$$1 + q + q^{2} + ... + q^{n} = \frac{1 - q^{n+1}}{1 - q}$$
+
+## Sens de variation
+- Si $u_{n+1} - u_{n} \geq 0$ pour tout $n$, la suite est **croissante**.
+- Une suite arithmétique est croissante si $r > 0$, décroissante si $r < 0$.
+- Une suite géométrique avec $u_{0} > 0$ est croissante si $q > 1$, décroissante si $0 < q < 1$.
+
+## Limites
+- Si $q > 1$ : $q^{n} \to +\infty$
+- Si $-1 < q < 1$ : $q^{n} \to 0$
+- Si $q \leq -1$ : la suite $(q^{n})$ n'a pas de limite.
+
+> Toute suite croissante et majorée converge.
+> Toute suite décroissante et minorée converge.
+
+## Raisonnement par récurrence
+Pour montrer qu'une propriété $P(n)$ est vraie pour tout $n \geq n_{0}$ :
+- **Initialisation** : on vérifie que $P(n_{0})$ est vraie.
+- **Hérédité** : on suppose $P(n)$ vraie pour un $n \geq n_{0}$, et on montre $P(n + 1)$.
+Conclusion : $P(n)$ est vraie pour tout $n \geq n_{0}$.

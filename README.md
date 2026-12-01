@@ -41,6 +41,19 @@ Chaque jeu a :
 
 Les graphismes, les couleurs et les noms sont originaux. Quand un jeu reprend un genre connu, il n'en reprend ni le nom ni l'apparence.
 
+### Cours
+
+| | | |
+|---|---|---|
+| ![Onglet Cours](docs/img/cours.png) | ![Fiche Dérivées](docs/img/cours_derivees.png) | ![Fiche Probabilités](docs/img/cours_probabilites.png) |
+| L'onglet Cours et ta progression | Fractions, racines et exposants bien dessinés | Encadrés « À retenir », loi binomiale |
+
+Fiches de lycée : **Dérivées**, **Suites**, **Probabilités** et **Lois de Newton** (physique).
+
+- Le défilement est doux, ← → passe d'une section à l'autre et OK ouvre le sommaire.
+- La position de lecture est gardée pour chaque fiche.
+- Tu peux écrire tes propres fiches dans un Markdown simplifié avec des formules façon LaTeX : voir [docs/COURS.md](docs/COURS.md).
+
 ### Le lanceur
 
 | | | |
@@ -51,7 +64,7 @@ Les graphismes, les couleurs et les noms sont originaux. Quand un jeu reprend un
 - **Navigation** : les flèches, OK pour ouvrir, TAB ◀ ▶ pour changer de catégorie, HOME pour quitter. Aucune touche F1 à F6 n'est nécessaire.
 - **Thèmes** : Clair, Sombre et Rétro, plus deux thèmes cachés.
 - **Français et anglais.**
-- **Animation de démarrage** de moins d'une seconde. Elle se désactive dans les réglages, et une touche la passe.
+- **Animations** : démarrage en moins d'une seconde, sélection qui glisse d'une tuile à l'autre, écrans qui glissent quand on les ouvre. Elles se désactivent dans les réglages (« Animations »).
 - **Menu secret** : tape ↑ ↑ ↓ ↓ ← → ← → OK sur l'accueil. Il contient :
   - un mode développeur (images par seconde, mémoire) ;
   - le journal ;
@@ -135,7 +148,8 @@ python tools/make_screenshots.py build-pc/tools/shots/plus_shots
 - [x] Lanceur : accueil, réglages, thèmes, menu secret, démarrage sûr, sortie d'urgence
 - [x] 11 jeux : Snake, 2048, Blocs, Casse-briques, Démineur, Aligne 4, Morpion, Raquettes, Envol, Sudoku, Mémoire
 - [ ] Encore des jeux : tir spatial, Sokoban, Solitaire
-- [ ] Cours : fiches de maths et de physique, avec formules
+- [x] Cours : fiches de maths et de physique, avec formules
+- [ ] Plus de fiches, et lecture de fiches copiées sur la calculatrice
 - [ ] Outils : explorateur de fichiers, chronomètre, convertisseur
 - [ ] PlusOS Lite : une version en Python, sans MPM
 - [ ] Jeux en 3D : labyrinthe, monde en cubes

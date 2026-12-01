@@ -46,6 +46,26 @@ static void frame(int ms)
     fprintf(anim, "%s %d\n", name, ms);
 }
 
+/* Après une action : enregistre les images de l'animation (sélection qui
+   glisse, transition, défilement), puis garde l'image finale hold ms. */
+static void act(int hold)
+{
+    for(int i = 0; i < 10; i++) {
+        plus_headless_advance(30);
+        if(!launcher_frame()) break;
+        char name[32];
+        snprintf(name, sizeof name, "anim_%03d", anim_n++);
+        save(name);
+        fprintf(anim, "%s %d\n", name, 30);
+    }
+    nav_dirty();
+    launcher_frame();
+    char name[32];
+    snprintf(name, sizeof name, "anim_%03d", anim_n++);
+    save(name);
+    fprintf(anim, "%s %d\n", name, hold);
+}
+
 static void shot(char const *name)
 {
     lc_settle();
@@ -95,17 +115,26 @@ int main(int argc, char **argv)
     }
     plus_headless_advance(100);
     launcher_frame();                       /* fin de l'animation : accueil */
-    frame(900);
-    for(int i = 0; i < 3; i++) { key(PLUS_KEY_RIGHT); frame(350); }
-    key(PLUS_KEY_DOWN); frame(350);
-    key(PLUS_KEY_LEFT); frame(500);
-    key(PLUS_KEY_TAB_NEXT); frame(450);
-    key(PLUS_KEY_TAB_NEXT); frame(450);
-    key(PLUS_KEY_TAB_NEXT); frame(700);
-    key(PLUS_KEY_RIGHT); key(PLUS_KEY_OK); frame(700);      /* thème Sombre */
-    key(PLUS_KEY_TAB_NEXT); frame(600);                     /* retour aux Jeux */
-    for(int i = 0; i < 4; i++) { key(PLUS_KEY_LEFT); frame(220); }   /* sur Blocs */
-    key(PLUS_KEY_OK); frame(900);                           /* Blocs : titre */
+    act(900);
+    for(int i = 0; i < 3; i++) { key(PLUS_KEY_RIGHT); act(300); }
+    key(PLUS_KEY_DOWN); act(300);
+    key(PLUS_KEY_TAB_NEXT); act(700);                     /* Cours */
+    key(PLUS_KEY_OK); act(700);                           /* fiche Dérivées */
+    for(int i = 0; i < 5; i++) { key(PLUS_KEY_DOWN); act(150); }
+    key(PLUS_KEY_PAGE_DOWN); act(900);
+    key(PLUS_KEY_OK); act(700);                           /* sommaire */
+    key(PLUS_KEY_DOWN); act(250);
+    key(PLUS_KEY_DOWN); act(400);
+    key(PLUS_KEY_OK); act(900);
+    key(PLUS_KEY_BACK); act(500);                         /* retour */
+    key(PLUS_KEY_TAB_NEXT); act(300);
+    key(PLUS_KEY_TAB_NEXT); act(500);                     /* Réglages */
+    key(PLUS_KEY_RIGHT); act(200);
+    key(PLUS_KEY_OK); act(700);                           /* thème Sombre */
+    key(PLUS_KEY_TAB_NEXT); act(500);                     /* Jeux */
+    for(int i = 0; i < 12; i++) key(PLUS_KEY_LEFT);
+    key(PLUS_KEY_RIGHT); key(PLUS_KEY_RIGHT); act(400);   /* sur Blocs */
+    key(PLUS_KEY_OK); act(900);                           /* Blocs : titre */
     key(PLUS_KEY_OK);
     for(int i = 0; i < 36; i++) {                           /* une partie */
         int piece = i / 6;
@@ -141,6 +170,25 @@ int main(int argc, char **argv)
     lc_open_secret();
     shot("secret");
     nav_home();
+
+    /* Cours : l'onglet, puis deux fiches */
+    settings.last_cat = CAT_COURSES;
+    shot("cours");
+    lc_open_course(0);
+    key(PLUS_KEY_PAGE_DOWN);
+    shot("cours_derivees");
+    nav_home();
+    lc_open_course(2);
+    key(PLUS_KEY_RIGHT);
+    key(PLUS_KEY_RIGHT);
+    key(PLUS_KEY_RIGHT);
+    key(PLUS_KEY_RIGHT);
+    shot("cours_probabilites");
+    nav_home();
+    lc_open_course(3);
+    shot("cours_newton");
+    nav_home();
+    settings.last_cat = CAT_GAMES;
 
     open_game(0);
     shot("snake_title");

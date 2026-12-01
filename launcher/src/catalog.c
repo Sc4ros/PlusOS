@@ -74,7 +74,7 @@ static lc_app_t const apps[] = {
     { "À propos", "About", CAT_TOOLS, ICON_INFO, 0, open_about, NULL, NULL },
     { "Langue", "Language", CAT_SETTINGS, ICON_LANG, 0, toggle_lang, value_lang, NULL },
     { "Thème", "Theme", CAT_SETTINGS, ICON_THEME, 0, next_theme, value_theme, NULL },
-    { "Animation", "Animation", CAT_SETTINGS, ICON_ANIM, 0, toggle_anim, value_anim, NULL },
+    { "Animations", "Animations", CAT_SETTINGS, ICON_ANIM, 0, toggle_anim, value_anim, NULL },
     { "Code", "Code", CAT_SETTINGS, ICON_CODE, 0, open_code, NULL, NULL },
     { "Sauvegardes", "Saves", CAT_SETTINGS, ICON_SAVE, 0, open_saves, NULL, NULL },
 };
@@ -92,6 +92,8 @@ char const *cat_name(int cat)
 
 int catalog_list(int cat, lc_app_t const **out, int max)
 {
+    /* Les fiches de cours viennent de content/cours (courses_data.c). */
+    if(cat == CAT_COURSES) return courses_list(out, max);
     int n = 0;
     for(size_t i = 0; i < sizeof apps / sizeof *apps; i++) {
         lc_app_t const *a = &apps[i];
@@ -342,6 +344,32 @@ void icon_draw(int icon, int cx, int cy, bool selected)
         plus_gfx_fill_rect(x + 12, y + 17, 9, 7, PLUS_RGB(130, 100, 30));
         plus_gfx_fill_rect(x + 2, y + 9, 9, 7, PLUS_RGB(110, 230, 150));
         break;
+    case ICON_COURSE_MATH: {
+        /* Cahier : repère et courbe */
+        plus_gfx_fill_round_rect(x + 3, y, 26, 24, 3, PLUS_WHITE);
+        plus_gfx_round_rect(x + 3, y, 26, 24, 3, PLUS_RGB(60, 110, 200));
+        plus_gfx_hline(x + 6, x + 26, y + 18, PLUS_RGB(140, 150, 170));
+        plus_gfx_vline(x + 9, y + 3, y + 21, PLUS_RGB(140, 150, 170));
+        int px = x + 9, py = y + 17;
+        for(int i = 0; i <= 16; i++) {
+            int qx = x + 9 + i, qy = y + 17 - (i * i) / 20;
+            plus_gfx_line(px, py, qx, qy, PLUS_RGB(230, 80, 90));
+            px = qx; py = qy;
+        }
+        break;
+    }
+    case ICON_COURSE_PHYS: {
+        /* Pomme qui tombe et vecteur poids */
+        plus_gfx_fill_round_rect(x + 3, y, 26, 24, 3, PLUS_WHITE);
+        plus_gfx_round_rect(x + 3, y, 26, 24, 3, PLUS_RGB(60, 110, 200));
+        plus_gfx_fill_circle(x + 13, y + 9, 4, PLUS_RGB(230, 70, 80));
+        plus_gfx_vline(x + 13, y + 3, y + 5, PLUS_RGB(110, 80, 50));
+        plus_gfx_vline(x + 22, y + 5, y + 18, PLUS_RGB(60, 110, 200));
+        plus_gfx_line(x + 19, y + 15, x + 22, y + 19, PLUS_RGB(60, 110, 200));
+        plus_gfx_line(x + 25, y + 15, x + 22, y + 19, PLUS_RGB(60, 110, 200));
+        plus_gfx_hline(x + 6, x + 26, y + 21, PLUS_RGB(110, 170, 90));
+        break;
+    }
     default:
         plus_gfx_rect(x, y, 32, 24, fg);
         break;

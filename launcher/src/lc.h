@@ -38,6 +38,8 @@ int nav_depth(void);
 void nav_dirty(void);
 /* Quitte PlusOS (retour au menu Casio). */
 void nav_quit(void);
+/* Termine la transition en cours (tests, captures). */
+void nav_settle(void);
 
 /* Cœur du lanceur, utilisé par main.c et par les tests. */
 void launcher_init(bool safe_boot);
@@ -125,6 +127,7 @@ enum lc_icon {
     ICON_CODE, ICON_SAVE, ICON_KEYS, ICON_SCREEN,
     ICON_SNAKE, ICON_2048, ICON_BLOCS, ICON_MINES, ICON_MORPION, ICON_ALIGNE4,
     ICON_BRICKS, ICON_PONG, ICON_ENVOL, ICON_SUDOKU, ICON_MEMOIRE,
+    ICON_COURSE_MATH, ICON_COURSE_PHYS,
 };
 
 typedef struct {
@@ -171,6 +174,29 @@ void lc_open_game(plus_game_t const *g);
 int32_t lc_game_best(plus_game_t const *g);
 /* Termine tout de suite les animations de l'interface (tests, captures). */
 void lc_settle(void);
+
+/* --- Cours (courses.c, courses_data.c produit par tools/pmd2c.py) --- */
+
+typedef struct {
+    char const *id;
+    char const *title;
+    uint8_t icon;
+    char const *text;      /* fiche au format .pmd */
+} lc_course_t;
+
+extern lc_course_t const lc_courses[];
+extern int const lc_course_count;
+extern lc_screen_t const screen_course;
+
+#define LC_COURSES_MAX 16
+/* Ouvre la fiche i, à la position où on l'avait laissée. */
+void lc_open_course(int i);
+/* Pourcentage lu de la fiche i (0 à 100), ou -1 si jamais ouverte. */
+int lc_course_progress(int i);
+/* Tuiles de l'onglet Cours. */
+int courses_list(lc_app_t const **out, int max);
+/* Termine le défilement en cours (lc_settle). */
+void lc_course_settle(void);
 
 /* Barre du haut commune : titre, puis l'heure ou les infos développeur. */
 void lc_bar(char const *title);

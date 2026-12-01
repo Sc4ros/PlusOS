@@ -1,0 +1,35 @@
+@ordre: 4
+@sujet: physique
+# Lois de Newton
+
+## Vitesse et accélération
+Le point $M$ se déplace ; on repère sa position par le vecteur $\vec{OM}$.
+- Vitesse : $\vec{v} = \frac{d\vec{OM}}{dt}$, en m/s
+- Accélération : $\vec{a} = \frac{d\vec{v}}{dt}$, en m/s²
+
+## Première loi : principe d'inertie
+> Dans un référentiel galiléen, si les forces qui s'exercent sur un système se compensent ($\sum \vec{F} = \vec{0}$), son centre de masse est immobile ou en mouvement rectiligne uniforme.
+
+## Deuxième loi
+> Dans un référentiel galiléen :
+> $\sum \vec{F} = m \times \vec{a}$
+
+La masse $m$ est en kg, les forces en newtons (N) et l'accélération en m/s².
+
+## Troisième loi : actions réciproques
+Si un corps A exerce sur un corps B la force $\vec{F}_{A/B}$, alors B exerce sur A la force opposée :
+$$\vec{F}_{B/A} = -\vec{F}_{A/B}$$
+
+## Exemple : la chute libre
+Un objet en chute libre n'est soumis qu'à son poids $\vec{P} = m\vec{g}$. La deuxième loi donne $\vec{a} = \vec{g}$ : l'accélération est verticale, vers le bas, et vaut $g \approx 9,8$ m/s².
+
+Lâché sans vitesse initiale, l'objet tombe d'une hauteur :
+$$h = \frac{1}{2} g t^{2}$$
+- après 1 s : $h \approx 4,9$ m
+- après 2 s : $h \approx 19,6$ m
+
+## Énergie
+- Énergie cinétique : $E_{c} = \frac{1}{2} m v^{2}$
+- Énergie potentielle de pesanteur : $E_{p} = mgz$
+
+> Sans frottements, l'énergie mécanique $E_{m} = E_{c} + E_{p}$ se conserve.

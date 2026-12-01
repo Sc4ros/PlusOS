@@ -111,6 +111,10 @@ PlusOS **ne peut pas être lancé en mode examen**, et il ne cherche ni à le co
 
 Avant un examen, copie sur ton ordinateur tes fichiers `.g3a` et `PLUSOS.SAV` : ce que devient la mémoire de stockage après un examen n'est pas encore vérifié sur la Graph Math+.
 
+## PlusOS Lite : sans MPM
+
+Pour qui ne veut pas installer MPM, **PlusOS Lite** tourne dans l'**application Python officielle** de la calculatrice. Il contient Snake, 2048, Morpion, Démineur, Envol et les fiches de cours en texte. On copie simplement des fichiers `.py` : voir [docs/LITE.md](docs/LITE.md) et l'artefact `plusos-lite` de la CI.
+
 ## Installer
 
 Il faut une **Graph Math+ (fx-CG100) avec l'OS 02.00** et un **ordinateur Windows** (pour installer MPM une fois).
@@ -176,7 +180,7 @@ python tools/make_screenshots.py build-pc/tools/shots/plus_shots
 - [x] Cours : fiches de maths et de physique, avec formules
 - [ ] Plus de fiches, et lecture de fiches copiées sur la calculatrice
 - [x] Outils : chronomètre, minuteur, convertisseur, explorateur de fichiers
-- [ ] PlusOS Lite : une version en Python, sans MPM
+- [x] PlusOS Lite : une version en Python, sans MPM
 - [x] Jeux en 3D : labyrinthe (Dédale), monde en cubes (Cubes)
 - [ ] 3D : sauvegarde du monde de Cubes, ennemis dans Dédale
 - [ ] Site web pour choisir ses jeux et télécharger un zip prêt à copier

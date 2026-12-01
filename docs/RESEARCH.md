@@ -214,6 +214,14 @@ Toutes lues dans le fork `cheparukhin/gint`, commit `4562f2a` (le commit épingl
   - **Ce n'est pas un risque de brick** : rien n'est écrit dans la mémoire flash de l'OS, et un plantage se règle avec RESTART.
     https://github.com/cheparukhin/cgdoom-cg100/blob/main/docs/DEVELOPMENT.md
 - **Liste des fichiers** [lu le 01/12/2026, `src/fs/fugue/fugue_dir.c` et `fugue_stat.c`] : `opendir` lit tout le dossier d'un coup (BFile_FindFirst/FindNext) ; `stat` donne la taille (BFile_Ext_Stat). PlusOS fait les deux dans une seule bascule. **Non vérifié** : que `opendir("/")` liste bien la racine `\fls0` sur la Math+.
+- **Application Python de la fx-CG100** [lu le 01/12/2026, manuel Casio v2.20 : page « Python App »] :
+  - MicroPython 1.9.4 ; modules casioplot, matplotlib.pyplot, turtle, math, random ;
+  - scripts de 300 lignes de 255 caractères au plus ; noms de fichiers en ASCII ; fins de ligne CR+LF et indentation de 2 espaces ;
+  - `casioplot` : `show_screen()`, `clear_screen()`, `set_pixel(x, y[, couleur])` avec x de 0 à 383 et y de 0 à 191, `get_pixel(x, y)`, `getkey()`, `draw_string(x, y, s[, couleur[, taille]])` (tailles small, medium, large ; texte ASCII) ;
+  - couleurs en triplets RVB de 0 à 255 ; un dessin hors de l'écran est ignoré, sans erreur ;
+  - un script en importe un autre avec `from fichier import *`.
+  - **Non dit** dans le manuel : si `getkey()` bloque ou rend 0 sans appui (le tableau des codes est une image). `python/lite/diag.py` sert à le vérifier.
+    https://support.casio.com/global/en/calc/manual/fx-CG100_1AUGRAPHv220_en/BONDSYlkjdoxxc.html
 - **Mode examen** : rien de nouveau. Aucune détection n'est inventée, et le menu secret est inaccessible parce que PlusOS ne peut pas être lancé en examen (C7).
 
 ## 11. Questions ouvertes (à vérifier plus tard)

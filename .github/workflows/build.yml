@@ -22,6 +22,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m unittest discover tests -v
+      - name: PlusOS Lite (Python officiel)
+        run: python tools/pack_lite.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plusos-lite
+          path: dist/plusos-lite/
 
   pc-linux:
     name: SDK PC (Linux, SDL2)

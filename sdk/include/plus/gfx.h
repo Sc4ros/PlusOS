@@ -72,6 +72,13 @@ void plus_gfx_fill_rect(int x, int y, int w, int h, plus_color_t c);
 void plus_gfx_rect(int x, int y, int w, int h, plus_color_t c);
 void plus_gfx_circle(int cx, int cy, int r, plus_color_t c);
 void plus_gfx_fill_circle(int cx, int cy, int r, plus_color_t c);
+/* Rectangle aux coins arrondis de rayon r (plein ou contour). */
+void plus_gfx_fill_round_rect(int x, int y, int w, int h, int r, plus_color_t c);
+void plus_gfx_round_rect(int x, int y, int w, int h, int r, plus_color_t c);
+/* Mélange de deux couleurs : k = 0 donne a, k = 256 donne b. */
+plus_color_t plus_color_mix(plus_color_t a, plus_color_t b, int k);
+/* Dégradé vertical de top (en haut) à bottom (en bas). */
+void plus_gfx_gradient_v(int x, int y, int w, int h, plus_color_t top, plus_color_t bottom);
 
 /* --- Images --- */
 

@@ -58,17 +58,17 @@ static void open_code(void)    { nav_push(&screen_code); }
 static void open_saves(void)   { nav_push(&screen_saves); }
 
 static lc_app_t const apps[] = {
-    { "Snake", "Snake", CAT_GAMES, ICON_SNAKE, 0, open_snake, NULL },
-    { "2048", "2048", CAT_GAMES, ICON_2048, 0, open_2048, NULL },
-    { "Blocs", "Blocks", CAT_GAMES, ICON_BLOCS, 0, open_blocs, NULL },
-    { "Casse-briques", "Bricks", CAT_GAMES, ICON_BRICKS, 0, open_bricks, NULL },
-    { "Démineur", "Minesweeper", CAT_GAMES, ICON_MINES, 0, open_mines, NULL },
-    { "Aligne 4", "Line 4", CAT_GAMES, ICON_ALIGNE4, 0, open_aligne4, NULL },
-    { "Morpion", "Tic-tac-toe", CAT_GAMES, ICON_MORPION, 0, open_morpion, NULL },
-    { "Raquettes", "Paddles", CAT_GAMES, ICON_PONG, 0, open_pong, NULL },
-    { "Envol", "Glide", CAT_GAMES, ICON_ENVOL, 0, open_envol, NULL },
-    { "Sudoku", "Sudoku", CAT_GAMES, ICON_SUDOKU, 0, open_sudoku, NULL },
-    { "Mémoire", "Memory", CAT_GAMES, ICON_MEMOIRE, 0, open_memoire, NULL },
+    { "Snake", "Snake", CAT_GAMES, ICON_SNAKE, 0, open_snake, NULL, &game_snake },
+    { "2048", "2048", CAT_GAMES, ICON_2048, 0, open_2048, NULL, &game_2048 },
+    { "Blocs", "Blocks", CAT_GAMES, ICON_BLOCS, 0, open_blocs, NULL, &game_blocs },
+    { "Casse-briques", "Bricks", CAT_GAMES, ICON_BRICKS, 0, open_bricks, NULL, &game_bricks },
+    { "Démineur", "Minesweeper", CAT_GAMES, ICON_MINES, 0, open_mines, NULL, &game_mines },
+    { "Aligne 4", "Line 4", CAT_GAMES, ICON_ALIGNE4, 0, open_aligne4, NULL, &game_aligne4 },
+    { "Morpion", "Tic-tac-toe", CAT_GAMES, ICON_MORPION, 0, open_morpion, NULL, &game_morpion },
+    { "Raquettes", "Paddles", CAT_GAMES, ICON_PONG, 0, open_pong, NULL, &game_pong },
+    { "Envol", "Glide", CAT_GAMES, ICON_ENVOL, 0, open_envol, NULL, &game_envol },
+    { "Sudoku", "Sudoku", CAT_GAMES, ICON_SUDOKU, 0, open_sudoku, NULL, &game_sudoku },
+    { "Mémoire", "Memory", CAT_GAMES, ICON_MEMOIRE, 0, open_memoire, NULL, &game_memoire },
     { "Démo SDK", "SDK demo", CAT_GAMES, ICON_DEMO, 0, open_demo, NULL },
     { "Étoiles", "Stars", CAT_GAMES, ICON_STARS, LC_UNLOCK_BONUS, open_stars, NULL },
     { "À propos", "About", CAT_TOOLS, ICON_INFO, 0, open_about, NULL },
@@ -103,7 +103,40 @@ int catalog_list(int cat, lc_app_t const **out, int max)
     return n < max ? n : max;
 }
 
+lc_app_t const *catalog_find_game(plus_game_t const *g)
+{
+    for(size_t i = 0; i < sizeof apps / sizeof *apps; i++)
+        if(apps[i].game == g) return &apps[i];
+    return NULL;
+}
+
 /* --- Icônes : 32 x 24 pixels centrés sur (cx, cy) --- */
+
+void icon_draw_scaled(int icon, int cx, int cy, int scale)
+{
+    /* L'icône est dessinée à taille normale dans un coin de l'écran, sur
+       une couleur repère, puis recopiée en grand ; le coin est ensuite
+       remis comme avant. Les pixels de la couleur repère sont transparents. */
+    enum { W = 34, H = 26 };
+    static plus_color_t saved[H][W], pix[H][W];
+    plus_color_t const key = PLUS_RGB(255, 0, 254);
+    if(scale < 1) scale = 1;
+
+    for(int y = 0; y < H; y++)
+        for(int x = 0; x < W; x++) saved[y][x] = plus_gfx_get_pixel(x, y);
+    plus_gfx_fill_rect(0, 0, W, H, key);
+    icon_draw(icon, W / 2, H / 2, false);
+    for(int y = 0; y < H; y++)
+        for(int x = 0; x < W; x++) pix[y][x] = plus_gfx_get_pixel(x, y);
+    for(int y = 0; y < H; y++)
+        for(int x = 0; x < W; x++) plus_gfx_pixel(x, y, saved[y][x]);
+
+    int ox = cx - W * scale / 2, oy = cy - H * scale / 2;
+    for(int y = 0; y < H; y++)
+        for(int x = 0; x < W; x++)
+            if(pix[y][x] != key)
+                plus_gfx_fill_rect(ox + x * scale, oy + y * scale, scale, scale, pix[y][x]);
+}
 
 static void triangle_right(int x, int y, int h, plus_color_t c)
 {

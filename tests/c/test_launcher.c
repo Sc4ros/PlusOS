@@ -73,6 +73,8 @@ static void test_redraw_only_when_needed(void)
     CHECK(launcher_frame() == false);      /* rien n'a changé : pas de dessin */
     tap(PLUS_KEY_RIGHT);
     CHECK(launcher_frame() == true);
+    plus_headless_advance(200);           /* fin du glissement de la sélection */
+    launcher_frame();
     CHECK(launcher_frame() == false);
 }
 
@@ -468,6 +470,7 @@ static void test_stars(void)
 
 static void shot(char const *name)
 {
+    lc_settle();
     nav_dirty();
     launcher_frame();
     golden_take(name);

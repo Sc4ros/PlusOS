@@ -35,7 +35,11 @@ void plus_ui_clear(void)
 
 void plus_ui_bar(char const *title, char const *right)
 {
-    plus_gfx_fill_rect(0, 0, PLUS_W, PLUS_UI_BAR_H, theme->bar_bg);
+    /* Léger dégradé, et un filet de la couleur principale en bas. */
+    plus_gfx_gradient_v(0, 0, PLUS_W, PLUS_UI_BAR_H - 1,
+        plus_color_mix(theme->bar_bg, PLUS_WHITE, 28), theme->bar_bg);
+    plus_gfx_fill_rect(0, PLUS_UI_BAR_H - 1, PLUS_W, 1,
+        plus_color_mix(theme->bar_bg, theme->accent, 150));
     int y = (PLUS_UI_BAR_H - PLUS_FONT_H) / 2 + 1;
     if(title) plus_text(PLUS_SAFE_X + 4, y, theme->bar_fg, title);
     if(right) {
@@ -88,6 +92,7 @@ int plus_ui_text_wrap(int x, int y, int w, plus_color_t fg, char const *text)
 
 void plus_ui_dialog(char const *title, char const *text, char const *hint)
 {
+    plus_ui_dim();
     int w = 300, x = (PLUS_W - w) / 2;
     int inner = w - 20;
 
@@ -99,10 +104,12 @@ void plus_ui_dialog(char const *title, char const *text, char const *hint)
     int h = 24 + text_h + (hint ? 18 : 6);
     int y = (PLUS_H - h) / 2;
 
-    plus_gfx_fill_rect(x + 3, y + 3, w, h, theme->border);
-    plus_gfx_fill_rect(x, y, w, h, theme->panel);
-    plus_gfx_rect(x, y, w, h, theme->accent);
-    plus_gfx_fill_rect(x, y, w, 16, theme->accent);
+    /* Ombre douce, bandeau de titre et corps arrondis. */
+    plus_color_t shadow = plus_color_mix(theme->bg, PLUS_BLACK, 70);
+    plus_gfx_fill_round_rect(x + 2, y + 3, w, h, 7, shadow);
+    plus_gfx_fill_round_rect(x, y, w, h, 7, theme->accent);
+    plus_gfx_fill_round_rect(x + 1, y + 16, w - 2, h - 17, 6, theme->panel);
+    plus_gfx_fill_rect(x + 1, y + 16, w - 2, 6, theme->panel);
     if(title) {
         struct plus_text_style st = { theme->accent_fg, PLUS_NONE, PLUS_ALIGN_CENTER, 1 };
         plus_text_ex(x + w / 2, y + 4, &st, title);
@@ -181,8 +188,8 @@ void plus_ui_list_draw(plus_ui_list_t const *l, int x, int y, int w,
         bool sel = (i == l->sel);
 
         if(sel) {
-            plus_gfx_fill_rect(x, ry, row_w, PLUS_UI_ROW_H - 1, theme->panel_sel);
-            plus_gfx_fill_rect(x, ry, 3, PLUS_UI_ROW_H - 1, theme->accent);
+            plus_gfx_fill_round_rect(x, ry, row_w, PLUS_UI_ROW_H - 1, 5, theme->panel_sel);
+            plus_gfx_fill_round_rect(x + 2, ry + 3, 3, PLUS_UI_ROW_H - 7, 1, theme->accent);
         }
         char const *label = NULL, *value = NULL;
         item(i, &label, &value, ctx);
@@ -202,5 +209,16 @@ void plus_ui_list_draw(plus_ui_list_t const *l, int x, int y, int w,
         int thumb_y = (track_h - thumb_h) * l->top / (l->count - l->visible);
         plus_gfx_fill_rect(x + w - 3, y, 3, track_h, theme->border);
         plus_gfx_fill_rect(x + w - 3, y + thumb_y, 3, thumb_h, theme->accent);
+    }
+}
+
+void plus_ui_dim(void)
+{
+    /* Retire un quart de chaque composante (décalage par composante : aucun
+       débordement d'une couleur sur l'autre). */
+    plus_color_t *fb = plus_gfx_framebuffer();
+    for(int i = 0; i < PLUS_W * PLUS_H; i++) {
+        plus_color_t c = fb[i];
+        fb[i] = (plus_color_t)(c - ((c >> 2) & 0x39e7));
     }
 }

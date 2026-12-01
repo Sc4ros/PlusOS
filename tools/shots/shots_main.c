@@ -37,6 +37,7 @@ static void save(char const *name)
 /* Une image de l'animation, affichée ms millisecondes. */
 static void frame(int ms)
 {
+    lc_settle();
     nav_dirty();
     launcher_frame();
     char name[32];
@@ -47,6 +48,7 @@ static void frame(int ms)
 
 static void shot(char const *name)
 {
+    lc_settle();
     nav_dirty();
     launcher_frame();
     save(name);

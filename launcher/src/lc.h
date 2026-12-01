@@ -135,12 +135,18 @@ typedef struct {
     void (*open)(void);
     /* Valeur affichée sous le nom (réglage courant), ou NULL. */
     char const *(*value)(void);
+    /* Jeu ouvert par la tuile (record affiché), ou NULL. */
+    plus_game_t const *game;
 } lc_app_t;
 
 char const *cat_name(int cat);
 /* Applis visibles d'une catégorie. Retourne leur nombre. */
 int catalog_list(int cat, lc_app_t const **out, int max);
 void icon_draw(int icon, int cx, int cy, bool selected);
+/* Icône agrandie scale fois (2 ou 3), centrée sur (cx, cy). */
+void icon_draw_scaled(int icon, int cx, int cy, int scale);
+/* Tuile du catalogue qui ouvre ce jeu, ou NULL. */
+lc_app_t const *catalog_find_game(plus_game_t const *g);
 
 /* --- Écrans --- */
 
@@ -161,6 +167,10 @@ extern lc_screen_t const screen_game;
 
 /* Ouvre un petit jeu (écran titre, partie, pause, record). */
 void lc_open_game(plus_game_t const *g);
+/* Record enregistré d'un jeu (0 s'il n'y en a pas). */
+int32_t lc_game_best(plus_game_t const *g);
+/* Termine tout de suite les animations de l'interface (tests, captures). */
+void lc_settle(void);
 
 /* Barre du haut commune : titre, puis l'heure ou les infos développeur. */
 void lc_bar(char const *title);

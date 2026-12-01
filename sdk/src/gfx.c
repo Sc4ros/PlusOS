@@ -146,6 +146,75 @@ void plus_gfx_fill_circle(int cx, int cy, int r, plus_color_t c)
     circle_walk(cx, cy, r, c, true);
 }
 
+/* Retrait du bord gauche, à la ligne i (0 = tout en haut) d'un coin de
+   rayon r : on garde les pixels dont le centre est dans le cercle. */
+static int corner_inset(int r, int i)
+{
+    int d = 2 * r - 2 * i - 1, x = r;
+    while(x > 0 && 4 * x * x + d * d > 4 * r * r) x--;
+    return r - x;
+}
+
+static int clamp_radius(int r, int w, int h)
+{
+    if(r > w / 2) r = w / 2;
+    if(r > h / 2) r = h / 2;
+    return r < 0 ? 0 : r;
+}
+
+void plus_gfx_fill_round_rect(int x, int y, int w, int h, int r, plus_color_t c)
+{
+    if(w <= 0 || h <= 0) return;
+    r = clamp_radius(r, w, h);
+    for(int j = 0; j < h; j++) {
+        int in = 0;
+        if(j < r) in = corner_inset(r, j);
+        else if(j >= h - r) in = corner_inset(r, h - 1 - j);
+        plus_gfx_fill_rect(x + in, y + j, w - 2 * in, 1, c);
+    }
+}
+
+void plus_gfx_round_rect(int x, int y, int w, int h, int r, plus_color_t c)
+{
+    if(w <= 0 || h <= 0) return;
+    r = clamp_radius(r, w, h);
+    /* Côtés droits */
+    plus_gfx_fill_rect(x + r, y, w - 2 * r, 1, c);
+    plus_gfx_fill_rect(x + r, y + h - 1, w - 2 * r, 1, c);
+    plus_gfx_fill_rect(x, y + r, 1, h - 2 * r, c);
+    plus_gfx_fill_rect(x + w - 1, y + r, 1, h - 2 * r, c);
+    /* Coins : chaque ligne relie le retrait courant à celui de la ligne
+       précédente, pour un tracé sans trou. */
+    int prev = r;
+    for(int i = 0; i < r; i++) {
+        int in = corner_inset(r, i);
+        int len = (i == 0 ? r - in : prev - in);
+        if(len < 1) len = 1;
+        plus_gfx_fill_rect(x + in, y + i, len, 1, c);
+        plus_gfx_fill_rect(x + w - in - len, y + i, len, 1, c);
+        plus_gfx_fill_rect(x + in, y + h - 1 - i, len, 1, c);
+        plus_gfx_fill_rect(x + w - in - len, y + h - 1 - i, len, 1, c);
+        prev = in;
+    }
+}
+
+plus_color_t plus_color_mix(plus_color_t a, plus_color_t b, int k)
+{
+    if(k <= 0) return a;
+    if(k >= 256) return b;
+    int r = (((a >> 11) & 31) * (256 - k) + ((b >> 11) & 31) * k) >> 8;
+    int g = (((a >> 5) & 63) * (256 - k) + ((b >> 5) & 63) * k) >> 8;
+    int bl = ((a & 31) * (256 - k) + (b & 31) * k) >> 8;
+    return (plus_color_t)((r << 11) | (g << 5) | bl);
+}
+
+void plus_gfx_gradient_v(int x, int y, int w, int h, plus_color_t top, plus_color_t bottom)
+{
+    for(int j = 0; j < h; j++)
+        plus_gfx_fill_rect(x, y + j, w, 1,
+            plus_color_mix(top, bottom, h > 1 ? j * 256 / (h - 1) : 0));
+}
+
 void plus_gfx_subimage(int x, int y, struct plus_image const *img,
     int sx, int sy, int w, int h)
 {

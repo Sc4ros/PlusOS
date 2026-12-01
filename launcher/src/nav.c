@@ -103,16 +103,26 @@ void lc_bar(char const *title)
                 (long)(mem >> 10));
         else
             snprintf(right, sizeof right, "%d fps  -- Kio", launcher_fps());
-        plus_ui_bar(title, right);
+        plus_ui_bar(NULL, right);
     }
     else if(plus_sys_clock(&h, &m)) {
         snprintf(right, sizeof right, "%02d:%02d", h, m);
         last_minute = h * 60 + m;
-        plus_ui_bar(title, right);
+        plus_ui_bar(NULL, right);
     }
     else {
-        plus_ui_bar(title, NULL);
+        plus_ui_bar(NULL, NULL);
     }
+
+    /* Petit logo : les cinq blocs du « + » de l'animation de démarrage. */
+    int lx = PLUS_SAFE_X + 4, ly = 4;
+    plus_gfx_fill_rect(lx + 4, ly, 3, 3, PLUS_RGB(240, 80, 90));
+    plus_gfx_fill_rect(lx + 8, ly + 4, 3, 3, PLUS_RGB(250, 196, 60));
+    plus_gfx_fill_rect(lx + 4, ly + 8, 3, 3, PLUS_RGB(70, 200, 120));
+    plus_gfx_fill_rect(lx, ly + 4, 3, 3, PLUS_RGB(70, 150, 255));
+    plus_gfx_fill_rect(lx + 4, ly + 4, 3, 3, PLUS_WHITE);
+    if(title)
+        plus_text(lx + 16, (PLUS_UI_BAR_H - PLUS_FONT_H) / 2 + 1, plus_ui_theme()->bar_fg, title);
 }
 
 /* --- Démarrage --- */

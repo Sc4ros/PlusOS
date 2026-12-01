@@ -50,8 +50,11 @@ void plus_ui_hint(char const *text);
    utilisée. */
 int plus_ui_text_wrap(int x, int y, int w, plus_color_t fg, char const *text);
 
-/* Boîte centrée avec un titre et un texte (message, confirmation). */
+/* Boîte centrée avec un titre et un texte (message, confirmation). L'écran
+   derrière est assombri. */
 void plus_ui_dialog(char const *title, char const *text, char const *hint);
+/* Assombrit tout l'écran d'un quart (fond d'une boîte de dialogue). */
+void plus_ui_dim(void);
 
 /* --- Liste verticale --- */
 

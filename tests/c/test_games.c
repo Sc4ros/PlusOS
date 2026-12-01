@@ -381,6 +381,7 @@ static void test_shell_keys_reach_game(void)
 
 static void shot(char const *name)
 {
+    lc_settle();
     nav_dirty();
     launcher_frame();
     golden_take(name);

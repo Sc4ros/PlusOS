@@ -22,9 +22,14 @@ static uint32_t seed_counter;
 
 static int32_t load_best(void)
 {
+    return lc_game_best(game);
+}
+
+int32_t lc_game_best(plus_game_t const *g)
+{
     uint8_t b[4];
     uint16_t version = 0;
-    if(plus_save_get(game->save_id, b, sizeof b, &version) != 4 ||
+    if(!g || plus_save_get(g->save_id, b, sizeof b, &version) != 4 ||
        version != BEST_VERSION)
         return 0;
     /* Petit-boutiste, octet par octet : même fichier partout. */
@@ -166,24 +171,43 @@ static bool shell_tick(uint32_t now)
 static void draw_title(void)
 {
     plus_theme_t const *t = plus_ui_theme();
-    plus_ui_clear();
-    lc_bar(PLUS_TR(game->name_fr, game->name_en));
+    char const *name = PLUS_TR(game->name_fr, game->name_en);
+    plus_gfx_gradient_v(0, PLUS_UI_BAR_H, PLUS_W, PLUS_H - PLUS_UI_BAR_H,
+        t->bg, plus_color_mix(t->bg, t->accent, 60));
+    lc_bar(name);
 
-    struct plus_text_style st = { t->accent, PLUS_NONE, PLUS_ALIGN_CENTER, 3 };
-    plus_text_ex(PLUS_W / 2, 46, &st, PLUS_TR(game->name_fr, game->name_en));
+    /* Carte centrale avec ombre */
+    int cx = PLUS_SAFE_X + 22, cy = PLUS_UI_BAR_H + 10, cw = PLUS_SAFE_W - 44, ch = 168;
+    plus_gfx_fill_round_rect(cx + 2, cy + 3, cw, ch, 10, plus_color_mix(t->bg, PLUS_BLACK, 70));
+    plus_gfx_fill_round_rect(cx, cy, cw, ch, 10, t->panel);
 
+    /* Grande icône dans un disque */
+    lc_app_t const *app = catalog_find_game(game);
+    plus_gfx_fill_circle(cx + 52, cy + 46, 36, t->panel_sel);
+    plus_gfx_circle(cx + 52, cy + 46, 36, plus_color_mix(t->panel_sel, t->accent, 120));
+    if(app) icon_draw_scaled(app->icon, cx + 52, cy + 46, 2);
+
+    struct plus_text_style st = { t->fg, PLUS_NONE, PLUS_ALIGN_LEFT, 3 };
+    if(plus_utf8_length(name) > 9) st.scale = 2;
+    plus_text_ex(cx + 104, cy + 18, &st, name);
+
+    /* Badge du record */
     char buf[48];
     snprintf(buf, sizeof buf, "%s : %ld", plus_tr(PLUS_STR_BEST), (long)best);
-    st.fg = t->fg;
+    int bw = plus_text_width(buf) + 16;
+    plus_gfx_fill_round_rect(cx + 104, cy + 54, bw, 17, 8, plus_color_mix(t->panel, t->accent, 50));
     st.scale = 1;
-    plus_text_ex(PLUS_W / 2, 90, &st, buf);
+    st.fg = t->accent;
+    plus_text_ex(cx + 112, cy + 58, &st, buf);
 
-    plus_ui_text_wrap(PLUS_SAFE_X + 40, 116, PLUS_SAFE_W - 80, t->muted,
-        PLUS_TR(game->help_fr, game->help_en));
+    plus_ui_text_wrap(cx + 16, cy + 96, cw - 32, t->muted, PLUS_TR(game->help_fr, game->help_en));
 
-    st.fg = t->accent_fg;
-    plus_gfx_fill_rect(PLUS_W / 2 - 60, 168, 120, 20, t->accent);
-    plus_text_ex(PLUS_W / 2, 174, &st, PLUS_TR("OK : jouer", "OK: play"));
+    /* Bouton Jouer */
+    int bx = PLUS_W / 2 - 64, by = cy + ch - 30;
+    plus_gfx_fill_round_rect(bx, by + 2, 128, 22, 11, plus_color_mix(t->accent, PLUS_BLACK, 80));
+    plus_gfx_fill_round_rect(bx, by, 128, 22, 11, t->accent);
+    struct plus_text_style bt = { t->accent_fg, PLUS_NONE, PLUS_ALIGN_CENTER, 1 };
+    plus_text_ex(PLUS_W / 2, by + 7, &bt, PLUS_TR("OK  Jouer", "OK  Play"));
     plus_ui_hint(PLUS_TR("OK jouer  BACK retour  (BACK en jeu : pause)",
                          "OK play  BACK back  (BACK in game: pause)"));
 }
@@ -199,13 +223,14 @@ static void shell_draw(void)
         break;
     case GS_PAUSE: {
         game->draw();
+        plus_ui_dim();
         plus_theme_t const *t = plus_ui_theme();
         int w = 180, h = 24 + PAUSE_COUNT * PLUS_UI_ROW_H + 8;
         int x = (PLUS_W - w) / 2, y = (PLUS_H - h) / 2;
-        plus_gfx_fill_rect(x + 3, y + 3, w, h, t->border);
-        plus_gfx_fill_rect(x, y, w, h, t->panel);
-        plus_gfx_rect(x, y, w, h, t->accent);
-        plus_gfx_fill_rect(x, y, w, 16, t->accent);
+        plus_gfx_fill_round_rect(x + 2, y + 3, w, h, 7, plus_color_mix(t->bg, PLUS_BLACK, 90));
+        plus_gfx_fill_round_rect(x, y, w, h, 7, t->accent);
+        plus_gfx_fill_round_rect(x + 1, y + 16, w - 2, h - 17, 6, t->panel);
+        plus_gfx_fill_rect(x + 1, y + 16, w - 2, 6, t->panel);
         struct plus_text_style st = { t->accent_fg, PLUS_NONE, PLUS_ALIGN_CENTER, 1 };
         plus_text_ex(x + w / 2, y + 4, &st, plus_tr(PLUS_STR_PAUSE));
         plus_ui_list_draw(&pause_list, x + 4, y + 22, w - 8, pause_item, NULL);

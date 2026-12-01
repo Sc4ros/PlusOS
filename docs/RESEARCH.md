@@ -201,6 +201,8 @@ Toutes lues dans le fork `cheparukhin/gint`, commit `4562f2a` (le commit épingl
   https://github.com/cheparukhin/gint/blob/4562f2a/include/gint/kmalloc.h
 - **État d'une touche** [lu, `include/gint/keyboard.h`] : `keydown()` suit les événements déjà lus. Après `clearevents()` au lancement, il donne l'état réel : c'est ce qui permet le démarrage sûr (DEL maintenue).
 - **Batterie** : aucune fonction de lecture trouvée dans les en-têtes de gint. La barre du haut n'affiche donc pas la batterie. À rechercher plus tard, sans deviner de registre.
+- **Mode examen et données** [rapporté, manuel Casio fx-CG100 v2.20, lu le 01/12/2026] : la mémoire principale est sauvegardée à l'entrée et restaurée à la sortie ; ce qui est créé pendant l'examen est effacé ; sortie automatique au bout d'environ 12 h, ou en branchant puis débranchant un ordinateur. Le manuel ne dit **pas** ce que deviennent les fichiers de la mémoire de stockage (où sont `PlusOS.g3a`, `PLUSOS.SAV`), ni le patch MPM. Non vérifié : à tester sur la calculatrice avec une sauvegarde sur PC.
+  https://support.casio.com/global/en/calc/manual/fx-CG100_1AUGRAPHv220_en/BONDSYaooxarfm.html
 - **Mode examen** : rien de nouveau. Aucune détection n'est inventée, et le menu secret est inaccessible parce que PlusOS ne peut pas être lancé en examen (C7).
 
 ## 11. Questions ouvertes (à vérifier plus tard)

@@ -91,7 +91,7 @@ static void test_categories(void)
     CHECK_EQ(settings.last_cat, CAT_SETTINGS);
 
     lc_app_t const *apps[16];
-    CHECK_EQ(catalog_list(CAT_GAMES, apps, 16), 1);
+    CHECK_EQ(catalog_list(CAT_GAMES, apps, 16), 4);
     CHECK_EQ(catalog_list(CAT_COURSES, apps, 16), 0);
     CHECK_EQ(catalog_list(CAT_SETTINGS, apps, 16), 5);
     CHECK_EQ(catalog_list(CAT_SETTINGS, apps, 2), 2);   /* tableau trop petit */
@@ -125,7 +125,7 @@ static void test_konami(void)
         PLUS_KEY_LEFT, PLUS_KEY_RIGHT, PLUS_KEY_LEFT, PLUS_KEY_LEFT, PLUS_KEY_OK,
     };
     taps(wrong, 9);
-    CHECK(nav_top() == &screen_demo);
+    CHECK(nav_top() == &screen_game);   /* Snake, la première tuile */
 
     /* Des touches parasites avant le code ne gênent pas. */
     nav_home();
@@ -378,7 +378,7 @@ static void test_secret_menu(void)
 {
     start();
     lc_app_t const *apps[16];
-    CHECK_EQ(catalog_list(CAT_GAMES, apps, 16), 1);
+    CHECK_EQ(catalog_list(CAT_GAMES, apps, 16), 4);
     CHECK_EQ(theme_cycle(2, +1), 0);         /* thèmes cachés exclus */
     CHECK(!theme_available(3));
 
@@ -389,7 +389,7 @@ static void test_secret_menu(void)
     tap(PLUS_KEY_DOWN);
     tap(PLUS_KEY_RIGHT);                     /* jeux bonus */
     CHECK(settings.unlocked & LC_UNLOCK_BONUS);
-    CHECK_EQ(catalog_list(CAT_GAMES, apps, 16), 2);
+    CHECK_EQ(catalog_list(CAT_GAMES, apps, 16), 5);
     tap(PLUS_KEY_DOWN);
     tap(PLUS_KEY_OK);                        /* thèmes cachés */
     CHECK(settings.unlocked & LC_UNLOCK_THEMES);
@@ -437,6 +437,7 @@ static void test_keytest_raw_keys(void)
 static void test_demo_keeps_language(void)
 {
     start();
+    for(int i = 0; i < 3; i++) tap(PLUS_KEY_RIGHT);
     tap(PLUS_KEY_OK);                        /* Démo SDK */
     CHECK(nav_top() == &screen_demo);
     tap(PLUS_KEY_OK);                        /* la démo passe en anglais */
@@ -450,7 +451,7 @@ static void test_stars(void)
 {
     start();
     settings.unlocked = LC_UNLOCK_BONUS;
-    tap(PLUS_KEY_RIGHT);
+    for(int i = 0; i < 4; i++) tap(PLUS_KEY_RIGHT);   /* Étoiles, la 5e */
     tap(PLUS_KEY_OK);
     CHECK(nav_top() == &screen_stars);
     unsigned before = plus_headless_present_count();

@@ -8,22 +8,27 @@ project(PlusOSLauncher VERSION 0.1.0 LANGUAGES C)
 
 set(LAUNCHER_DIR ${CMAKE_CURRENT_LIST_DIR})
 set(DEMO_DIR ${LAUNCHER_DIR}/../apps/sdkdemo/src)
+set(GAMES_DIR ${LAUNCHER_DIR}/../games)
 
 # Tout sauf main.c : partagé avec les tests (tests/c).
 set(LAUNCHER_CORE_SOURCES
   ${LAUNCHER_DIR}/src/catalog.c
   ${LAUNCHER_DIR}/src/config.c
   ${LAUNCHER_DIR}/src/extras.c
+  ${LAUNCHER_DIR}/src/gameshell.c
   ${LAUNCHER_DIR}/src/home.c
   ${LAUNCHER_DIR}/src/nav.c
   ${LAUNCHER_DIR}/src/screens.c
   ${LAUNCHER_DIR}/src/themes.c
   ${DEMO_DIR}/scene.c
+  ${GAMES_DIR}/snake/snake.c
+  ${GAMES_DIR}/g2048/g2048.c
+  ${GAMES_DIR}/blocs/blocs.c
 )
 get_directory_property(LAUNCHER_HAS_PARENT PARENT_DIRECTORY)
 if(LAUNCHER_HAS_PARENT)
   set(LAUNCHER_CORE_SOURCES ${LAUNCHER_CORE_SOURCES} PARENT_SCOPE)
-  set(LAUNCHER_INCLUDE_DIRS ${LAUNCHER_DIR}/src ${DEMO_DIR} PARENT_SCOPE)
+  set(LAUNCHER_INCLUDE_DIRS ${LAUNCHER_DIR}/src ${DEMO_DIR} ${GAMES_DIR} PARENT_SCOPE)
 endif()
 
 if(DEFINED FXSDK_PLATFORM)
@@ -41,7 +46,7 @@ if(DEFINED FXSDK_PLATFORM)
   add_subdirectory(../sdk sdk)
 
   add_executable(plusos ${LAUNCHER_CORE_SOURCES} src/main.c)
-  target_include_directories(plusos PRIVATE src ${DEMO_DIR})
+  target_include_directories(plusos PRIVATE src ${DEMO_DIR} ${GAMES_DIR})
   target_compile_definitions(plusos PRIVATE PLUSOS_CALC=1)
   target_link_libraries(plusos PRIVATE plussdk Gint::Gint)
   target_compile_options(plusos PRIVATE -Wall -Wextra -Werror -Os -std=gnu11)
@@ -49,7 +54,7 @@ if(DEFINED FXSDK_PLATFORM)
     NAME "PlusOS" ICONS assets/icon-uns.png assets/icon-sel.png)
 elseif(PLUSSDK_HAS_SDL)
   add_executable(plusos ${LAUNCHER_CORE_SOURCES} src/main.c)
-  target_include_directories(plusos PRIVATE src ${DEMO_DIR})
+  target_include_directories(plusos PRIVATE src ${DEMO_DIR} ${GAMES_DIR})
   target_link_libraries(plusos PRIVATE plussdk_sdl)
   set_target_properties(plusos PROPERTIES C_STANDARD 11 C_STANDARD_REQUIRED ON)
   plussdk_warnings(plusos)

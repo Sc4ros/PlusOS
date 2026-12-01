@@ -1,0 +1,7 @@
+{
+  "id": "snake",
+  "save_id": "SNAKE",
+  "name": { "fr": "Snake", "en": "Snake" },
+  "category": "games",
+  "builtin": true
+}

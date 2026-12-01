@@ -8,6 +8,7 @@ add_executable(plus_tests
   test_render.c
   test_ui.c
   test_launcher.c
+  test_games.c
   ${LAUNCHER_CORE_SOURCES}
 )
 target_link_libraries(plus_tests PRIVATE plussdk_headless)

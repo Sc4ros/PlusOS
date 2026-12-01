@@ -4,10 +4,10 @@ demo_initial d9760b99
 demo_moved 370d1967
 demo_english 7224eff9
 demo_corner e3291bf3
-lc_home c264415d
+lc_home 0a9d7712
 lc_settings b8d15f91
 lc_settings_dark_en 040d86c7
-lc_home_retro 67776bf0
+lc_home_retro 60774726
 lc_courses_empty cd0e26e0
 lc_secret 2fad9f98
 lc_home_dev d8b202ef
@@ -20,3 +20,10 @@ lc_message 6b63673f
 lc_saves 9e3b3d3c
 lc_boot_start 41f31582
 lc_boot_late d6214413
+game_home 0a9d7712
+game_snake_title 521757dd
+game_snake_play 863085c0
+game_snake_pause 045f08e8
+game_2048 e432a82c
+game_blocs 9fe2fa67
+game_blocs_over 21ee5ce4

@@ -40,6 +40,9 @@ static char const *value_anim(void)
     return settings.boot_anim ? plus_tr(PLUS_STR_YES) : plus_tr(PLUS_STR_NO);
 }
 
+static void open_snake(void)   { lc_open_game(&game_snake); }
+static void open_2048(void)    { lc_open_game(&game_2048); }
+static void open_blocs(void)   { lc_open_game(&game_blocs); }
 static void open_demo(void)    { nav_push(&screen_demo); }
 static void open_stars(void)   { nav_push(&screen_stars); }
 static void open_about(void)   { nav_push(&screen_about); }
@@ -47,6 +50,9 @@ static void open_code(void)    { nav_push(&screen_code); }
 static void open_saves(void)   { nav_push(&screen_saves); }
 
 static lc_app_t const apps[] = {
+    { "Snake", "Snake", CAT_GAMES, ICON_SNAKE, 0, open_snake, NULL },
+    { "2048", "2048", CAT_GAMES, ICON_2048, 0, open_2048, NULL },
+    { "Blocs", "Blocks", CAT_GAMES, ICON_BLOCS, 0, open_blocs, NULL },
     { "Démo SDK", "SDK demo", CAT_GAMES, ICON_DEMO, 0, open_demo, NULL },
     { "Étoiles", "Stars", CAT_GAMES, ICON_STARS, LC_UNLOCK_BONUS, open_stars, NULL },
     { "À propos", "About", CAT_TOOLS, ICON_INFO, 0, open_about, NULL },
@@ -171,6 +177,37 @@ void icon_draw(int icon, int cx, int cy, bool selected)
         for(int i = 0; i < 5; i++)
             plus_gfx_fill_rect(x + 2 + i * 6, y + 2, 6, 16, bars[i]);
         plus_gfx_fill_rect(cx - 5, y + 21, 11, 3, fg);
+        break;
+    }
+    case ICON_SNAKE: {
+        /* Serpent en S sur fond d'herbe, avec une baie */
+        plus_gfx_fill_rect(x, y, 32, 24, PLUS_RGB(28, 50, 38));
+        plus_color_t g = PLUS_RGB(120, 220, 110);
+        plus_gfx_fill_rect(x + 3, y + 4, 20, 4, g);
+        plus_gfx_fill_rect(x + 19, y + 4, 4, 10, g);
+        plus_gfx_fill_rect(x + 7, y + 10, 16, 4, g);
+        plus_gfx_fill_rect(x + 7, y + 10, 4, 10, g);
+        plus_gfx_fill_rect(x + 7, y + 16, 14, 4, PLUS_RGB(180, 250, 120));
+        plus_gfx_fill_circle(x + 27, y + 18, 3, PLUS_RGB(240, 70, 80));
+        break;
+    }
+    case ICON_2048: {
+        static plus_color_t const c[4] = {
+            PLUS_RGB(204, 222, 255), PLUS_RGB(90, 160, 250),
+            PLUS_RGB(160, 80, 210), PLUS_RGB(240, 190, 40) };
+        plus_gfx_fill_rect(x + 4, y, 24, 24, PLUS_RGB(160, 176, 204));
+        for(int i = 0; i < 4; i++)
+            plus_gfx_fill_rect(x + 6 + (i % 2) * 11, y + 2 + (i / 2) * 11, 9, 9, c[i]);
+        break;
+    }
+    case ICON_BLOCS: {
+        plus_gfx_fill_rect(x + 4, y, 24, 24, PLUS_RGB(8, 10, 22));
+        static int const cells[][2] = {
+            {0, 3}, {1, 3}, {2, 3}, {4, 3}, {5, 3}, {0, 2}, {4, 2}, {5, 2},
+            {2, 0}, {3, 0}, {3, 1}, {3, 2} };
+        for(size_t i = 0; i < sizeof cells / sizeof *cells; i++)
+            plus_gfx_fill_rect(x + 5 + cells[i][0] * 4, y + 6 + cells[i][1] * 4 + 1, 3, 3,
+                i >= 8 ? PLUS_RGB(250, 190, 60) : PLUS_RGB(90, 150, 250));
         break;
     }
     default:

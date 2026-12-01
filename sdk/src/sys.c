@@ -40,6 +40,32 @@ bool plus_sys_os_tested(void)
     return false;
 }
 
+/* --- Hasard --- */
+
+static uint32_t rand_state = 2463534242u;
+
+void plus_rand_seed(uint32_t seed)
+{
+    /* xorshift ne doit jamais partir de 0. */
+    rand_state = seed ? seed : 2463534242u;
+    plus_rand();
+}
+
+uint32_t plus_rand(void)
+{
+    uint32_t x = rand_state;
+    x ^= x << 13;
+    x ^= x >> 17;
+    x ^= x << 5;
+    rand_state = x;
+    return x;
+}
+
+uint32_t plus_rand_range(uint32_t n)
+{
+    return n ? plus_rand() % n : 0;
+}
+
 /* --- Journal --- */
 
 static char log_buf[PLUS_LOG_LINES][PLUS_LOG_WIDTH];

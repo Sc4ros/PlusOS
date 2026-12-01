@@ -1,0 +1,7 @@
+{
+  "id": "blocs",
+  "save_id": "BLOCS",
+  "name": { "fr": "Blocs", "en": "Blocks" },
+  "category": "games",
+  "builtin": true
+}

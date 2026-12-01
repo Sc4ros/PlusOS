@@ -7,6 +7,7 @@
 #define PLUSOS_LC_H
 
 #include <plus/plus.h>
+#include "game.h"
 
 #define PLUSOS_VERSION "0.1.0"
 
@@ -122,6 +123,7 @@ enum { CAT_GAMES, CAT_COURSES, CAT_TOOLS, CAT_SETTINGS, CAT_COUNT };
 enum lc_icon {
     ICON_DEMO, ICON_STARS, ICON_INFO, ICON_LANG, ICON_THEME, ICON_ANIM,
     ICON_CODE, ICON_SAVE, ICON_KEYS, ICON_SCREEN,
+    ICON_SNAKE, ICON_2048, ICON_BLOCS,
 };
 
 typedef struct {
@@ -154,6 +156,10 @@ extern lc_screen_t const screen_demo;
 extern lc_screen_t const screen_stars;
 extern lc_screen_t const screen_message;
 extern lc_screen_t const screen_confirm;
+extern lc_screen_t const screen_game;
+
+/* Ouvre un petit jeu (écran titre, partie, pause, record). */
+void lc_open_game(plus_game_t const *g);
 
 /* Barre du haut commune : titre, puis l'heure ou les infos développeur. */
 void lc_bar(char const *title);

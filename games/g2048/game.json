@@ -1,0 +1,7 @@
+{
+  "id": "g2048",
+  "save_id": "G2048",
+  "name": { "fr": "2048", "en": "2048" },
+  "category": "games",
+  "builtin": true
+}

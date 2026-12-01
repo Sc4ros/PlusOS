@@ -16,6 +16,10 @@ Le lanceur est l'écran d'accueil de PlusOS : `PlusOS_cw.g3a` sur la Graph Math+
 
 Aucun écran n'utilise F1 à F6. La barre du haut affiche l'heure (RTC). La batterie n'y figure pas : je n'ai trouvé aucune fonction documentée pour la lire (voir [RESEARCH.md](RESEARCH.md) §10 ter).
 
+### Jeux
+
+Snake, 2048 et Blocs (voir [games/README.md](../games/README.md)), plus la démo du SDK. Chaque jeu a un écran titre avec le record, une pause (BACK) et un écran de fin de partie. Le record est gardé dans `PLUSOS.SAV`.
+
 ### Réglages
 
 - **Langue** : français ou anglais.

@@ -21,6 +21,12 @@ char const *plus_sys_os_version(void);
 /* true si cette version d'OS a été testée avec PlusOS (toujours true sur PC). */
 bool plus_sys_os_tested(void);
 
+/* --- Nombres pseudo-aléatoires (xorshift32, rapide et reproductible) --- */
+void plus_rand_seed(uint32_t seed);
+uint32_t plus_rand(void);
+/* Entier dans [0, n). Retourne 0 si n vaut 0. */
+uint32_t plus_rand_range(uint32_t n);
+
 /* --- Journal en mémoire (mode développeur) --- */
 /* Les 32 dernières lignes sont gardées, tronquées à 47 caractères. Rien n'est
    écrit dans le stockage. */

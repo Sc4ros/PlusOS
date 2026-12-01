@@ -41,6 +41,7 @@ set(LAUNCHER_CORE_SOURCES
   ${GAMES_DIR}/orbite/orbite.c
   ${GAMES_DIR}/caisses/caisses.c
   ${GAMES_DIR}/solitaire/solitaire.c
+  # tools/new_game.py : nouveaux jeux ci-dessus
 )
 get_directory_property(LAUNCHER_HAS_PARENT PARENT_DIRECTORY)
 if(LAUNCHER_HAS_PARENT)

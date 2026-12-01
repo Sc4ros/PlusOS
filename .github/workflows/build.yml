@@ -100,6 +100,9 @@ jobs:
       - name: Compilation
         run: bash tools/build_g3a.sh cw cg
 
+      - name: Rapport de taille
+        run: python3 tools/size_report.py --build build/launcher-cw
+
       - uses: actions/upload-artifact@v4
         with:
           name: g3a-graph-math-plus

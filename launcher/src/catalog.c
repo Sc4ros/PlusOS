@@ -56,6 +56,7 @@ static void open_cubes(void)   { lc_open_game(&game_cubes); }
 static void open_orbite(void)  { lc_open_game(&game_orbite); }
 static void open_caisses(void) { lc_open_game(&game_caisses); }
 static void open_solitaire(void) { lc_open_game(&game_solitaire); }
+/* tools/new_game.py : nouvelles fonctions ci-dessus */
 static void open_demo(void)    { nav_push(&screen_demo); }
 static void open_stars(void)   { nav_push(&screen_stars); }
 static void open_about(void)   { nav_push(&screen_about); }
@@ -83,6 +84,7 @@ static lc_app_t const apps[] = {
     { "Orbite", "Orbit", CAT_GAMES, ICON_ORBITE, 0, open_orbite, NULL, &game_orbite },
     { "Caisses", "Crates", CAT_GAMES, ICON_CAISSES, 0, open_caisses, NULL, &game_caisses },
     { "Solitaire", "Solitaire", CAT_GAMES, ICON_SOLITAIRE, 0, open_solitaire, NULL, &game_solitaire },
+    /* tools/new_game.py : nouvelles tuiles ci-dessus */
     { "Démo SDK", "SDK demo", CAT_GAMES, ICON_DEMO, 0, open_demo, NULL, NULL },
     { "Étoiles", "Stars", CAT_GAMES, ICON_STARS, LC_UNLOCK_BONUS, open_stars, NULL, NULL },
     { "Chronomètre", "Stopwatch", CAT_TOOLS, ICON_CHRONO, 0, open_chrono, NULL, NULL },

@@ -24,6 +24,17 @@ Snake, 2048, Blocs, Casse-briques, Démineur, Aligne 4, Morpion, Raquettes, Envo
 
 Les fiches de cours (Dérivées, Suites, Probabilités, Lois de Newton) s'ouvrent dans un lecteur : défilement doux, sections, sommaire et position gardée. Voir [COURS.md](COURS.md).
 
+### Outils
+
+| Outil | Touches |
+|---|---|
+| Chronomètre | OK départ/arrêt, EXE tour (en marche) ou remise à zéro (arrêté). Il continue en arrière-plan. |
+| Minuteur | Chiffres : durée (`1 0 3 0` = 10:30), ↑ ↓ ± 1 minute, OK départ/pause, EXE durée de départ. À la fin, l'écran clignote ; une touche arrête l'alerte. |
+| Convertisseur | ↑ ↓ ligne (grandeur, de, vers), ← → choix, chiffres, `.` et (−) pour la valeur, DEL efface, OK inverse les unités |
+| Fichiers | Liste triée de la racine du stockage avec les tailles ; DEL supprime un fichier après confirmation. Les dossiers ne sont jamais supprimés. |
+
+Les outils repartent de zéro à chaque lancement de PlusOS.
+
 ### Transitions
 
 Un écran qui s'ouvre glisse depuis la droite, et revient par la gauche quand on le ferme. Les boîtes de dialogue apparaissent sur place, sur un fond assombri. Le réglage « Animations » coupe les transitions et l'animation de démarrage.

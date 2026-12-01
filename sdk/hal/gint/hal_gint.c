@@ -17,6 +17,8 @@
 #include <gint/rtc.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <dirent.h>
+#include <sys/stat.h>
 #include <string.h>
 
 #if DWIDTH != PLUS_W || DHEIGHT != PLUS_H
@@ -249,4 +251,26 @@ char const *hal_os_version(void)
         }
     }
     return version;
+}
+
+bool hal_fs_list(void (*cb)(char const *name, long size, bool dir, void *ctx), void *ctx)
+{
+    /* Appelée dans plus_fs_batch() : on est dans le monde de l'OS, gint
+       peut utiliser BFile (opendir/readdir/stat de src/fs/fugue). */
+    DIR *d = opendir("/");
+    if(!d) return false;
+    struct dirent *e;
+    while((e = readdir(d))) {
+        bool dir = (e->d_type == DT_DIR);
+        long size = -1;
+        if(!dir) {
+            char path[300];
+            struct stat st;
+            snprintf(path, sizeof path, "/%s", e->d_name);
+            if(stat(path, &st) == 0) size = (long)st.st_size;
+        }
+        cb(e->d_name, size, dir, ctx);
+    }
+    closedir(d);
+    return true;
 }

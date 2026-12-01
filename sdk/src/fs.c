@@ -10,6 +10,7 @@
 // Sur PC, le HAL choisit un dossier de données et il n'y a rien à basculer.
 #include <plus/fs.h>
 #include <stdio.h>
+#include <string.h>
 #include "hal.h"
 
 #if defined(PLUS_HAL_GINT)
@@ -179,4 +180,48 @@ bool plus_fs_rename(char const *from, char const *to)
     struct op o = { from, to, NULL, NULL, 0, 0 };
     plus_fs_batch(op_rename, &o);
     return o.result != 0;
+}
+
+/* --- Liste de la racine --- */
+
+struct list_ctx {
+    plus_fs_entry_t *out;
+    int max, count;
+    bool ok;
+};
+
+static void list_add(char const *name, long size, bool dir, void *p)
+{
+    struct list_ctx *c = p;
+    if(c->count >= c->max || !strcmp(name, ".") || !strcmp(name, "..")) return;
+    plus_fs_entry_t *e = &c->out[c->count++];
+    snprintf(e->name, sizeof e->name, "%s", name);
+    e->size = size;
+    e->dir = dir;
+}
+
+static int op_list(void *p)
+{
+    struct list_ctx *c = p;
+    c->ok = hal_fs_list(list_add, c);
+    return 0;
+}
+
+int plus_fs_list(plus_fs_entry_t *out, int max)
+{
+    struct list_ctx c = { out, max, 0, false };
+    if(max <= 0) return 0;
+    plus_fs_batch(op_list, &c);
+    if(!c.ok) return -1;
+    /* Tri par nom (insertion : quelques dizaines de fichiers au plus). */
+    for(int i = 1; i < c.count; i++) {
+        plus_fs_entry_t e = out[i];
+        int j = i - 1;
+        while(j >= 0 && strcmp(out[j].name, e.name) > 0) {
+            out[j + 1] = out[j];
+            j--;
+        }
+        out[j + 1] = e;
+    }
+    return c.count;
 }

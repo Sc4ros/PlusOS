@@ -5,6 +5,7 @@
 // Graph Math+ (table dans docs/SDK.md). Les fichiers vont dans le dossier
 // PLUSOS_DATA, ou ./plusos-data par défaut.
 #include "../../src/hal.h"
+#include "../pc_list.h"
 /* Le main() du jeu n'inclut pas SDL : pas besoin de SDL2main. */
 #define SDL_MAIN_HANDLED
 #include <SDL.h>
@@ -242,4 +243,9 @@ int32_t hal_mem_free(void) { return -1; }
 char const *hal_os_version(void)
 {
     return SDL_GetPlatform();
+}
+
+bool hal_fs_list(void (*cb)(char const *name, long size, bool dir, void *ctx), void *ctx)
+{
+    return pc_list_dir(data_dir, cb, ctx);
 }

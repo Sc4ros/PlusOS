@@ -188,6 +188,32 @@ int main(int argc, char **argv)
     lc_open_course(3);
     shot("cours_newton");
     nav_home();
+
+    /* Outils */
+    settings.last_cat = CAT_TOOLS;
+    shot("outils");
+    nav_push(&screen_chrono);
+    key(PLUS_KEY_EXE);
+    key(PLUS_KEY_OK);
+    plus_headless_advance(14820);
+    key(PLUS_KEY_EXE);
+    plus_headless_advance(11350);
+    key(PLUS_KEY_EXE);
+    plus_headless_advance(3210);
+    key(PLUS_KEY_OK);
+    shot("chrono");
+    nav_home();
+    nav_push(&screen_convert);
+    key(PLUS_KEY_RIGHT);
+    key(PLUS_KEY_RIGHT);
+    key(PLUS_KEY_DEL);
+    key(PLUS_KEY_3);
+    key(PLUS_KEY_7);
+    key(PLUS_KEY_DOWN);
+    key(PLUS_KEY_DOWN);
+    key(PLUS_KEY_RIGHT);
+    shot("convertisseur");
+    nav_home();
     settings.last_cat = CAT_GAMES;
 
     open_game(0);

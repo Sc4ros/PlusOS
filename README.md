@@ -54,6 +54,19 @@ Fiches de lycée : **Dérivées**, **Suites**, **Probabilités** et **Lois de Ne
 - La position de lecture est gardée pour chaque fiche.
 - Tu peux écrire tes propres fiches dans un Markdown simplifié avec des formules façon LaTeX : voir [docs/COURS.md](docs/COURS.md).
 
+### Outils
+
+| | | |
+|---|---|---|
+| ![Outils](docs/img/outils.png) | ![Chronomètre](docs/img/chrono.png) | ![Convertisseur](docs/img/convertisseur.png) |
+| L'onglet Outils | Chronomètre avec tours | Convertisseur d'unités |
+
+- **Chronomètre** : jusqu'à 6 tours. Il continue de tourner quand tu quittes l'écran.
+- **Minuteur** : tape la durée sur le pavé numérique. L'écran clignote à la fin, car la calculatrice n'a pas de son.
+- **Convertisseur** : longueur, masse, température, vitesse, durée, données et énergie.
+- **Fichiers** : la liste des fichiers de la calculatrice avec leur taille. DEL supprime un fichier, après confirmation.
+- **À propos** : versions, mémoire libre, combinaisons de secours.
+
 ### Le lanceur
 
 | | | |
@@ -150,7 +163,7 @@ python tools/make_screenshots.py build-pc/tools/shots/plus_shots
 - [ ] Encore des jeux : tir spatial, Sokoban, Solitaire
 - [x] Cours : fiches de maths et de physique, avec formules
 - [ ] Plus de fiches, et lecture de fiches copiées sur la calculatrice
-- [ ] Outils : explorateur de fichiers, chronomètre, convertisseur
+- [x] Outils : chronomètre, minuteur, convertisseur, explorateur de fichiers
 - [ ] PlusOS Lite : une version en Python, sans MPM
 - [ ] Jeux en 3D : labyrinthe, monde en cubes
 - [ ] Site web pour choisir ses jeux et télécharger un zip prêt à copier

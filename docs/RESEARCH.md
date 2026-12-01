@@ -213,6 +213,7 @@ Toutes lues dans le fork `cheparukhin/gint`, commit `4562f2a` (le commit épingl
   - **Décision** : PlusOS fait le moins de bascules possible (tests : 1 par opération) et n'écrit rien en mémoire basse. Ce code MMU ne sera écrit qu'avec des essais sur la vraie calculatrice : il touche au matériel, et un plantage n'abîme rien, mais il faut le bouton RESTART.
   - **Ce n'est pas un risque de brick** : rien n'est écrit dans la mémoire flash de l'OS, et un plantage se règle avec RESTART.
     https://github.com/cheparukhin/cgdoom-cg100/blob/main/docs/DEVELOPMENT.md
+- **Liste des fichiers** [lu le 01/12/2026, `src/fs/fugue/fugue_dir.c` et `fugue_stat.c`] : `opendir` lit tout le dossier d'un coup (BFile_FindFirst/FindNext) ; `stat` donne la taille (BFile_Ext_Stat). PlusOS fait les deux dans une seule bascule. **Non vérifié** : que `opendir("/")` liste bien la racine `\fls0` sur la Math+.
 - **Mode examen** : rien de nouveau. Aucune détection n'est inventée, et le menu secret est inaccessible parce que PlusOS ne peut pas être lancé en examen (C7).
 
 ## 11. Questions ouvertes (à vérifier plus tard)

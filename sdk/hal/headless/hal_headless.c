@@ -7,6 +7,7 @@
 // - fichiers dans un dossier choisi (par défaut le dossier courant).
 #include "headless.h"
 #include "../../src/hal.h"
+#include "../pc_list.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -154,4 +155,9 @@ bool plus_headless_write_ppm(char const *path, int scale)
         }
     }
     return fclose(fp) == 0;
+}
+
+bool hal_fs_list(void (*cb)(char const *name, long size, bool dir, void *ctx), void *ctx)
+{
+    return pc_list_dir(data_dir, cb, ctx);
 }

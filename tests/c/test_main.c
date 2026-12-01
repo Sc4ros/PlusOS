@@ -29,6 +29,7 @@ static struct { char const *group; struct test_case const *cases; } const groups
     { "launcher", launcher_tests },
     { "games", games_tests },
     { "courses", courses_tests },
+    { "tools", tools_tests },
 };
 
 int main(int argc, char **argv)

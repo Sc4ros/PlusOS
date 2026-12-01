@@ -54,6 +54,10 @@ static void open_memoire(void) { lc_open_game(&game_memoire); }
 static void open_demo(void)    { nav_push(&screen_demo); }
 static void open_stars(void)   { nav_push(&screen_stars); }
 static void open_about(void)   { nav_push(&screen_about); }
+static void open_chrono(void)  { nav_push(&screen_chrono); }
+static void open_timer(void)   { nav_push(&screen_timer); }
+static void open_convert(void) { nav_push(&screen_convert); }
+static void open_files(void)   { nav_push(&screen_files); }
 static void open_code(void)    { nav_push(&screen_code); }
 static void open_saves(void)   { nav_push(&screen_saves); }
 
@@ -71,6 +75,10 @@ static lc_app_t const apps[] = {
     { "Mémoire", "Memory", CAT_GAMES, ICON_MEMOIRE, 0, open_memoire, NULL, &game_memoire },
     { "Démo SDK", "SDK demo", CAT_GAMES, ICON_DEMO, 0, open_demo, NULL, NULL },
     { "Étoiles", "Stars", CAT_GAMES, ICON_STARS, LC_UNLOCK_BONUS, open_stars, NULL, NULL },
+    { "Chronomètre", "Stopwatch", CAT_TOOLS, ICON_CHRONO, 0, open_chrono, NULL, NULL },
+    { "Minuteur", "Timer", CAT_TOOLS, ICON_TIMER, 0, open_timer, NULL, NULL },
+    { "Convertisseur", "Converter", CAT_TOOLS, ICON_CONVERT, 0, open_convert, NULL, NULL },
+    { "Fichiers", "Files", CAT_TOOLS, ICON_FILES, 0, open_files, NULL, NULL },
     { "À propos", "About", CAT_TOOLS, ICON_INFO, 0, open_about, NULL, NULL },
     { "Langue", "Language", CAT_SETTINGS, ICON_LANG, 0, toggle_lang, value_lang, NULL },
     { "Thème", "Theme", CAT_SETTINGS, ICON_THEME, 0, next_theme, value_theme, NULL },
@@ -370,6 +378,45 @@ void icon_draw(int icon, int cx, int cy, bool selected)
         plus_gfx_hline(x + 6, x + 26, y + 21, PLUS_RGB(110, 170, 90));
         break;
     }
+    case ICON_CHRONO:
+        /* Chronomètre : cadran, bouton et aiguille */
+        plus_gfx_fill_rect(cx - 2, y, 5, 3, fg);
+        plus_gfx_fill_circle(cx, cy + 2, 10, PLUS_WHITE);
+        plus_gfx_circle(cx, cy + 2, 10, a);
+        plus_gfx_circle(cx, cy + 2, 9, a);
+        plus_gfx_line(cx, cy + 2, cx + 5, cy - 3, PLUS_RGB(230, 70, 80));
+        plus_gfx_vline(cx, cy - 6, cy + 2, fg);
+        break;
+    case ICON_TIMER:
+        /* Sablier */
+        plus_gfx_fill_rect(cx - 9, y, 19, 3, fg);
+        plus_gfx_fill_rect(cx - 9, y + 21, 19, 3, fg);
+        for(int i = 0; i < 9; i++) {
+            plus_gfx_hline(cx - 7 + i * 7 / 9, cx + 7 - i * 7 / 9, y + 3 + i, PLUS_RGB(220, 230, 250));
+            plus_gfx_hline(cx - i * 7 / 9, cx + i * 7 / 9, y + 12 + i, PLUS_RGB(220, 230, 250));
+        }
+        for(int i = 5; i < 9; i++)
+            plus_gfx_hline(cx - i * 7 / 9 + 1, cx + i * 7 / 9 - 1, y + 12 + i, PLUS_RGB(240, 190, 60));
+        plus_gfx_vline(cx, y + 10, y + 16, PLUS_RGB(240, 190, 60));
+        break;
+    case ICON_CONVERT:
+        /* Deux flèches opposées entre deux unités */
+        plus_gfx_fill_round_rect(x + 2, y + 2, 12, 20, 3, a);
+        plus_gfx_fill_round_rect(x + 18, y + 2, 12, 20, 3, PLUS_RGB(240, 150, 60));
+        plus_gfx_hline(x + 10, x + 22, cy - 3, fg);
+        plus_gfx_line(x + 19, cy - 6, x + 22, cy - 3, fg);
+        plus_gfx_hline(x + 10, x + 22, cy + 3, fg);
+        plus_gfx_line(x + 13, cy + 6, x + 10, cy + 3, fg);
+        break;
+    case ICON_FILES:
+        /* Dossier avec une feuille */
+        plus_gfx_fill_round_rect(x + 3, y + 2, 12, 6, 2, PLUS_RGB(230, 170, 50));
+        plus_gfx_fill_round_rect(x + 3, y + 5, 26, 18, 3, PLUS_RGB(250, 200, 80));
+        plus_gfx_fill_rect(x + 9, y + 2, 14, 10, PLUS_WHITE);
+        plus_gfx_hline(x + 11, x + 20, y + 5, PLUS_RGB(150, 160, 180));
+        plus_gfx_hline(x + 11, x + 18, y + 8, PLUS_RGB(150, 160, 180));
+        plus_gfx_fill_round_rect(x + 3, y + 10, 26, 13, 3, PLUS_RGB(250, 200, 80));
+        break;
     default:
         plus_gfx_rect(x, y, 32, 24, fg);
         break;

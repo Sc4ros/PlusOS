@@ -103,7 +103,8 @@ static void test_home_quit(void)
 {
     start();
     tap(PLUS_KEY_TAB_PREV);                  /* Réglages */
-    tap(PLUS_KEY_TAB_PREV);                  /* Outils : À propos */
+    tap(PLUS_KEY_TAB_PREV);                  /* Outils */
+    for(int i = 0; i < 4; i++) tap(PLUS_KEY_RIGHT);   /* À propos, la 5e */
     tap(PLUS_KEY_OK);
     CHECK(nav_top() == &screen_about);
     tap(PLUS_KEY_HOME);                      /* HOME : retour à l'accueil */

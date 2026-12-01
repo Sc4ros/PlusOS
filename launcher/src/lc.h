@@ -127,7 +127,8 @@ enum lc_icon {
     ICON_CODE, ICON_SAVE, ICON_KEYS, ICON_SCREEN,
     ICON_SNAKE, ICON_2048, ICON_BLOCS, ICON_MINES, ICON_MORPION, ICON_ALIGNE4,
     ICON_BRICKS, ICON_PONG, ICON_ENVOL, ICON_SUDOKU, ICON_MEMOIRE,
-    ICON_COURSE_MATH, ICON_COURSE_PHYS,
+    ICON_COURSE_MATH, ICON_COURSE_PHYS, ICON_CHRONO, ICON_TIMER, ICON_CONVERT,
+    ICON_FILES,
 };
 
 typedef struct {
@@ -167,6 +168,17 @@ extern lc_screen_t const screen_stars;
 extern lc_screen_t const screen_message;
 extern lc_screen_t const screen_confirm;
 extern lc_screen_t const screen_game;
+extern lc_screen_t const screen_chrono;
+extern lc_screen_t const screen_timer;
+extern lc_screen_t const screen_convert;
+extern lc_screen_t const screen_files;
+
+/* Outils (tools.c), exposés pour les tests. */
+uint32_t chrono_elapsed(void);
+double conv_value(int cat, int from, int to, double v);
+void conv_format(double v, char *buf, size_t size);
+/* Remet les outils à zéro (démarrage de PlusOS). */
+void tools_reset(void);
 
 /* Ouvre un petit jeu (écran titre, partie, pause, record). */
 void lc_open_game(plus_game_t const *g);

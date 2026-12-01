@@ -47,3 +47,8 @@ course_newton dcb099a8
 course_newton_p2 6873ab6c
 course_toc e9bf1c46
 transition_mid 0b5e2c57
+tools_tab b025d458
+tools_chrono 3df96ec0
+tools_timer 420fe41a
+tools_convert c294466c
+tools_files 41e355f2

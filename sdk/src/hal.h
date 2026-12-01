@@ -51,5 +51,10 @@ bool hal_clock(int *hours, int *minutes);
 int32_t hal_mem_free(void);
 /* Version de l'OS ("02.00.0000" sur la calculatrice), jamais NULL. */
 char const *hal_os_version(void);
+/* Appelle cb pour chaque élément à la racine du stockage utilisateur
+   (taille -1 pour un dossier). Sur la calculatrice, doit être appelée dans
+   un groupe plus_fs_batch(). Retourne false si la liste est impossible. */
+bool hal_fs_list(void (*cb)(char const *name, long size, bool dir, void *ctx),
+    void *ctx);
 
 #endif /* PLUS_HAL_H */

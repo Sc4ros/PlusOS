@@ -35,6 +35,17 @@ int plus_fs_batch(int (*fn)(void *ctx), void *ctx);
 /* Nombre de bascules faites depuis le lancement (journal, tests). */
 unsigned plus_fs_switch_count(void);
 
+/* Un élément de la racine du stockage. */
+typedef struct {
+    char name[32];
+    long size;          /* octets, -1 pour un dossier */
+    bool dir;
+} plus_fs_entry_t;
+
+/* Liste la racine du stockage, triée par nom (au plus max éléments).
+   Retourne le nombre d'éléments, ou -1 si la liste est impossible. */
+int plus_fs_list(plus_fs_entry_t *out, int max);
+
 /* Supprime un fichier. Retourne true s'il n'existe plus après l'appel. */
 bool plus_fs_remove(char const *name);
 /* Renomme un fichier (la destination ne doit pas exister). */

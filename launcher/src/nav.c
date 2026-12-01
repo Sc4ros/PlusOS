@@ -215,6 +215,7 @@ void launcher_init(bool safe_boot)
     fps_start = plus_time_ms();
     fps_frames = fps_value = 0;
     plus_log_clear();
+    tools_reset();
     plus_log("PlusOS %s, SDK %s", PLUSOS_VERSION, PLUS_SDK_VERSION);
     plus_log("%s, OS %s", plus_platform_name(), plus_sys_os_version());
 

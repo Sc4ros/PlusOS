@@ -23,6 +23,7 @@ set(LAUNCHER_CORE_SOURCES
   ${LAUNCHER_DIR}/src/pmd.c
   ${LAUNCHER_DIR}/src/screens.c
   ${LAUNCHER_DIR}/src/themes.c
+  ${LAUNCHER_DIR}/src/tools.c
   ${DEMO_DIR}/scene.c
   ${GAMES_DIR}/snake/snake.c
   ${GAMES_DIR}/g2048/g2048.c

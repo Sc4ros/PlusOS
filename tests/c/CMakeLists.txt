@@ -10,6 +10,7 @@ add_executable(plus_tests
   test_launcher.c
   test_games.c
   test_courses.c
+  test_tools.c
   ${LAUNCHER_CORE_SOURCES}
 )
 target_link_libraries(plus_tests PRIVATE plussdk_headless)
@@ -21,6 +22,7 @@ plussdk_warnings(plus_tests)
 
 set(PLUS_TEST_DATA ${CMAKE_CURRENT_BINARY_DIR}/data)
 file(MAKE_DIRECTORY ${PLUS_TEST_DATA})
+file(MAKE_DIRECTORY ${PLUS_TEST_DATA}/files)
 target_compile_definitions(plus_tests PRIVATE
   PLUS_TEST_DATA="${PLUS_TEST_DATA}"
   PLUS_GOLDEN_FILE="${CMAKE_CURRENT_SOURCE_DIR}/golden.txt")

@@ -131,7 +131,7 @@ Le dossier [`studio/`](studio) contient le site de PlusOS : une vitrine avec le 
 |---|---|
 | ![Accueil du site](docs/img/site_index.png) | ![Studio](docs/img/site_studio.png) |
 
-Les jeux décochés sont masqués par le fichier `PLUSOS.CFG` (`hide = SNAKE G2048`). Le site est assemblé par la CI (artefact `site-plusos-studio`) ; il n'est pas encore en ligne. Détails : [docs/STUDIO.md](docs/STUDIO.md).
+Les jeux décochés sont masqués par le fichier `PLUSOS.CFG` (`hide = SNAKE G2048`). **Le site est en ligne : https://sc4ros.github.io/PlusOS/** (mis à jour par la CI à chaque push sur `main`). Détails : [docs/STUDIO.md](docs/STUDIO.md).
 
 ## Installer
 

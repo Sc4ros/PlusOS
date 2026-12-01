@@ -26,9 +26,13 @@ python -m http.server -d site 8000
 ```
 
 La CI assemble le site à chaque compilation (artefact `site-plusos-studio`).
-**Il n'est pas publié automatiquement.** La mise en ligne sur GitHub Pages
-est une décision du propriétaire du dépôt. Un dépôt privé demande en plus
-une offre GitHub payante.
+À chaque push sur `main`, le job « Déploiement du site » le publie sur
+GitHub Pages : https://sc4ros.github.io/PlusOS/ . Pour le republier à la
+main : onglet Actions > Build > Run workflow, sur la branche `main`.
+
+Pages est réglé sur la source « GitHub Actions » (Settings > Pages). Ça
+marche parce que le dépôt est public ; un dépôt privé demanderait une offre
+GitHub payante.
 
 ## Le Studio (version 1)
 

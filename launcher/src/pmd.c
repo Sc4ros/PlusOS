@@ -42,7 +42,7 @@ static struct { char const *name; char const *utf8; } const symbols[] = {
 
 /* Nombre de commandes inconnues rencontrées (pour pmd_check). */
 static int unknown_commands;
-static char unknown_name[24];
+static char unknown_name[32];
 
 static bool is_operator(uint32_t c)
 {

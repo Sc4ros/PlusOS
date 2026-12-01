@@ -196,6 +196,14 @@ void lc_bar(char const *title)
 
 /* --- Démarrage --- */
 
+static int load_files(void *ctx)
+{
+    (void)ctx;
+    lc_save_status = plus_save_load();
+    config_load();
+    return 0;
+}
+
 void launcher_init(bool safe_boot)
 {
     depth = 0;
@@ -211,10 +219,10 @@ void launcher_init(bool safe_boot)
     plus_log("%s, OS %s", plus_platform_name(), plus_sys_os_version());
 
     plus_save_set_file("PLUSOS.SAV");
-    lc_save_status = plus_save_load();
+    /* Sauvegarde et configuration lues en une seule bascule vers l'OS. */
+    plus_fs_batch(load_files, NULL);
     plus_log("Sauvegarde : état %d, %d sections", (int)lc_save_status,
         plus_save_count());
-    config_load();
 
     if(safe_boot) {
         /* Démarrage sûr : réglages du lanceur seulement. Les sauvegardes des

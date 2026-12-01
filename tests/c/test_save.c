@@ -262,7 +262,39 @@ static void test_custom_file(void)
     clean_files();
 }
 
+/* Sur la calculatrice, chaque groupe d'opérations est une bascule vers l'OS :
+   un chargement et une écriture de sauvegarde n'en font qu'une chacun. */
+static int nested(void *ctx)
+{
+    int *calls = ctx;
+    (*calls)++;
+    plus_fs_write("NESTED.BIN", "x", 1);
+    plus_fs_remove("NESTED.BIN");
+    return 42;
+}
+
+static void test_one_switch_per_operation(void)
+{
+    unsigned before = plus_fs_switch_count();
+    plus_save_put("GAME", 1, "abc", 3);
+    CHECK_EQ(plus_save_commit(), PLUS_SAVE_OK);
+    CHECK_EQ(plus_fs_switch_count() - before, 1);
+
+    before = plus_fs_switch_count();
+    CHECK_EQ(plus_save_load(), PLUS_SAVE_OK);
+    CHECK_EQ(plus_fs_switch_count() - before, 1);
+
+    /* Les opérations faites dans un groupe ne rebasculent pas. */
+    int calls = 0;
+    before = plus_fs_switch_count();
+    CHECK_EQ(plus_fs_batch(nested, &calls), 42);
+    CHECK_EQ(calls, 1);
+    CHECK_EQ(plus_fs_switch_count() - before, 1);
+    CHECK(!plus_fs_exists("NESTED.BIN"));
+}
+
 struct test_case const save_tests[] = {
+    { "one_switch_per_operation", test_one_switch_per_operation },
     { "crc32", test_crc32 },
     { "fs", test_fs },
     { "new_and_roundtrip", test_new_and_roundtrip },

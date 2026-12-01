@@ -10,6 +10,7 @@
 #include <gint/keyboard.h>
 #include <gint/timer.h>
 #include <gint/defs/call.h>
+#include <gint/gint.h>
 #include <stdio.h>
 #include <string.h>
 #include "hello.h"
@@ -78,12 +79,15 @@ static void draw_step(struct sysinfo const *si, int i, int prev)
     dupdate();
 }
 
-static bool write_keys_txt(struct sysinfo const *si)
+/* Exécutée dans le monde de l'OS (gint_world_switch) : gint ne passe pas
+   lui-même dans ce monde pour les fichiers (voir <gint/bfile.h>). */
+static int write_keys_txt_os(void *arg)
 {
+    struct sysinfo const *si = arg;
     /* gint traduit "/KEYS.TXT" en \\fls0\KEYS.TXT (src/fs/fugue). On ne
        touche qu'à ce fichier, à la racine du stockage utilisateur. */
     FILE *fp = fopen("/KEYS.TXT", "w");
-    if(!fp) return false;
+    if(!fp) return 0;
 
     fprintf(fp, "# PlusOS Hello Math+ %s - test clavier\n", PLUSOS_VERSION);
     fprintf(fp, "# model=%s\n# os=%s\n# api=%d\n", si->model, si->os_version,
@@ -99,6 +103,11 @@ static bool write_keys_txt(struct sysinfo const *si)
     }
     int rc = fclose(fp);
     return rc == 0;
+}
+
+static bool write_keys_txt(struct sysinfo const *si)
+{
+    return gint_world_switch(GINT_CALL(write_keys_txt_os, (void *)si)) != 0;
 }
 
 void keytest_guided(struct sysinfo const *si)

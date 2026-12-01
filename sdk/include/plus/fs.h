@@ -26,6 +26,15 @@ long plus_fs_size(char const *name);
 /* Écrit (remplace) tout un fichier. Retourne true si tout s'est bien passé. */
 bool plus_fs_write(char const *name, void const *data, size_t size);
 bool plus_fs_exists(char const *name);
+/* Groupe plusieurs opérations sur les fichiers : fn(ctx) s'exécute en une
+   seule fois, et les plus_fs_* appelés dedans ne refont pas de bascule.
+   Sur la calculatrice, chaque groupe est une bascule vers l'OS
+   (gint_world_switch), obligatoire pour toucher aux fichiers ; on en fait
+   le moins possible. Retourne ce que retourne fn. */
+int plus_fs_batch(int (*fn)(void *ctx), void *ctx);
+/* Nombre de bascules faites depuis le lancement (journal, tests). */
+unsigned plus_fs_switch_count(void);
+
 /* Supprime un fichier. Retourne true s'il n'existe plus après l'appel. */
 bool plus_fs_remove(char const *name);
 /* Renomme un fichier (la destination ne doit pas exister). */

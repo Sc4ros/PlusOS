@@ -203,6 +203,16 @@ Toutes lues dans le fork `cheparukhin/gint`, commit `4562f2a` (le commit épingl
 - **Batterie** : aucune fonction de lecture trouvée dans les en-têtes de gint. La barre du haut n'affiche donc pas la batterie. À rechercher plus tard, sans deviner de registre.
 - **Mode examen et données** [rapporté, manuel Casio fx-CG100 v2.20, lu le 01/12/2026] : la mémoire principale est sauvegardée à l'entrée et restaurée à la sortie ; ce qui est créé pendant l'examen est effacé ; sortie automatique au bout d'environ 12 h, ou en branchant puis débranchant un ordinateur. Le manuel ne dit **pas** ce que deviennent les fichiers de la mémoire de stockage (où sont `PlusOS.g3a`, `PLUSOS.SAV`), ni le patch MPM. Non vérifié : à tester sur la calculatrice avec une sauvegarde sur PC.
   https://support.casio.com/global/en/calc/manual/fx-CG100_1AUGRAPHv220_en/BONDSYaooxarfm.html
+- **Fichiers et bascule vers l'OS** [lu le 01/12/2026] :
+  - Le commentaire de `include/gint/bfile.h` dit que BFile ne marche pas depuis le monde de gint. Les fonctions Unix et C99 de gint (`open`, `fopen`, `rename`…) l'appellent sans basculer d'elles-mêmes : il faut les appeler dans `gint_world_switch(GINT_CALL(f, …))`, sinon l'add-in risque de planter. La doc de CGDoom-cg100 (`docs/PLATFORM.md` §4) le confirme.
+  - **Correction** : jusqu'au commit `fc7fc05`, PlusSDK et Hello Math+ appelaient `fopen` sans bascule. Maintenant, chaque opération passe par `plus_fs_batch()`. Un chargement de sauvegarde, une écriture de sauvegarde et le démarrage de PlusOS (sauvegarde + `PLUSOS.CFG`) font **une seule bascule** chacun.
+    https://github.com/cheparukhin/gint/blob/4562f2a/include/gint/bfile.h
+- **Risque restant : la MMU pendant une bascule** [rapporté, CGDoom-cg100 `docs/DEVELOPMENT.md` §2.5 et `docs/PLATFORM.md` §4, lu le 01/12/2026] :
+  - MPM place l'add-in à `0x00300000` avec des entrées UTLB de 64 Kio. Pendant une bascule, l'OS exécute `LDTLB` et peut écraser une entrée de notre code ; le gestionnaire de gint saute alors vers la passerelle d'appels système de la fx-CG50, morte sur la CG100, et l'add-in plante.
+  - CGDoom s'en protège avec son propre gestionnaire d'échec TLB et un « épinglage » des entrées sous URB, réparé après chaque bascule. Le fork de gint ne contient pas de correctif : aucun commit après `4562f2a`, vérifié le 01/12/2026.
+  - **Décision** : PlusOS fait le moins de bascules possible (tests : 1 par opération) et n'écrit rien en mémoire basse. Ce code MMU ne sera écrit qu'avec des essais sur la vraie calculatrice : il touche au matériel, et un plantage n'abîme rien, mais il faut le bouton RESTART.
+  - **Ce n'est pas un risque de brick** : rien n'est écrit dans la mémoire flash de l'OS, et un plantage se règle avec RESTART.
+    https://github.com/cheparukhin/cgdoom-cg100/blob/main/docs/DEVELOPMENT.md
 - **Mode examen** : rien de nouveau. Aucune détection n'est inventée, et le menu secret est inaccessible parce que PlusOS ne peut pas être lancé en examen (C7).
 
 ## 11. Questions ouvertes (à vérifier plus tard)

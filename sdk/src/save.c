@@ -254,8 +254,11 @@ static bool usable(plus_save_status_t st)
     return st == PLUS_SAVE_OK || st == PLUS_SAVE_PARTIAL;
 }
 
-plus_save_status_t plus_save_load(void)
+/* Tout le chargement se fait dans un seul groupe d'opérations (une seule
+   bascule vers l'OS sur la calculatrice). */
+static int load_batch(void *p)
 {
+    plus_save_status_t *out = p;
     bool tmp_missing, main_missing;
 
     /* Un .TMP valide est forcément plus récent que le .SAV : il vient d'une
@@ -264,14 +267,23 @@ plus_save_status_t plus_save_load(void)
     if(!tmp_missing && usable(st)) {
         plus_fs_remove(file_name);
         plus_fs_rename(tmp_name, file_name);
-        return PLUS_SAVE_RECOVERED;
+        *out = PLUS_SAVE_RECOVERED;
+        return 0;
     }
     /* .TMP abîmé (coupure pendant son écriture) : il ne sert à rien. */
     if(!tmp_missing) plus_fs_remove(tmp_name);
 
     st = load_file(file_name, &main_missing);
-    if(main_missing) { plus_save_reset_all(); return PLUS_SAVE_NEW; }
+    if(main_missing) { plus_save_reset_all(); *out = PLUS_SAVE_NEW; return 0; }
     if(!usable(st)) plus_save_reset_all();
+    *out = st;
+    return 0;
+}
+
+plus_save_status_t plus_save_load(void)
+{
+    plus_save_status_t st = PLUS_SAVE_IO_ERROR;
+    plus_fs_batch(load_batch, &st);
     return st;
 }
 
@@ -310,6 +322,30 @@ static uint8_t *serialize(size_t *out_size)
     return buf;
 }
 
+struct commit_ctx {
+    uint8_t const *buf;
+    uint8_t *check;
+    size_t size;
+    plus_save_status_t status;
+};
+
+static int commit_batch(void *p)
+{
+    struct commit_ctx *c = p;
+    /* 1. Écrire le .TMP, 2. le relire pour vérifier, 3. remplacer le .SAV. */
+    if(plus_fs_write(tmp_name, c->buf, c->size) &&
+       plus_fs_read(tmp_name, c->check, c->size) == (long)c->size &&
+       !memcmp(c->buf, c->check, c->size)) {
+        plus_fs_remove(file_name);
+        if(plus_fs_rename(tmp_name, file_name)) c->status = PLUS_SAVE_OK;
+        /* Sinon le .TMP valide reste là et sera récupéré au prochain chargement. */
+    }
+    else {
+        plus_fs_remove(tmp_name);
+    }
+    return 0;
+}
+
 plus_save_status_t plus_save_commit(void)
 {
     size_t size;
@@ -319,17 +355,10 @@ plus_save_status_t plus_save_commit(void)
     plus_save_status_t st = PLUS_SAVE_IO_ERROR;
     uint8_t *check = malloc(size);
 
-    /* 1. Écrire le .TMP, 2. le relire pour vérifier, 3. remplacer le .SAV. */
-    if(check && plus_fs_write(tmp_name, buf, size) &&
-       plus_fs_read(tmp_name, check, size) == (long)size &&
-       !memcmp(buf, check, size)) {
-        plus_fs_remove(file_name);
-        if(plus_fs_rename(tmp_name, file_name)) st = PLUS_SAVE_OK;
-        /* Sinon le .TMP valide reste là et sera récupéré au prochain chargement. */
-    }
-    else {
-        plus_fs_remove(tmp_name);
-    }
+    /* Les trois étapes dans un seul groupe (une seule bascule vers l'OS). */
+    struct commit_ctx ctx = { buf, check, size, PLUS_SAVE_IO_ERROR };
+    if(check) plus_fs_batch(commit_batch, &ctx);
+    st = ctx.status;
     free(check);
     free(buf);
     return st;

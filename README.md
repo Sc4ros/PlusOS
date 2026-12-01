@@ -43,7 +43,7 @@ La calculatrice n'a pas de calcul en virgule flottante : toute la 3D est faite a
 | ![Raquettes](docs/img/pong.png) | ![Morpion](docs/img/morpion.png) | |
 | **Raquettes** : renvoie la balle, le premier à 7 points gagne | **Morpion** : contre l'ordinateur, en série de manches | |
 
-En plus de ces 11 jeux et des 2 jeux en 3D, il y a la **démo du SDK** et un jeu bonus caché.
+Et aussi **Orbite** (tir spatial en vagues), **Caisses** (8 niveaux de caisses à pousser, tous vérifiés solubles par un solveur) et **Solitaire** (la réussite classique). En tout : **16 jeux**, la **démo du SDK** et un jeu bonus caché.
 
 Chaque jeu a :
 
@@ -176,7 +176,7 @@ python tools/make_screenshots.py build-pc/tools/shots/plus_shots
 - [x] SDK commun calculatrice / PC, avec tests
 - [x] Lanceur : accueil, réglages, thèmes, menu secret, démarrage sûr, sortie d'urgence
 - [x] 11 jeux : Snake, 2048, Blocs, Casse-briques, Démineur, Aligne 4, Morpion, Raquettes, Envol, Sudoku, Mémoire
-- [ ] Encore des jeux : tir spatial, Sokoban, Solitaire
+- [x] Encore des jeux : Orbite (tir spatial), Caisses (puzzle), Solitaire
 - [x] Cours : fiches de maths et de physique, avec formules
 - [ ] Plus de fiches, et lecture de fiches copiées sur la calculatrice
 - [x] Outils : chronomètre, minuteur, convertisseur, explorateur de fichiers

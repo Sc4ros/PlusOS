@@ -12,6 +12,7 @@ add_executable(plus_tests
   test_courses.c
   test_tools.c
   test_3d.c
+  test_more.c
   ${LAUNCHER_CORE_SOURCES}
 )
 target_link_libraries(plus_tests PRIVATE plussdk_headless)

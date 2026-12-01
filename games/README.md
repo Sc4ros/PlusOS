@@ -22,6 +22,9 @@ Le jeu ne gère que la partie en cours. Son horloge part de 0 et s'arrête penda
 | Envol | `envol/` | `ENVOL` | OK, ↑ ou EXE : remonter |
 | Sudoku | `sudoku/` | `SUDOKU` | Flèches, 1 à 9, DEL ou 0 pour effacer |
 | Mémoire | `memoire/` | `MEMOIRE` | Flèches (ou 8 6 2 4) |
+| Orbite | `orbite/` | `ORBITE` | Maintenir ← → et OK (tir) |
+| Caisses | `caisses/` | `CAISSES` | Flèches, DEL annuler, EXE recommencer |
+| Solitaire | `solitaire/` | `SOLITAIR` | Flèches, OK prendre/poser, ↑ ↓ nombre de cartes, EXE vers les fondations |
 | Dédale 3D | `dedale/` | `DEDALE` | ↑ ↓ avancer, ← → tourner, 4 6 pas de côté, OK carte |
 | Cubes 3D | `cubes/` | `CUBES` | ↑ ↓ ← → marcher et tourner, 8 2 regarder, 4 6 pas de côté, EXE sauter, OK poser, DEL casser, TAB bloc, SHIFT qualité |
 
@@ -29,7 +32,7 @@ Les jeux 3D utilisent `<plus/fixed.h>` : sinus et cosinus en entiers (Q14), angl
 
 Pour Morpion et Aligne 4, on joue une série de manches contre l'ordinateur : une victoire rapporte 3 points, un nul 1 point, et la série s'arrête à la première défaite. L'ordinateur de Morpion se trompe une fois sur quatre (sinon il est imbattable). Celui d'Aligne 4 prévoit 4 coups d'avance.
 
-Les graphismes, les couleurs et les textes sont originaux, faits pour PlusOS. Blocs reprend un genre de jeu connu (des pièces de 4 cases qui tombent), mais pas le nom, les couleurs ni l'apparence d'un jeu existant.
+Les graphismes, les couleurs et les textes sont originaux, faits pour PlusOS. Caisses a des niveaux originaux, et un test prouve que chacun a une solution (solveur en largeur dans `tests/c/test_more.c`). Blocs reprend un genre de jeu connu (des pièces de 4 cases qui tombent), mais pas le nom, les couleurs ni l'apparence d'un jeu existant.
 
 ## Ajouter un jeu
 

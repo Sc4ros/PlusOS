@@ -59,3 +59,6 @@ tools_files 41e355f2
 3d_cubes c2ce7f5b
 3d_cubes_fast 6091e1e7
 3d_cubes_build 10e44753
+more_orbite 8e52ce68
+more_caisses 30c22df7
+more_solitaire 2f2988d0

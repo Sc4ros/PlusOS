@@ -31,21 +31,25 @@ static struct { char const *group; struct test_case const *cases; } const groups
     { "courses", courses_tests },
     { "tools", tools_tests },
     { "3d", threed_tests },
+    { "more", more_tests },
 };
 
 int main(int argc, char **argv)
 {
     char const *filter = argc > 1 ? argv[1] : NULL;
+    char const *only = argc > 2 ? argv[2] : NULL;   /* nom d'un test précis */
     int ran = 0;
 
     for(size_t g = 0; g < sizeof groups / sizeof *groups; g++) {
         if(filter && !strstr(groups[g].group, filter)) continue;
         for(struct test_case const *t = groups[g].cases; t->name; t++) {
+            if(only && strcmp(t->name, only)) continue;
             int before = test_failures;
             test_reset();
             t->fn();
             printf("[%s] %s.%s\n", test_failures == before ? " ok " : "FAIL",
                 groups[g].group, t->name);
+            fflush(stdout);   /* utile si un test se bloque */
             ran++;
         }
     }

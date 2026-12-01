@@ -38,6 +38,9 @@ set(LAUNCHER_CORE_SOURCES
   ${GAMES_DIR}/memoire/memoire.c
   ${GAMES_DIR}/dedale/dedale.c
   ${GAMES_DIR}/cubes/cubes.c
+  ${GAMES_DIR}/orbite/orbite.c
+  ${GAMES_DIR}/caisses/caisses.c
+  ${GAMES_DIR}/solitaire/solitaire.c
 )
 get_directory_property(LAUNCHER_HAS_PARENT PARENT_DIRECTORY)
 if(LAUNCHER_HAS_PARENT)

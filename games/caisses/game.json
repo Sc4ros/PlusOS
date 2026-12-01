@@ -1,0 +1,7 @@
+{
+  "id": "caisses",
+  "save_id": "CAISSES",
+  "name": { "fr": "Caisses", "en": "Crates" },
+  "category": "games",
+  "builtin": true
+}

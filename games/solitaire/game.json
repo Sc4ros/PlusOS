@@ -1,0 +1,7 @@
+{
+  "id": "solitaire",
+  "save_id": "SOLITAIR",
+  "name": { "fr": "Solitaire", "en": "Solitaire" },
+  "category": "games",
+  "builtin": true
+}

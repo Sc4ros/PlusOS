@@ -53,6 +53,9 @@ static void open_sudoku(void)  { lc_open_game(&game_sudoku); }
 static void open_memoire(void) { lc_open_game(&game_memoire); }
 static void open_dedale(void)  { lc_open_game(&game_dedale); }
 static void open_cubes(void)   { lc_open_game(&game_cubes); }
+static void open_orbite(void)  { lc_open_game(&game_orbite); }
+static void open_caisses(void) { lc_open_game(&game_caisses); }
+static void open_solitaire(void) { lc_open_game(&game_solitaire); }
 static void open_demo(void)    { nav_push(&screen_demo); }
 static void open_stars(void)   { nav_push(&screen_stars); }
 static void open_about(void)   { nav_push(&screen_about); }
@@ -77,6 +80,9 @@ static lc_app_t const apps[] = {
     { "Envol", "Glide", CAT_GAMES, ICON_ENVOL, 0, open_envol, NULL, &game_envol },
     { "Sudoku", "Sudoku", CAT_GAMES, ICON_SUDOKU, 0, open_sudoku, NULL, &game_sudoku },
     { "Mémoire", "Memory", CAT_GAMES, ICON_MEMOIRE, 0, open_memoire, NULL, &game_memoire },
+    { "Orbite", "Orbit", CAT_GAMES, ICON_ORBITE, 0, open_orbite, NULL, &game_orbite },
+    { "Caisses", "Crates", CAT_GAMES, ICON_CAISSES, 0, open_caisses, NULL, &game_caisses },
+    { "Solitaire", "Solitaire", CAT_GAMES, ICON_SOLITAIRE, 0, open_solitaire, NULL, &game_solitaire },
     { "Démo SDK", "SDK demo", CAT_GAMES, ICON_DEMO, 0, open_demo, NULL, NULL },
     { "Étoiles", "Stars", CAT_GAMES, ICON_STARS, LC_UNLOCK_BONUS, open_stars, NULL, NULL },
     { "Chronomètre", "Stopwatch", CAT_TOOLS, ICON_CHRONO, 0, open_chrono, NULL, NULL },
@@ -451,6 +457,32 @@ void icon_draw(int icon, int cx, int cy, bool selected)
         plus_gfx_vline(ox, oy + 8, oy + 21, PLUS_RGB(60, 40, 30));
         break;
     }
+    case ICON_ORBITE:
+        plus_gfx_fill_rect(x, y, 32, 24, PLUS_RGB(6, 8, 22));
+        plus_gfx_pixel(x + 4, y + 4, PLUS_WHITE);
+        plus_gfx_pixel(x + 27, y + 8, PLUS_WHITE);
+        plus_gfx_fill_round_rect(x + 5, y + 4, 10, 4, 2, PLUS_RGB(240, 90, 120));
+        plus_gfx_fill_round_rect(x + 18, y + 4, 10, 4, 2, PLUS_RGB(90, 170, 250));
+        plus_gfx_fill_rect(x + 15, y + 11, 2, 4, PLUS_RGB(255, 240, 120));
+        for(int i = 0; i < 6; i++) plus_gfx_hline(cx - i, cx + i, y + 17 + i, PLUS_RGB(220, 230, 255));
+        break;
+    case ICON_CAISSES:
+        plus_gfx_fill_rect(x, y, 32, 24, PLUS_RGB(222, 212, 190));
+        plus_gfx_fill_round_rect(x + 3, y + 7, 12, 12, 2, PLUS_RGB(200, 140, 70));
+        plus_gfx_rect(x + 5, y + 9, 8, 8, PLUS_RGB(130, 90, 40));
+        plus_gfx_circle(x + 24, y + 13, 4, PLUS_RGB(220, 70, 80));
+        plus_gfx_fill_circle(x + 24, y + 13, 1, PLUS_RGB(220, 70, 80));
+        plus_gfx_fill_rect(x, y, 32, 3, PLUS_RGB(120, 100, 140));
+        plus_gfx_fill_rect(x, y + 21, 32, 3, PLUS_RGB(120, 100, 140));
+        break;
+    case ICON_SOLITAIRE:
+        plus_gfx_fill_rect(x, y, 32, 24, PLUS_RGB(20, 120, 76));
+        plus_gfx_fill_round_rect(x + 3, y + 3, 14, 19, 2, PLUS_WHITE);
+        plus_text(x + 5, y + 5, PLUS_RGB(30, 30, 40), "♠");
+        plus_gfx_fill_round_rect(x + 14, y + 2, 14, 19, 2, PLUS_WHITE);
+        plus_gfx_round_rect(x + 14, y + 2, 14, 19, 2, PLUS_RGB(150, 156, 170));
+        plus_text(x + 18, y + 8, PLUS_RGB(210, 40, 50), "♥");
+        break;
     default:
         plus_gfx_rect(x, y, 32, 24, fg);
         break;

@@ -1,0 +1,7 @@
+{
+  "id": "orbite",
+  "save_id": "ORBITE",
+  "name": { "fr": "Orbite", "en": "Orbit" },
+  "category": "games",
+  "builtin": true
+}

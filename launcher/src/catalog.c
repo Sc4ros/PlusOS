@@ -69,14 +69,14 @@ static lc_app_t const apps[] = {
     { "Envol", "Glide", CAT_GAMES, ICON_ENVOL, 0, open_envol, NULL, &game_envol },
     { "Sudoku", "Sudoku", CAT_GAMES, ICON_SUDOKU, 0, open_sudoku, NULL, &game_sudoku },
     { "Mémoire", "Memory", CAT_GAMES, ICON_MEMOIRE, 0, open_memoire, NULL, &game_memoire },
-    { "Démo SDK", "SDK demo", CAT_GAMES, ICON_DEMO, 0, open_demo, NULL },
-    { "Étoiles", "Stars", CAT_GAMES, ICON_STARS, LC_UNLOCK_BONUS, open_stars, NULL },
-    { "À propos", "About", CAT_TOOLS, ICON_INFO, 0, open_about, NULL },
-    { "Langue", "Language", CAT_SETTINGS, ICON_LANG, 0, toggle_lang, value_lang },
-    { "Thème", "Theme", CAT_SETTINGS, ICON_THEME, 0, next_theme, value_theme },
-    { "Animation", "Animation", CAT_SETTINGS, ICON_ANIM, 0, toggle_anim, value_anim },
-    { "Code", "Code", CAT_SETTINGS, ICON_CODE, 0, open_code, NULL },
-    { "Sauvegardes", "Saves", CAT_SETTINGS, ICON_SAVE, 0, open_saves, NULL },
+    { "Démo SDK", "SDK demo", CAT_GAMES, ICON_DEMO, 0, open_demo, NULL, NULL },
+    { "Étoiles", "Stars", CAT_GAMES, ICON_STARS, LC_UNLOCK_BONUS, open_stars, NULL, NULL },
+    { "À propos", "About", CAT_TOOLS, ICON_INFO, 0, open_about, NULL, NULL },
+    { "Langue", "Language", CAT_SETTINGS, ICON_LANG, 0, toggle_lang, value_lang, NULL },
+    { "Thème", "Theme", CAT_SETTINGS, ICON_THEME, 0, next_theme, value_theme, NULL },
+    { "Animation", "Animation", CAT_SETTINGS, ICON_ANIM, 0, toggle_anim, value_anim, NULL },
+    { "Code", "Code", CAT_SETTINGS, ICON_CODE, 0, open_code, NULL, NULL },
+    { "Sauvegardes", "Saves", CAT_SETTINGS, ICON_SAVE, 0, open_saves, NULL, NULL },
 };
 
 char const *cat_name(int cat)

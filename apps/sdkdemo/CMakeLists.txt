@@ -3,9 +3,10 @@
 # Calculatrice : tools/build_g3a.sh (configure ce dossier avec FXCG50.cmake).
 # PC : CMakeLists.txt à la racine du dépôt (cible plus_sdkdemo).
 cmake_minimum_required(VERSION 3.16)
+# project() charge la chaîne fxSDK (FXSDK_PLATFORM) : il doit venir avant le test.
+project(PlusSDKDemo VERSION 0.1.0 LANGUAGES C)
 
 if(DEFINED FXSDK_PLATFORM)
-  project(PlusSDKDemo VERSION 0.1.0 LANGUAGES C)
   set(PLATFORM "cw" CACHE STRING "Cible : cw (Graph Math+) ou cg (Graph 90+E)")
   set_property(CACHE PLATFORM PROPERTY STRINGS cw cg)
   if(NOT PLATFORM MATCHES "^(cw|cg)$")

@@ -323,7 +323,7 @@ void conv_format(double v, char *buf, size_t size)
     long scaled = (long)(v * (double)mult + 0.5);
     ip = scaled / mult;
     long frac = scaled % mult;
-    char fbuf[16] = "";
+    char fbuf[32] = "";   /* assez pour un long sur 64 bits (GCC le vérifie) */
     if(decimals > 0 && frac) {
         snprintf(fbuf, sizeof fbuf, ".%0*ld", decimals, frac);
         size_t n = strlen(fbuf);

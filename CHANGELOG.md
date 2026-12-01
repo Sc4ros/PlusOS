@@ -1,6 +1,6 @@
 # Journal des versions
 
-## 0.1.0 (non publiée sur calculatrice)
+## 0.1.0 (01/12/2026, préversion)
 
 Première version complète. Elle compile et passe tous les tests automatiques
 sur PC (Windows et Linux). **Elle n'a pas encore été testée sur une vraie

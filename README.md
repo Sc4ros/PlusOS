@@ -138,7 +138,7 @@ Les jeux décochés sont masqués par le fichier `PLUSOS.CFG` (`hide = SNAKE G20
 Il faut une **Graph Math+ (fx-CG100) avec l'OS 02.00** et un **ordinateur Windows** (pour installer MPM une fois).
 
 1. **Installe MPM** avec l'installeur de [Planète Casio](https://www.planet-casio.com/). C'est lui qui permet de lancer des add-ins sur la Graph Math+. **Ne mets plus à jour l'OS de la calculatrice ensuite**, sinon MPM ne marchera plus.
-2. **Télécharge `PlusOS_cw.g3a`** dans les artefacts de la dernière compilation : onglet *Actions*, puis artefact `g3a-graph-math-plus`.
+2. **Télécharge `PlusOS_cw.g3a`** dans la [dernière version](https://github.com/Sc4ros/PlusOS/releases) (ou dans les artefacts de la CI, onglet *Actions*).
 3. **Branche la calculatrice** en USB et choisis le mode clé USB.
 4. **Copie `PlusOS_cw.g3a` à la racine** de la calculatrice, puis éjecte-la proprement.
 5. Sur la calculatrice : **HOME → TOOLS → PlusOS**.

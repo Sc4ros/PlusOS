@@ -123,3 +123,33 @@ jobs:
           name: g3a-graph-90e
           path: dist/*_cg.g3a
           if-no-files-found: error
+
+  # Sur un tag vX.Y.Z : version GitHub avec les .g3a, PlusOS Lite et le site.
+  release:
+    name: Publication de la version
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [tests, pc-linux, pc-windows, g3a]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+      - name: Fichiers de la version
+        run: |
+          mkdir -p out
+          cp art/g3a-graph-math-plus/PlusOS_cw.g3a out/
+          cp art/g3a-graph-90e/PlusOS_cg.g3a out/
+          (cd art/plusos-lite && zip -r ../../out/PlusOS-Lite.zip .)
+          (cd art/site-plusos-studio && zip -r ../../out/PlusOS-Studio-site.zip .)
+          ls -la out
+      - name: Création de la version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" out/* \
+            --title "PlusOS $GITHUB_REF_NAME" \
+            --notes-file .github/release-notes.md \
+            --prerelease

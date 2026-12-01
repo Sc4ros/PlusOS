@@ -32,7 +32,7 @@ class BuildSiteTest(unittest.TestCase):
             self.assertEqual(build_site.main(["--dist", str(dist), "--out", str(out)]), 0)
             data = json.loads((out / "data/catalog.json").read_text(encoding="utf-8"))
             ids = [g["id"] for g in data["games"]]
-            self.assertEqual(ids[:3], ["dedale", "cubes", "snake"])     # ordre du lanceur
+            self.assertEqual(ids[:3], ["dedale", "cubes", "sauts"])     # ordre du lanceur
             self.assertEqual(len(ids), len(list((ROOT / "games").glob("*/game.json"))))
             for g in data["games"]:
                 self.assertTrue(g["help"]["fr"], g["id"])

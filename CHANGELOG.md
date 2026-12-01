@@ -9,14 +9,15 @@ Graph Math+.**
 ### Lanceur
 - Animation de démarrage, accueil en grille avec onglets (Jeux, Cours,
   Outils), sélection animée, transitions entre écrans.
-- Réglages : langue (français, anglais), thèmes, luminosité de l'accent.
+- Réglages : langue (français, anglais), thèmes, animations ; écran des sauvegardes.
 - Écrans communs des jeux : titre avec record, pause, fin de partie.
 - Sortie d'urgence SHIFT + ALPHA + AC.
 - Menu secret par code (ouverture uniquement, aucun lien avec le mode examen).
 - Le fichier `PLUSOS.CFG` permet de masquer des jeux (`hide = ...`).
 
-### Jeux (16, plus un jeu bonus)
+### Jeux (17, plus un jeu bonus)
 - 3D : Dédale (labyrinthe texturé), Cubes (monde en cubes à construire).
+- Plateformes : Sauts (3 niveaux, prouvés jouables par un robot de test).
 - Snake, 2048, Blocs, Démineur, Morpion, Aligne 4, Casse-briques,
   Raquettes, Envol, Sudoku, Mémoire, Orbite, Caisses, Solitaire.
 

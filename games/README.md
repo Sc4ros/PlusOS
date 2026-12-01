@@ -27,16 +27,14 @@ Le jeu ne gère que la partie en cours. Son horloge part de 0 et s'arrête penda
 | Solitaire | `solitaire/` | `SOLITAIR` | Flèches, OK prendre/poser, ↑ ↓ nombre de cartes, EXE vers les fondations |
 | Dédale 3D | `dedale/` | `DEDALE` | ↑ ↓ avancer, ← → tourner, 4 6 pas de côté, OK carte |
 | Cubes 3D | `cubes/` | `CUBES` | ↑ ↓ ← → marcher et tourner, 8 2 regarder, 4 6 pas de côté, EXE sauter, OK poser, DEL casser, TAB bloc, SHIFT qualité |
+| Sauts | `sauts/` | `SAUTS` | ← → courir, OK, ↑ ou EXE sauter (tenir = plus haut) |
 
 Les jeux 3D utilisent `<plus/fixed.h>` : sinus et cosinus en entiers (Q14), angles de 0 à 1023.
 
 Pour Morpion et Aligne 4, on joue une série de manches contre l'ordinateur : une victoire rapporte 3 points, un nul 1 point, et la série s'arrête à la première défaite. L'ordinateur de Morpion se trompe une fois sur quatre (sinon il est imbattable). Celui d'Aligne 4 prévoit 4 coups d'avance.
 
-Les graphismes, les couleurs et les textes sont originaux, faits pour PlusOS. Caisses a des niveaux originaux, et un test prouve que chacun a une solution (solveur en largeur dans `tests/c/test_more.c`). Blocs reprend un genre de jeu connu (des pièces de 4 cases qui tombent), mais pas le nom, les couleurs ni l'apparence d'un jeu existant.
+Les graphismes, les couleurs et les textes sont originaux, faits pour PlusOS. Caisses a des niveaux originaux, et un test prouve que chacun a une solution (solveur en largeur dans `tests/c/test_more.c`). De même, un robot joue les 3 niveaux de Sauts avec la vraie physique et doit les finir sans perdre de vie. Blocs reprend un genre de jeu connu (des pièces de 4 cases qui tombent), mais pas le nom, les couleurs ni l'apparence d'un jeu existant.
 
 ## Ajouter un jeu
 
-1. Créer `games/<nom>/<nom>.c` avec un `plus_game_t const game_<nom>`.
-2. Le déclarer dans `game.h` et ajouter le fichier à `LAUNCHER_CORE_SOURCES` (`launcher/CMakeLists.txt`).
-3. Ajouter une ligne dans le tableau `apps` de `launcher/src/catalog.c`, avec une icône.
-4. Écrire des tests dans `tests/c/test_games.c`.
+`python tools/new_game.py <id> "Nom"` fait tout : dossier, code jouable, inscription dans `game.h`, `launcher/CMakeLists.txt` et `launcher/src/catalog.c`. Sauts a été créé ainsi. La suite est dans [docs/make-a-game.md](../docs/make-a-game.md).

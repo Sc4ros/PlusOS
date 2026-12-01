@@ -1,12 +1,14 @@
-// Tests d'Orbite, de Caisses (avec un solveur) et du Solitaire.
+// Tests d'Orbite, de Caisses (avec un solveur), du Solitaire et de Sauts.
 #include <plus/plus.h>
 #include <headless.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "lc.h"
 #include "orbite/orbite.h"
 #include "caisses/caisses.h"
 #include "solitaire/solitaire.h"
+#include "sauts/sauts.h"
 #include "test.h"
 
 /* ===== Orbite ===== */
@@ -269,6 +271,162 @@ static void test_solitaire_moves(void)
 
 /* ===== Rendu ===== */
 
+/* ===== Sauts ===== */
+
+/* Hauteur et longueur d'un saut complet : les niveaux sont dessinés pour
+   des sauts de 3 cases de haut et des trous de 3 cases au plus. */
+static void test_sauts_physics(void)
+{
+    struct sauts_state *st = sauts_state();
+    plus_rand_seed(1);
+    game_sauts.start();
+    for(int i = 0; i < 60; i++) sauts_tick(0, false);
+    CHECK(st->on_ground);
+    int y0 = st->py, top = st->py;
+    sauts_press_jump();
+    int t = 0;
+    do {
+        sauts_tick(0, true);
+        if(st->py < top) top = st->py;
+        t++;
+    } while(!st->on_ground && t < 400);
+    int rise = (y0 - top) / SA_FX;
+    CHECK(rise >= 3 * SA_TILE + 2);
+    CHECK(rise <= 4 * SA_TILE);
+    CHECK_EQ(st->py, y0);
+
+    /* Saut court : on lâche tout de suite. */
+    top = st->py;
+    sauts_press_jump();
+    sauts_tick(0, true);
+    for(int i = 0; i < 200 && !st->on_ground; i++) {
+        sauts_tick(0, false);
+        if(st->py < top) top = st->py;
+    }
+    CHECK((y0 - top) / SA_FX < 2 * SA_TILE);
+
+    /* En courant : au moins 4 cases de long. */
+    for(int i = 0; i < 40; i++) sauts_tick(1, false);
+    int x0 = st->px;
+    sauts_press_jump();
+    sauts_tick(1, true);
+    for(int i = 0; i < 400 && !st->on_ground; i++) sauts_tick(1, true);
+    CHECK((st->px - x0) / SA_FX >= 4 * SA_TILE);
+}
+
+static bool walkable(char c) { return c == '#' || c == '=' || c == '-'; }
+
+/* Un robot simple : il court à droite et saute devant un mur, un trou, des
+   pics ou un bloup. S'il finit chaque niveau sans perdre de vie, les
+   niveaux sont jouables avec la vraie physique. */
+static bool bot_level(int level, int *ticks)
+{
+    struct sauts_state *st = sauts_state();
+    game_sauts.start();
+    sauts_load_level(level);
+    bool hold = false;
+    for(int t = 0; t < 30000; t++) {
+        if(st->win_timer) { *ticks = t; return st->lives == 3; }
+        if(st->over || st->lives < 3) return false;
+        bool press = false;
+        int dir = 1;
+        if(st->on_ground) {
+            int feet = ((st->py >> 8) + SA_PH) / SA_TILE;
+            int front = (st->px >> 8) + SA_PW;
+            for(int d = 1; d <= 10 && !press; d += 3) {
+                int tx = (front + d) / SA_TILE;
+                if(!walkable(sauts_tile(tx, feet))) press = true;
+                char body = sauts_tile(tx, feet - 1);
+                if(body == '#' || body == '=' || body == '^') press = true;
+            }
+            /* Comme un joueur : avant de sauter un obstacle, attendre qu'un
+               bloup qui arrive en face ait fait demi-tour. */
+            for(int i = 0; i < st->n_en && press; i++) {
+                int ex = st->en[i].x >> 8;
+                if(st->en[i].alive && st->en[i].dir < 0 && ex > front && ex < front + 90) {
+                    press = false;
+                    dir = 0;
+                }
+            }
+            for(int i = 0; i < st->n_en && !press && dir; i++) {
+                int ex = st->en[i].x >> 8;
+                if(st->en[i].alive && ex >= front - 4 && ex <= front + 34 &&
+                   (st->en[i].y >> 8) + 12 >= (st->py >> 8)) press = true;
+            }
+        }
+        if(press) { sauts_press_jump(); hold = true; }
+        if(st->vy >= 0 && !press && !st->on_ground) hold = false;
+        sauts_tick(dir, hold);
+    }
+    return false;
+}
+
+static void test_sauts_levels_playable(void)
+{
+    for(int l = 0; l < SA_LEVELS; l++) {
+        int ticks = 0;
+        bool ok = bot_level(l, &ticks);
+        if(!ok) {
+            struct sauts_state *st = sauts_state();
+            printf("  niveau %d : robot bloqué en x = %d case %d (vies %d)\n", l + 1,
+                st->px >> 8, (st->px >> 8) / SA_TILE, st->lives);
+        }
+        CHECK(ok);
+        CHECK(ticks < 6000);          /* moins d'une minute en courant */
+    }
+    /* Fin du dernier niveau : partie gagnée. */
+    struct sauts_state *st = sauts_state();
+    for(int i = 0; i < 200; i++) sauts_tick(0, false);
+    CHECK(st->over);
+    CHECK(st->won);
+}
+
+static void test_sauts_hazards(void)
+{
+    struct sauts_state *st = sauts_state();
+    game_sauts.start();
+    for(int i = 0; i < 30; i++) sauts_tick(0, false);
+    /* Un bloup posé juste devant : il fait perdre une vie. */
+    st->en[0].x = st->px + 4 * SA_FX;
+    st->en[0].y = st->py + (SA_PH - 10) * SA_FX;
+    st->en[0].alive = true;
+    sauts_tick(0, false);
+    CHECK_EQ(st->lives, 2);
+    CHECK(st->dead_timer > 0);
+    st->en[0].alive = false;
+    for(int i = 0; i < 100; i++) sauts_tick(0, false);
+    CHECK_EQ(st->dead_timer, 0);
+    CHECK(st->invincible > 0);
+    CHECK_EQ(st->px, st->spawn_x);
+
+    /* Écrasé par au-dessus : le bloup disparaît, le joueur rebondit. */
+    for(int i = 0; i < 200; i++) sauts_tick(0, false);
+    st->en[0].alive = true;
+    st->en[0].x = st->px;
+    st->en[0].y = st->py + (SA_PH - 10) * SA_FX;
+    st->py -= 16 * SA_FX;
+    st->vy = 300;
+    st->on_ground = false;
+    int32_t score = st->score;
+    for(int i = 0; i < 12 && st->en[0].alive; i++) sauts_tick(0, false);
+    CHECK(!st->en[0].alive);
+    CHECK(st->vy < 0);
+    CHECK_EQ(st->score, score + 50);
+    CHECK_EQ(st->lives, 2);
+
+    /* Trou : on tombe, on perd une vie même invincible. */
+    st->invincible = 50;
+    st->py = (SA_ROWS * SA_TILE + 20) * SA_FX;
+    sauts_tick(0, false);
+    CHECK_EQ(st->lives, 1);
+    for(int i = 0; i < 100; i++) sauts_tick(0, false);
+    st->py = (SA_ROWS * SA_TILE + 20) * SA_FX;
+    sauts_tick(0, false);
+    for(int i = 0; i < 100; i++) sauts_tick(0, false);
+    CHECK(st->over);
+    CHECK(!st->won);
+}
+
 static void key(plus_key_t k)
 {
     plus_event_t ev = { PLUS_EV_DOWN, k, 0 };
@@ -320,6 +478,18 @@ static void test_render_more(void)
     game_solitaire.start();
     key(PLUS_KEY_UP);
     shot("more_solitaire");
+
+    open_by_name("Sauts");
+    plus_rand_seed(3);
+    game_sauts.start();
+    for(int i = 0; i < 260; i++) {
+        if(i == 150) sauts_press_jump();
+        sauts_tick(1, i >= 150 && i < 185);
+    }
+    shot("more_sauts");
+    sauts_load_level(2);
+    for(int i = 0; i < 120; i++) sauts_tick(1, false);
+    shot("more_sauts_nuit");
     golden_check();
 }
 
@@ -329,6 +499,9 @@ struct test_case const more_tests[] = {
     { "caisses_play", test_caisses_play },
     { "solitaire_deal_and_rules", test_solitaire_deal_and_rules },
     { "solitaire_moves", test_solitaire_moves },
+    { "sauts_physics", test_sauts_physics },
+    { "sauts_levels_playable", test_sauts_levels_playable },
+    { "sauts_hazards", test_sauts_hazards },
     { "render_more", test_render_more },
     { NULL, NULL },
 };

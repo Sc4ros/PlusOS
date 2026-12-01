@@ -46,6 +46,7 @@ extern plus_game_t const game_cubes;
 extern plus_game_t const game_orbite;
 extern plus_game_t const game_caisses;
 extern plus_game_t const game_solitaire;
+extern plus_game_t const game_sauts;
 /* tools/new_game.py : nouveaux jeux ci-dessus */
 
 /* Barre du haut d'une partie : nom du jeu et score. */

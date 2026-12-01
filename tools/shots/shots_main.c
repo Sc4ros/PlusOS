@@ -24,6 +24,7 @@
 #include "memoire/memoire.h"
 #include "dedale/dedale.h"
 #include "cubes/cubes.h"
+#include "sauts/sauts.h"
 
 static char const *dir;
 static FILE *anim;
@@ -89,7 +90,7 @@ static void open_game(int index)
     nav_home();
     key(PLUS_KEY_BACK);
     for(int i = 0; i < 20; i++) key(PLUS_KEY_LEFT);
-    for(int i = 0; i < index + 2; i++) key(PLUS_KEY_RIGHT);   /* après les 2 jeux 3D */
+    for(int i = 0; i < index + 3; i++) key(PLUS_KEY_RIGHT);   /* après Dédale, Cubes, Sauts */
     key(PLUS_KEY_OK);
 }
 
@@ -135,7 +136,7 @@ int main(int argc, char **argv)
     key(PLUS_KEY_OK); act(700);                           /* thème Sombre */
     key(PLUS_KEY_TAB_NEXT); act(500);                     /* Jeux */
     for(int i = 0; i < 12; i++) key(PLUS_KEY_LEFT);
-    for(int i = 0; i < 4; i++) key(PLUS_KEY_RIGHT);
+    for(int i = 0; i < 5; i++) key(PLUS_KEY_RIGHT);
     act(400);                                             /* sur Blocs */
     key(PLUS_KEY_OK); act(900);                           /* Blocs : titre */
     key(PLUS_KEY_OK);
@@ -360,6 +361,25 @@ int main(int argc, char **argv)
         launcher_frame();
     }
     shot("solitaire");
+
+    /* Sauts : en plein saut au-dessus du premier trou, puis le niveau 3. */
+    nav_home();
+    key(PLUS_KEY_BACK);
+    for(int i = 0; i < 20; i++) key(PLUS_KEY_LEFT);
+    key(PLUS_KEY_RIGHT);
+    key(PLUS_KEY_RIGHT);
+    key(PLUS_KEY_OK);
+    key(PLUS_KEY_OK);
+    game_sauts.start();
+    for(int i = 0; i < 212; i++) {
+        if(i == 186) sauts_press_jump();
+        sauts_tick(1, i >= 186);
+    }
+    shot("sauts");
+    sauts_load_level(2);
+    sauts_state()->lives = 2;
+    for(int i = 0; i < 70; i++) sauts_tick(1, false);
+    shot("sauts_nuit");
 
     /* --- 3D : Dédale, depuis le plus long couloir --- */
     nav_home();

@@ -303,7 +303,7 @@ static void tap_ev(plus_key_t k)
 }
 
 /* Position de Snake dans l'onglet Jeux (après Dédale 3D et Cubes 3D). */
-#define FIRST_2D 2
+#define FIRST_2D 3   /* Dédale, Cubes, Sauts */
 
 static void start_launcher(void)
 {

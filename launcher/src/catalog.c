@@ -56,6 +56,7 @@ static void open_cubes(void)   { lc_open_game(&game_cubes); }
 static void open_orbite(void)  { lc_open_game(&game_orbite); }
 static void open_caisses(void) { lc_open_game(&game_caisses); }
 static void open_solitaire(void) { lc_open_game(&game_solitaire); }
+static void open_sauts(void) { lc_open_game(&game_sauts); }
 /* tools/new_game.py : nouvelles fonctions ci-dessus */
 static void open_demo(void)    { nav_push(&screen_demo); }
 static void open_stars(void)   { nav_push(&screen_stars); }
@@ -70,6 +71,7 @@ static void open_saves(void)   { nav_push(&screen_saves); }
 static lc_app_t const apps[] = {
     { "Dédale 3D", "Maze 3D", CAT_GAMES, ICON_DEDALE, 0, open_dedale, NULL, &game_dedale },
     { "Cubes 3D", "Cubes 3D", CAT_GAMES, ICON_CUBES, 0, open_cubes, NULL, &game_cubes },
+    { "Sauts", "Jumps", CAT_GAMES, ICON_SAUTS, 0, open_sauts, NULL, &game_sauts },
     { "Snake", "Snake", CAT_GAMES, ICON_SNAKE, 0, open_snake, NULL, &game_snake },
     { "2048", "2048", CAT_GAMES, ICON_2048, 0, open_2048, NULL, &game_2048 },
     { "Blocs", "Blocks", CAT_GAMES, ICON_BLOCS, 0, open_blocs, NULL, &game_blocs },
@@ -485,6 +487,18 @@ void icon_draw(int icon, int cx, int cy, bool selected)
         plus_gfx_fill_round_rect(x + 14, y + 2, 14, 19, 2, PLUS_WHITE);
         plus_gfx_round_rect(x + 14, y + 2, 14, 19, 2, PLUS_RGB(150, 156, 170));
         plus_text(x + 18, y + 8, PLUS_RGB(210, 40, 50), "♥");
+        break;
+    case ICON_SAUTS:
+        plus_gfx_gradient_v(x, y, 32, 24, PLUS_RGB(110, 180, 245), PLUS_RGB(205, 235, 255));
+        plus_gfx_fill_rect(x, y + 18, 13, 6, PLUS_RGB(160, 110, 70));
+        plus_gfx_fill_rect(x, y + 17, 13, 2, PLUS_RGB(90, 190, 80));
+        plus_gfx_fill_rect(x + 20, y + 14, 12, 10, PLUS_RGB(160, 110, 70));
+        plus_gfx_fill_rect(x + 20, y + 13, 12, 2, PLUS_RGB(90, 190, 80));
+        plus_gfx_fill_round_rect(x + 12, y + 4, 8, 8, 2, PLUS_RGB(60, 200, 200));
+        plus_gfx_hline(x + 12, x + 19, y + 9, PLUS_RGB(250, 190, 50));
+        plus_gfx_fill_rect(x + 9, y + 8, 3, 2, PLUS_RGB(250, 190, 50));
+        plus_gfx_fill_rect(x + 17, y + 6, 2, 2, PLUS_WHITE);
+        plus_gfx_fill_round_rect(x + 25, y + 3, 5, 6, 2, PLUS_RGB(250, 205, 60));
         break;
     default:
         plus_gfx_rect(x, y, 32, 24, fg);

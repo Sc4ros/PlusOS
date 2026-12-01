@@ -93,7 +93,7 @@ static void test_categories(void)
     CHECK_EQ(settings.last_cat, CAT_SETTINGS);
 
     lc_app_t const *apps[32];
-    CHECK_EQ(catalog_list(CAT_GAMES, apps, 32), 17);
+    CHECK_EQ(catalog_list(CAT_GAMES, apps, 32), 18);
     CHECK_EQ(catalog_list(CAT_COURSES, apps, 16), lc_course_count);
     CHECK_EQ(catalog_list(CAT_SETTINGS, apps, 16), 5);
     CHECK_EQ(catalog_list(CAT_SETTINGS, apps, 2), 2);   /* tableau trop petit */
@@ -406,7 +406,7 @@ static void test_secret_menu(void)
 {
     start();
     lc_app_t const *apps[32];
-    CHECK_EQ(catalog_list(CAT_GAMES, apps, 32), 17);
+    CHECK_EQ(catalog_list(CAT_GAMES, apps, 32), 18);
     CHECK_EQ(theme_cycle(2, +1), 0);         /* thèmes cachés exclus */
     CHECK(!theme_available(3));
 
@@ -417,7 +417,7 @@ static void test_secret_menu(void)
     tap(PLUS_KEY_DOWN);
     tap(PLUS_KEY_RIGHT);                     /* jeux bonus */
     CHECK(settings.unlocked & LC_UNLOCK_BONUS);
-    CHECK_EQ(catalog_list(CAT_GAMES, apps, 32), 18);
+    CHECK_EQ(catalog_list(CAT_GAMES, apps, 32), 19);
     tap(PLUS_KEY_DOWN);
     tap(PLUS_KEY_OK);                        /* thèmes cachés */
     CHECK(settings.unlocked & LC_UNLOCK_THEMES);
@@ -465,7 +465,7 @@ static void test_keytest_raw_keys(void)
 static void test_demo_keeps_language(void)
 {
     start();
-    for(int i = 0; i < 16; i++) tap(PLUS_KEY_RIGHT);
+    for(int i = 0; i < 17; i++) tap(PLUS_KEY_RIGHT);
     tap(PLUS_KEY_OK);                        /* Démo SDK */
     CHECK(nav_top() == &screen_demo);
     tap(PLUS_KEY_OK);                        /* la démo passe en anglais */
@@ -479,7 +479,7 @@ static void test_stars(void)
 {
     start();
     settings.unlocked = LC_UNLOCK_BONUS;
-    for(int i = 0; i < 17; i++) tap(PLUS_KEY_RIGHT);  /* Étoiles, la 18e (page 2) */
+    for(int i = 0; i < 18; i++) tap(PLUS_KEY_RIGHT);  /* Étoiles, la 19e (page 2) */
     tap(PLUS_KEY_OK);
     CHECK(nav_top() == &screen_stars);
     unsigned before = plus_headless_present_count();

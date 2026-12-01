@@ -1,0 +1,10 @@
+{
+  "id": "sauts",
+  "save_id": "SAUTS",
+  "name": {
+    "fr": "Sauts",
+    "en": "Jumps"
+  },
+  "category": "games",
+  "builtin": true
+}

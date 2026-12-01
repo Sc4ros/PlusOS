@@ -18,13 +18,19 @@ Tout le projet est libre (GPL-3.0) et écrit en C avec [gint](https://git.planet
 
 ## Ce qu'il y a dedans
 
-### Jeux en 3D
+### Jeux vitrines : 3D et plateformes
 
 | | | |
 |---|---|---|
 | ![Dédale 3D](docs/img/dedale.png) | ![Cubes 3D](docs/img/cubes.png) | ![Cubes, paysage](docs/img/cubes_paysage.png) |
 | **Dédale 3D** : un labyrinthe vu à la première personne, nouveau à chaque niveau | **Cubes 3D** : un monde en cubes où tu poses et casses des blocs | Relief, arbres, plages, ciel |
 
+| | | |
+|---|---|---|
+| ![Sauts](docs/img/sauts.png) | ![Sauts, niveau de nuit](docs/img/sauts_nuit.png) | |
+| **Sauts** : un jeu de plateformes en 3 niveaux, avec défilement et décor en relief | Le 3e niveau, de nuit | |
+
+- **Sauts** : Pix, un petit robot à écharpe, court vers le drapeau. Pièces, bloups à écraser, pics, trous, planches et balises de reprise. Un saut tenu va plus haut. Un robot de test finit les 3 niveaux sans perdre de vie : ils sont donc jouables.
 - **Dédale** : murs texturés (pierre, briques, mousse), brume au loin, cristaux à ramasser et portail de sortie, contre la montre. La mini-carte se dévoile au fil de l'exploration.
 - **Cubes** : 9 sortes de blocs, gravité et saut, viseur. Le rendu en vraie 3D se fait pixel par pixel. Sur la calculatrice, il démarre en mode rapide (gros pixels) ; SHIFT passe en mode détaillé.
 
@@ -45,7 +51,7 @@ La calculatrice n'a pas de calcul en virgule flottante : toute la 3D est faite a
 | ![Orbite](docs/img/orbite.png) | ![Caisses](docs/img/caisses.png) | ![Solitaire](docs/img/solitaire.png) |
 | **Orbite** : tir spatial, une vague après l'autre | **Caisses** : 8 niveaux à pousser, tous prouvés solubles par un solveur | **Solitaire** : la réussite classique, avec annulation |
 
-En tout : **16 jeux**, la **démo du SDK** et un jeu bonus caché.
+En tout : **17 jeux**, la **démo du SDK** et un jeu bonus caché.
 
 Chaque jeu a :
 
@@ -197,6 +203,7 @@ python tools/make_screenshots.py build-pc/tools/shots/plus_shots
 - [x] Outils : chronomètre, minuteur, convertisseur, explorateur de fichiers
 - [x] PlusOS Lite : une version en Python, sans MPM
 - [x] Jeux en 3D : labyrinthe (Dédale), monde en cubes (Cubes)
+- [x] Jeu de plateformes : Sauts (3 niveaux)
 - [ ] 3D : sauvegarde du monde de Cubes, ennemis dans Dédale
 - [x] Site web (Studio) pour choisir ses jeux et télécharger un zip prêt à copier
 - [ ] Émulateur web, Studio v2 (add-in sur mesure)

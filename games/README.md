@@ -18,6 +18,10 @@ Le jeu ne gère que la partie en cours. Son horloge part de 0 et s'arrête penda
 | Démineur | `mines/` | `MINES` | Flèches, OK ouvrir, EXE drapeau |
 | Aligne 4 | `aligne4/` | `ALIGNE4` | ← → puis OK, ou 1 à 7 |
 | Morpion | `morpion/` | `MORPION` | Flèches ou pavé numérique, puis OK |
+| Raquettes | `pong/` | `PONG` | Maintenir ↑ ↓ |
+| Envol | `envol/` | `ENVOL` | OK, ↑ ou EXE : remonter |
+| Sudoku | `sudoku/` | `SUDOKU` | Flèches, 1 à 9, DEL ou 0 pour effacer |
+| Mémoire | `memoire/` | `MEMOIRE` | Flèches (ou 8 6 2 4) |
 
 Pour Morpion et Aligne 4, on joue une série de manches contre l'ordinateur : une victoire rapporte 3 points, un nul 1 point, et la série s'arrête à la première défaite. L'ordinateur de Morpion se trompe une fois sur quatre (sinon il est imbattable). Celui d'Aligne 4 prévoit 4 coups d'avance.
 

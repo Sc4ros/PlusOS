@@ -18,6 +18,10 @@
 #include "aligne4/aligne4.h"
 #include "morpion/morpion.h"
 #include "bricks/bricks.h"
+#include "pong/pong.h"
+#include "envol/envol.h"
+#include "sudoku/sudoku.h"
+#include "memoire/memoire.h"
 
 static char const *dir;
 static FILE *anim;
@@ -208,6 +212,46 @@ int main(int argc, char **argv)
     mp->cell[2] = MP_CPU;
     mp->cursor = 1;
     shot("morpion");
+
+    open_game(7);
+    key(PLUS_KEY_OK);
+    struct pong_state *p = pong_state();
+    p->player = 4; p->cpu = 3;
+    p->serve_wait = 0;
+    p->bx = 250 * PONG_FX; p->by = 90 * PONG_FX;
+    p->cpu_y = 100; p->player_y = 150;
+    shot("pong");
+
+    open_game(8);
+    key(PLUS_KEY_OK);
+    struct envol_state *e = envol_state();
+    e->started = true;
+    e->score = 12;
+    e->cols[0].x = 150 * ENVOL_FX; e->cols[0].gap_y = 112; e->cols[0].gap_h = 66;
+    e->cols[1].x = 290 * ENVOL_FX; e->cols[1].gap_y = 84; e->cols[1].gap_h = 66;
+    e->y = 104 * ENVOL_FX; e->vy = -20;
+    e->ticks = 300;
+    shot("envol");
+
+    open_game(9);
+    key(PLUS_KEY_OK);
+    struct sudoku_state *su = sudoku_state();
+    int filled = 0;
+    for(int i = 0; i < 81 && filled < 14; i++)
+        if(!su->given[i]) { su->grid[i] = su->solution[i]; filled++; }
+    su->cursor = 40;
+    su->start_ms = (uint32_t)0 - 154000u;   /* 2 min 34 au chrono */
+    shot("sudoku");
+
+    open_game(10);
+    key(PLUS_KEY_OK);
+    struct memoire_state *me = memoire_state();
+    me->len = 6;
+    me->best_len = 5;
+    me->phase = MEM_INPUT;
+    me->lit = 1;
+    me->lit_until = 100000;
+    shot("memoire");
 
     nav_home();
     nav_push(&screen_about);

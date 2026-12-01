@@ -1,0 +1,7 @@
+{
+  "id": "envol",
+  "save_id": "ENVOL",
+  "name": { "fr": "Envol", "en": "Glide" },
+  "category": "games",
+  "builtin": true
+}

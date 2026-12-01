@@ -1,0 +1,7 @@
+{
+  "id": "sudoku",
+  "save_id": "SUDOKU",
+  "name": { "fr": "Sudoku", "en": "Sudoku" },
+  "category": "games",
+  "builtin": true
+}

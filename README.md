@@ -26,8 +26,12 @@ Tout le projet est libre (GPL-3.0) et écrit en C avec [gint](https://git.planet
 | **Snake** : le serpent accélère à chaque baie | **2048** : fais glisser, fusionne, vise 2048 | **Blocs** : remplis les lignes avec des pièces qui tombent |
 | ![Casse-briques](docs/img/bricks.png) | ![Démineur](docs/img/mines.png) | ![Aligne 4](docs/img/aligne4.png) |
 | **Casse-briques** : 3 vies, des niveaux de plus en plus rapides | **Démineur** : la première case n'est jamais une mine | **Aligne 4** : quatre en ligne contre l'ordinateur |
+| ![Envol](docs/img/envol.png) | ![Sudoku](docs/img/sudoku.png) | ![Mémoire](docs/img/memoire.png) |
+| **Envol** : un avion en papier entre les nuages et les immeubles | **Sudoku** : des grilles générées, toujours à solution unique | **Mémoire** : retiens la suite de couleurs, elle s'allonge à chaque manche |
+| ![Raquettes](docs/img/pong.png) | ![Morpion](docs/img/morpion.png) | |
+| **Raquettes** : renvoie la balle, le premier à 7 points gagne | **Morpion** : contre l'ordinateur, en série de manches | |
 
-Ainsi que **Morpion** contre l'ordinateur, la **démo du SDK**, et un jeu bonus caché.
+En plus de ces 11 jeux, il y a la **démo du SDK** et un jeu bonus caché.
 
 Chaque jeu a :
 
@@ -129,8 +133,8 @@ python tools/make_screenshots.py build-pc/tools/shots/plus_shots
 
 - [x] SDK commun calculatrice / PC, avec tests
 - [x] Lanceur : accueil, réglages, thèmes, menu secret, démarrage sûr, sortie d'urgence
-- [x] Premiers jeux : Snake, 2048, Blocs, Casse-briques, Démineur, Aligne 4, Morpion
-- [ ] Encore des jeux : Sudoku, Pong, Flappy, Space-shooter, Sokoban, Solitaire, Simon
+- [x] 11 jeux : Snake, 2048, Blocs, Casse-briques, Démineur, Aligne 4, Morpion, Raquettes, Envol, Sudoku, Mémoire
+- [ ] Encore des jeux : tir spatial, Sokoban, Solitaire
 - [ ] Cours : fiches de maths et de physique, avec formules
 - [ ] Outils : explorateur de fichiers, chronomètre, convertisseur
 - [ ] PlusOS Lite : une version en Python, sans MPM

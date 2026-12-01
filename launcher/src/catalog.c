@@ -47,6 +47,10 @@ static void open_mines(void)   { lc_open_game(&game_mines); }
 static void open_morpion(void) { lc_open_game(&game_morpion); }
 static void open_aligne4(void) { lc_open_game(&game_aligne4); }
 static void open_bricks(void)  { lc_open_game(&game_bricks); }
+static void open_pong(void)    { lc_open_game(&game_pong); }
+static void open_envol(void)   { lc_open_game(&game_envol); }
+static void open_sudoku(void)  { lc_open_game(&game_sudoku); }
+static void open_memoire(void) { lc_open_game(&game_memoire); }
 static void open_demo(void)    { nav_push(&screen_demo); }
 static void open_stars(void)   { nav_push(&screen_stars); }
 static void open_about(void)   { nav_push(&screen_about); }
@@ -61,6 +65,10 @@ static lc_app_t const apps[] = {
     { "Démineur", "Minesweeper", CAT_GAMES, ICON_MINES, 0, open_mines, NULL },
     { "Aligne 4", "Line 4", CAT_GAMES, ICON_ALIGNE4, 0, open_aligne4, NULL },
     { "Morpion", "Tic-tac-toe", CAT_GAMES, ICON_MORPION, 0, open_morpion, NULL },
+    { "Raquettes", "Paddles", CAT_GAMES, ICON_PONG, 0, open_pong, NULL },
+    { "Envol", "Glide", CAT_GAMES, ICON_ENVOL, 0, open_envol, NULL },
+    { "Sudoku", "Sudoku", CAT_GAMES, ICON_SUDOKU, 0, open_sudoku, NULL },
+    { "Mémoire", "Memory", CAT_GAMES, ICON_MEMOIRE, 0, open_memoire, NULL },
     { "Démo SDK", "SDK demo", CAT_GAMES, ICON_DEMO, 0, open_demo, NULL },
     { "Étoiles", "Stars", CAT_GAMES, ICON_STARS, LC_UNLOCK_BONUS, open_stars, NULL },
     { "À propos", "About", CAT_TOOLS, ICON_INFO, 0, open_about, NULL },
@@ -265,6 +273,42 @@ void icon_draw(int icon, int cx, int cy, bool selected)
         plus_gfx_fill_rect(x + 10, y + 20, 12, 2, PLUS_RGB(220, 230, 255));
         break;
     }
+    case ICON_PONG:
+        plus_gfx_fill_rect(x, y, 32, 24, PLUS_RGB(10, 30, 40));
+        for(int k = 2; k < 22; k += 5) plus_gfx_vline(x + 16, y + k, y + k + 2, PLUS_RGB(40, 90, 100));
+        plus_gfx_fill_rect(x + 3, y + 5, 3, 10, PLUS_RGB(90, 230, 200));
+        plus_gfx_fill_rect(x + 26, y + 10, 3, 10, PLUS_RGB(220, 250, 240));
+        plus_gfx_fill_rect(x + 19, y + 7, 3, 3, PLUS_WHITE);
+        break;
+    case ICON_ENVOL:
+        for(int k = 0; k < 24; k++)
+            plus_gfx_hline(x, x + 31, y + k, PLUS_RGB(90 + k * 6, 90 + k * 3, 170 - k));
+        plus_gfx_fill_rect(x + 22, y, 6, 8, PLUS_RGB(240, 236, 250));
+        plus_gfx_fill_rect(x + 22, y + 15, 6, 9, PLUS_RGB(60, 50, 90));
+        for(int i = 0; i < 12; i++) {
+            int h = (12 - i) * 4 / 12;
+            plus_gfx_vline(x + 5 + i, y + 12 - h, y + 12, PLUS_WHITE);
+        }
+        break;
+    case ICON_SUDOKU: {
+        plus_gfx_fill_rect(x + 4, y, 24, 24, PLUS_WHITE);
+        plus_gfx_rect(x + 4, y, 24, 24, PLUS_RGB(50, 60, 90));
+        plus_gfx_vline(x + 12, y, y + 23, PLUS_RGB(50, 60, 90));
+        plus_gfx_vline(x + 20, y, y + 23, PLUS_RGB(50, 60, 90));
+        plus_gfx_hline(x + 4, x + 27, y + 8, PLUS_RGB(50, 60, 90));
+        plus_gfx_hline(x + 4, x + 27, y + 16, PLUS_RGB(50, 60, 90));
+        plus_text(x + 6, y + 0, PLUS_RGB(30, 36, 60), "5");
+        plus_text(x + 22, y + 8, PLUS_RGB(50, 110, 230), "3");
+        plus_text(x + 14, y + 16, PLUS_RGB(30, 36, 60), "9");
+        break;
+    }
+    case ICON_MEMOIRE:
+        plus_gfx_fill_rect(x, y, 32, 24, PLUS_RGB(20, 18, 34));
+        plus_gfx_fill_rect(x + 12, y + 1, 9, 7, PLUS_RGB(255, 110, 120));
+        plus_gfx_fill_rect(x + 22, y + 9, 9, 7, PLUS_RGB(35, 70, 130));
+        plus_gfx_fill_rect(x + 12, y + 17, 9, 7, PLUS_RGB(130, 100, 30));
+        plus_gfx_fill_rect(x + 2, y + 9, 9, 7, PLUS_RGB(110, 230, 150));
+        break;
     default:
         plus_gfx_rect(x, y, 32, 24, fg);
         break;

@@ -10,6 +10,10 @@
 #include "morpion/morpion.h"
 #include "aligne4/aligne4.h"
 #include "bricks/bricks.h"
+#include "pong/pong.h"
+#include "envol/envol.h"
+#include "sudoku/sudoku.h"
+#include "memoire/memoire.h"
 #include "test.h"
 
 /* ===== Snake ===== */
@@ -721,6 +725,253 @@ static void test_render_more_games(void)
     golden_check();
 }
 
+/* ===== Raquettes (pong) ===== */
+
+static void test_pong_serve_and_points(void)
+{
+    plus_rand_seed(21);
+    game_pong.start();
+    struct pong_state *p = pong_state();
+    CHECK_EQ(p->vx, 0);
+    for(int i = 0; i < 60; i++) pong_tick(0);
+    CHECK(p->vx > 0);                          /* service vers l'ordinateur */
+
+    /* Balle qui passe l'ordinateur, trop loin de sa raquette : point. */
+    p->cpu_y = PLUS_UI_BAR_H + 30;
+    p->by = 200 * PONG_FX;
+    p->vy = 0;
+    p->bx = 380 * PONG_FX;
+    p->vx = 40;
+    for(int i = 0; i < 20 && p->player == 0; i++) pong_tick(0);
+    CHECK_EQ(p->player, 1);
+    CHECK(p->serve_wait > 0);
+
+    /* La raquette du joueur renvoie la balle. */
+    for(int i = 0; i < 70; i++) pong_tick(0);
+    p->bx = 40 * PONG_FX;
+    p->by = p->player_y * PONG_FX;
+    p->vx = -30;
+    p->vy = 0;
+    for(int i = 0; i < 20 && p->vx < 0; i++) pong_tick(0);
+    CHECK(p->vx > 0);
+    CHECK_EQ(p->rally, 1);
+    CHECK_EQ(p->cpu, 0);
+
+    /* 7 points : partie gagnée. */
+    p->player = PONG_WIN - 1;
+    p->cpu_y = PLUS_UI_BAR_H + 30;
+    p->bx = 380 * PONG_FX;
+    p->by = 200 * PONG_FX;
+    p->vx = 40;
+    p->vy = 0;
+    for(int i = 0; i < 20 && !p->over; i++) pong_tick(0);
+    CHECK(p->over);
+    CHECK(game_pong.won());
+    CHECK(game_pong.score() > PONG_WIN * 10);
+}
+
+static void test_pong_paddle_limits(void)
+{
+    plus_rand_seed(22);
+    game_pong.start();
+    struct pong_state *p = pong_state();
+    for(int i = 0; i < 500; i++) pong_tick(-1);
+    int top = p->player_y;
+    for(int i = 0; i < 50; i++) pong_tick(-1);
+    CHECK_EQ(p->player_y, top);                /* bloquée en haut */
+    CHECK(top > PLUS_UI_BAR_H);
+}
+
+/* ===== Envol ===== */
+
+static void test_envol_flight(void)
+{
+    plus_rand_seed(23);
+    game_envol.start();
+    struct envol_state *e = envol_state();
+    int32_t y0 = e->y;
+    for(int i = 0; i < 100; i++) envol_tick();
+    CHECK(!e->started);                        /* il attend le premier coup d'aile */
+    CHECK(e->y - y0 <= 2 * ENVOL_FX && y0 - e->y <= 2 * ENVOL_FX);
+
+    envol_flap();
+    CHECK(e->vy < 0);
+    int32_t before = e->y;
+    for(int i = 0; i < 10; i++) envol_tick();
+    CHECK(e->y < before);                      /* il monte... */
+    for(int i = 0; i < 60; i++) envol_tick();
+    CHECK(e->vy > 0);                          /* ...puis retombe */
+
+    /* Sans coup d'aile, il finit par toucher le sol. */
+    for(int i = 0; i < 500 && !e->over; i++) envol_tick();
+    CHECK(e->over);
+}
+
+static void test_envol_columns(void)
+{
+    plus_rand_seed(24);
+    game_envol.start();
+    struct envol_state *e = envol_state();
+    envol_flap();
+    /* Une colonne juste devant, passage à la hauteur de l'avion. */
+    for(int i = 0; i < ENVOL_COLS; i++) e->cols[i].x = 2000 * ENVOL_FX;
+    e->cols[0].x = (envol_plane_x() + 10) * ENVOL_FX;
+    e->cols[0].gap_y = e->y / ENVOL_FX;
+    e->cols[0].gap_h = 120;
+    for(int i = 0; i < 40 && e->score == 0 && !e->over; i++) {
+        if(e->vy > 10) envol_flap();
+        envol_tick();
+    }
+    CHECK_EQ(e->score, 1);
+    CHECK(!e->over);
+
+    /* Passage loin de l'avion : collision. */
+    e->cols[1].x = (envol_plane_x() + 10) * ENVOL_FX;
+    e->cols[1].gap_y = e->y / ENVOL_FX + 60;
+    e->cols[1].gap_h = 40;
+    for(int i = 0; i < 40 && !e->over; i++) {
+        if(e->vy > 10) envol_flap();
+        envol_tick();
+    }
+    CHECK(e->over);
+}
+
+/* ===== Sudoku ===== */
+
+static void test_sudoku_generator(void)
+{
+    for(uint32_t seed = 1; seed <= 3; seed++) {
+        plus_rand_seed(seed * 101);
+        game_sudoku.start();
+        struct sudoku_state *s = sudoku_state();
+        int givens = 0;
+        for(int i = 0; i < 81; i++) {
+            if(s->grid[i]) {
+                givens++;
+                CHECK(s->given[i]);
+                CHECK_EQ(s->grid[i], s->solution[i]);
+            }
+            CHECK(s->solution[i] >= 1 && s->solution[i] <= 9);
+            CHECK(!sudoku_conflict(s->solution, i));
+        }
+        CHECK(givens >= SUDOKU_GIVENS && givens <= 40);
+        CHECK_EQ(sudoku_count_solutions(s->grid, 2), 1);   /* solution unique */
+    }
+    uint8_t empty[81] = { 0 };
+    CHECK_EQ(sudoku_count_solutions(empty, 2), 2);
+}
+
+static void test_sudoku_play(void)
+{
+    plus_rand_seed(25);
+    game_sudoku.start();
+    struct sudoku_state *s = sudoku_state();
+    int free_cell = 0, given_cell = 0;
+    while(s->given[free_cell]) free_cell++;
+    while(!s->given[given_cell]) given_cell++;
+
+    s->cursor = free_cell;
+    game_sudoku.key(PLUS_KEY_5, false);
+    CHECK_EQ(s->grid[free_cell], 5);
+    game_sudoku.key(PLUS_KEY_DEL, false);
+    CHECK_EQ(s->grid[free_cell], 0);
+    s->cursor = given_cell;
+    uint8_t g = s->grid[given_cell];
+    game_sudoku.key(PLUS_KEY_1, false);
+    CHECK_EQ(s->grid[given_cell], g);          /* chiffre donné : intouchable */
+
+    /* Un doublon est signalé. */
+    uint8_t row[81];
+    memcpy(row, s->solution, 81);
+    row[1] = row[0];
+    CHECK(sudoku_conflict(row, 1));
+    CHECK(sudoku_conflict(row, 0));
+
+    /* Navigation qui fait le tour */
+    s->cursor = 0;
+    game_sudoku.key(PLUS_KEY_LEFT, false);
+    CHECK_EQ(s->cursor, 8);
+    game_sudoku.key(PLUS_KEY_UP, false);
+    CHECK_EQ(s->cursor, 80);
+
+    /* Remplir avec la solution : gagné. */
+    for(int i = 0; i < 81; i++) {
+        if(s->given[i]) continue;
+        s->cursor = i;
+        game_sudoku.key((plus_key_t)(PLUS_KEY_1 + s->solution[i] - 1), false);
+    }
+    CHECK(s->won);
+    CHECK(game_sudoku.over());
+    CHECK(game_sudoku.score() >= 1000);
+}
+
+/* ===== Mémoire ===== */
+
+static void test_memoire_rounds(void)
+{
+    plus_rand_seed(26);
+    game_memoire.start();
+    struct memoire_state *m = memoire_state();
+    CHECK_EQ(m->len, 1);
+    CHECK_EQ(m->phase, MEM_SHOW);
+    memoire_press(m->seq[0]);                  /* trop tôt : ignoré */
+    CHECK(!m->over);
+    game_memoire.step(500);
+    CHECK_EQ(m->lit, m->seq[0]);               /* la couleur s'allume */
+    game_memoire.step(2000);
+    CHECK_EQ(m->phase, MEM_INPUT);
+
+    memoire_press(m->seq[0]);
+    CHECK_EQ(m->phase, MEM_GOOD);
+    CHECK_EQ(game_memoire.score(), 1);
+    game_memoire.step(2800);
+    CHECK_EQ(m->len, 2);
+    CHECK_EQ(m->phase, MEM_SHOW);
+    game_memoire.step(6000);
+    CHECK_EQ(m->phase, MEM_INPUT);
+
+    memoire_press(m->seq[0]);
+    memoire_press((m->seq[1] + 1) % 4);        /* erreur */
+    CHECK(m->over);
+    CHECK_EQ(game_memoire.score(), 1);
+}
+
+static void test_render_new_games(void)
+{
+    start_launcher();
+    open_game_at(7);                           /* Raquettes */
+    struct pong_state *p = pong_state();
+    p->player = 3; p->cpu = 2;
+    p->serve_wait = 0;
+    p->bx = 250 * PONG_FX; p->by = 90 * PONG_FX;
+    p->cpu_y = 100; p->player_y = 140;
+    shot("game_pong");
+
+    open_game_at(8);                           /* Envol */
+    struct envol_state *e = envol_state();
+    e->started = true;
+    e->score = 7;
+    e->cols[0].x = 150 * ENVOL_FX; e->cols[0].gap_y = 110; e->cols[0].gap_h = 64;
+    e->cols[1].x = 290 * ENVOL_FX; e->cols[1].gap_y = 80; e->cols[1].gap_h = 64;
+    e->y = 100 * ENVOL_FX; e->vy = -20;
+    shot("game_envol");
+
+    open_game_at(9);                           /* Sudoku */
+    struct sudoku_state *s = sudoku_state();
+    int filled = 0;
+    for(int i = 0; i < 81 && filled < 12; i++)
+        if(!s->given[i]) { s->grid[i] = s->solution[i]; filled++; }
+    for(int i = 80; i >= 0; i--)
+        if(!s->grid[i]) { s->grid[i] = s->solution[i] % 9 + 1; s->cursor = i; break; }
+    shot("game_sudoku");
+
+    open_game_at(10);                          /* Mémoire */
+    game_memoire.step(500);
+    shot("game_memoire");
+
+    golden_check();
+}
+
 struct test_case const games_tests[] = {
     { "snake_moves", test_snake_moves },
     { "snake_eat_and_walls", test_snake_eat_and_walls },
@@ -747,5 +998,13 @@ struct test_case const games_tests[] = {
     { "bricks_play", test_bricks_play },
     { "bricks_level_up", test_bricks_level_up },
     { "render_more_games", test_render_more_games },
+    { "pong_serve_and_points", test_pong_serve_and_points },
+    { "pong_paddle_limits", test_pong_paddle_limits },
+    { "envol_flight", test_envol_flight },
+    { "envol_columns", test_envol_columns },
+    { "sudoku_generator", test_sudoku_generator },
+    { "sudoku_play", test_sudoku_play },
+    { "memoire_rounds", test_memoire_rounds },
+    { "render_new_games", test_render_new_games },
     { NULL, NULL },
 };

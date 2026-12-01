@@ -28,6 +28,10 @@ set(LAUNCHER_CORE_SOURCES
   ${GAMES_DIR}/morpion/morpion.c
   ${GAMES_DIR}/aligne4/aligne4.c
   ${GAMES_DIR}/bricks/bricks.c
+  ${GAMES_DIR}/pong/pong.c
+  ${GAMES_DIR}/envol/envol.c
+  ${GAMES_DIR}/sudoku/sudoku.c
+  ${GAMES_DIR}/memoire/memoire.c
 )
 get_directory_property(LAUNCHER_HAS_PARENT PARENT_DIRECTORY)
 if(LAUNCHER_HAS_PARENT)

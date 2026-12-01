@@ -1,0 +1,7 @@
+{
+  "id": "memoire",
+  "save_id": "MEMOIRE",
+  "name": { "fr": "Mémoire", "en": "Memory" },
+  "category": "games",
+  "builtin": true
+}

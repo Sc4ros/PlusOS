@@ -1,0 +1,7 @@
+{
+  "id": "pong",
+  "save_id": "PONG",
+  "name": { "fr": "Raquettes", "en": "Paddles" },
+  "category": "games",
+  "builtin": true
+}

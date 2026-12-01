@@ -56,7 +56,8 @@ install_giteapc_packages() {
   # libm, libc, puis GCC à nouveau pour libstdc++ (voir README de sh-elf-gcc).
   for pkg in "$PKG_FXSDK" "$PKG_BINUTILS" "$PKG_GCC" "$PKG_OPENLIBM" "$PKG_FXLIBC" "$PKG_GCC"; do
     log "giteapc install $pkg"
-    yes | $G install "$pkg"
+    # -y : pas de question ; « yes | » échoue avec pipefail (SIGPIPE)
+    $G install -y "$pkg"
   done
 }
 

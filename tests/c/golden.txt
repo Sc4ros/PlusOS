@@ -1,0 +1,6 @@
+# CRC32 des images de référence (tests/c/test_render.c).
+# Régénérer : PLUS_UPDATE_GOLDEN=1 plus_tests render
+demo_initial d9760b99
+demo_moved 370d1967
+demo_english 7224eff9
+demo_corner e3291bf3

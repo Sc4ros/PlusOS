@@ -1,4 +1,5 @@
-# CI PlusOS (phase 2) : tests Python + compilation des .g3a.
+# CI PlusOS : tests Python, SDK sur PC (Linux + SDL2, Windows + MSVC)
+# et compilation des .g3a.
 # Modèle : la CI de Prizoop (Ubuntu + GiteaPC + cache de ~/.local), avec le
 # fork gint CG100 épinglé comme CGDoom (tools/toolchain.env).
 name: Build
@@ -21,6 +22,42 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m unittest discover tests -v
+
+  pc-linux:
+    name: SDK PC (Linux, SDL2)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dépendances
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake ninja-build libsdl2-dev
+      - name: Compilation
+        run: |
+          cmake -S . -B build-pc -G Ninja -DCMAKE_BUILD_TYPE=Debug
+          cmake --build build-pc
+      - name: Version SDL compilée
+        run: test -x build-pc/apps/sdkdemo/plus_sdkdemo
+      - name: Tests
+        run: ctest --test-dir build-pc --output-on-failure
+      - name: Captures de rendu
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures-rendu-linux
+          path: build-pc/tests/c/data/*.ppm
+          if-no-files-found: ignore
+
+  pc-windows:
+    name: SDK PC (Windows, MSVC)
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilation et tests
+        run: |
+          cmake -S . -B build-pc
+          cmake --build build-pc --config Debug
+          ctest --test-dir build-pc -C Debug --output-on-failure
 
   g3a:
     name: Add-ins .g3a (Math+ et 90+E)
@@ -59,12 +96,12 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: hello-mathplus-g3a
-          path: dist/HelloMP_cw.g3a
+          name: g3a-graph-math-plus
+          path: dist/*_cw.g3a
           if-no-files-found: error
 
       - uses: actions/upload-artifact@v4
         with:
-          name: hello-g90e-g3a
-          path: dist/HelloMP_cg.g3a
+          name: g3a-graph-90e
+          path: dist/*_cg.g3a
           if-no-files-found: error

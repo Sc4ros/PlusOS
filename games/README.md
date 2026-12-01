@@ -22,6 +22,10 @@ Le jeu ne gère que la partie en cours. Son horloge part de 0 et s'arrête penda
 | Envol | `envol/` | `ENVOL` | OK, ↑ ou EXE : remonter |
 | Sudoku | `sudoku/` | `SUDOKU` | Flèches, 1 à 9, DEL ou 0 pour effacer |
 | Mémoire | `memoire/` | `MEMOIRE` | Flèches (ou 8 6 2 4) |
+| Dédale 3D | `dedale/` | `DEDALE` | ↑ ↓ avancer, ← → tourner, 4 6 pas de côté, OK carte |
+| Cubes 3D | `cubes/` | `CUBES` | ↑ ↓ ← → marcher et tourner, 8 2 regarder, 4 6 pas de côté, EXE sauter, OK poser, DEL casser, TAB bloc, SHIFT qualité |
+
+Les jeux 3D utilisent `<plus/fixed.h>` : sinus et cosinus en entiers (Q14), angles de 0 à 1023.
 
 Pour Morpion et Aligne 4, on joue une série de manches contre l'ordinateur : une victoire rapporte 3 points, un nul 1 point, et la série s'arrête à la première défaite. L'ordinateur de Morpion se trompe une fois sur quatre (sinon il est imbattable). Celui d'Aligne 4 prévoit 4 coups d'avance.
 

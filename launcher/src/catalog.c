@@ -51,6 +51,8 @@ static void open_pong(void)    { lc_open_game(&game_pong); }
 static void open_envol(void)   { lc_open_game(&game_envol); }
 static void open_sudoku(void)  { lc_open_game(&game_sudoku); }
 static void open_memoire(void) { lc_open_game(&game_memoire); }
+static void open_dedale(void)  { lc_open_game(&game_dedale); }
+static void open_cubes(void)   { lc_open_game(&game_cubes); }
 static void open_demo(void)    { nav_push(&screen_demo); }
 static void open_stars(void)   { nav_push(&screen_stars); }
 static void open_about(void)   { nav_push(&screen_about); }
@@ -62,6 +64,8 @@ static void open_code(void)    { nav_push(&screen_code); }
 static void open_saves(void)   { nav_push(&screen_saves); }
 
 static lc_app_t const apps[] = {
+    { "Dédale 3D", "Maze 3D", CAT_GAMES, ICON_DEDALE, 0, open_dedale, NULL, &game_dedale },
+    { "Cubes 3D", "Cubes 3D", CAT_GAMES, ICON_CUBES, 0, open_cubes, NULL, &game_cubes },
     { "Snake", "Snake", CAT_GAMES, ICON_SNAKE, 0, open_snake, NULL, &game_snake },
     { "2048", "2048", CAT_GAMES, ICON_2048, 0, open_2048, NULL, &game_2048 },
     { "Blocs", "Blocks", CAT_GAMES, ICON_BLOCS, 0, open_blocs, NULL, &game_blocs },
@@ -417,6 +421,36 @@ void icon_draw(int icon, int cx, int cy, bool selected)
         plus_gfx_hline(x + 11, x + 18, y + 8, PLUS_RGB(150, 160, 180));
         plus_gfx_fill_round_rect(x + 3, y + 10, 26, 13, 3, PLUS_RGB(250, 200, 80));
         break;
+    case ICON_DEDALE:
+        /* Couloir en perspective, portail violet au fond */
+        plus_gfx_fill_rect(x, y, 32, 24, PLUS_RGB(20, 20, 36));
+        for(int i = 0; i < 10; i++) {
+            plus_color_t w = plus_color_mix(PLUS_RGB(150, 150, 165), PLUS_RGB(20, 20, 36), i * 22);
+            plus_gfx_vline(x + i, y + i, y + 23 - i, w);
+            plus_gfx_vline(x + 31 - i, y + i, y + 23 - i, w);
+        }
+        plus_gfx_fill_rect(x + 10, y + 12, 12, 2, PLUS_RGB(70, 60, 50));
+        plus_gfx_fill_rect(x + 13, y + 7, 6, 7, PLUS_RGB(180, 90, 255));
+        plus_gfx_fill_rect(x + 14, y + 8, 4, 5, PLUS_RGB(240, 200, 255));
+        break;
+    case ICON_CUBES: {
+        /* Cube en perspective : dessus d'herbe, côtés de terre */
+        int ox = cx, oy = y + 2;
+        for(int i = 0; i < 8; i++) {
+            plus_gfx_hline(ox - 2 * i, ox + 2 * i, oy + i, PLUS_RGB(96, 176, 72));
+            plus_gfx_hline(ox - 14 + 2 * i, ox + 14 - 2 * i, oy + 8 + i, PLUS_RGB(96, 176, 72));
+        }
+        for(int i = 0; i < 12; i++) {
+            plus_gfx_hline(ox - 15, ox - 1, oy + 8 + i + (i < 0 ? 0 : 0), plus_color_mix(PLUS_RGB(134, 96, 62), PLUS_BLACK, 20));
+            plus_gfx_hline(ox, ox + 15, oy + 8 + i, PLUS_RGB(134, 96, 62));
+        }
+        for(int i = 0; i < 8; i++) {
+            plus_gfx_hline(ox - 15 + 2 * i, ox - 1, oy + 8 + i, PLUS_RGB(96, 176, 72));
+            plus_gfx_hline(ox, ox + 15 - 2 * i, oy + 8 + i, PLUS_RGB(96, 176, 72));
+        }
+        plus_gfx_vline(ox, oy + 8, oy + 21, PLUS_RGB(60, 40, 30));
+        break;
+    }
     default:
         plus_gfx_rect(x, y, 32, 24, fg);
         break;

@@ -302,6 +302,9 @@ static void tap_ev(plus_key_t k)
     launcher_event(&ev);
 }
 
+/* Position de Snake dans l'onglet Jeux (après Dédale 3D et Cubes 3D). */
+#define FIRST_2D 2
+
 static void start_launcher(void)
 {
     plus_fs_remove("PLUSOS.SAV");
@@ -310,6 +313,8 @@ static void start_launcher(void)
     launcher_init(false);
     plus_headless_advance(1000);
     launcher_frame();
+    /* Les deux jeux 3D sont en tête de liste : on se place sur Snake. */
+    for(int i = 0; i < FIRST_2D; i++) tap_ev(PLUS_KEY_RIGHT);
 }
 
 static void test_shell_record(void)
@@ -683,7 +688,7 @@ static void open_game_at(int index)
     nav_home();
     tap_ev(PLUS_KEY_BACK);                     /* catégorie Jeux */
     for(int i = 0; i < 12; i++) tap_ev(PLUS_KEY_LEFT);
-    for(int i = 0; i < index; i++) tap_ev(PLUS_KEY_RIGHT);
+    for(int i = 0; i < index + FIRST_2D; i++) tap_ev(PLUS_KEY_RIGHT);
     tap_ev(PLUS_KEY_OK);
     tap_ev(PLUS_KEY_OK);
 }

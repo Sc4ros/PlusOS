@@ -134,6 +134,8 @@ static void test_convert_screen(void)
 static void test_fs_list_and_files(void)
 {
     start_launcher();
+    /* Dossier dédié : le dossier des tests contient beaucoup de captures. */
+    plus_headless_set_data_dir(PLUS_TEST_DATA "/files");
     plus_fs_remove("ZZ.TXT");
     plus_fs_remove("AA.BIN");
     CHECK(plus_fs_write("ZZ.TXT", "abc", 3));
@@ -167,6 +169,7 @@ static void test_fs_list_and_files(void)
     CHECK(!plus_fs_exists("AA.BIN"));
     CHECK(plus_fs_exists("ZZ.TXT"));
     plus_fs_remove("ZZ.TXT");
+    plus_headless_set_data_dir(PLUS_TEST_DATA);
 }
 
 static void shot(char const *name)

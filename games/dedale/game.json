@@ -1,0 +1,8 @@
+{
+  "id": "dedale",
+  "save_id": "DEDALE",
+  "name": { "fr": "Dédale 3D", "en": "Maze 3D" },
+  "category": "games",
+  "builtin": true,
+  "3d": true
+}

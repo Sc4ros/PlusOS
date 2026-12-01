@@ -6,6 +6,7 @@
 set(PLUSSDK_DIR ${CMAKE_CURRENT_LIST_DIR})
 set(PLUSSDK_CORE_SOURCES
   ${PLUSSDK_DIR}/src/core.c
+  ${PLUSSDK_DIR}/src/fixed.c
   ${PLUSSDK_DIR}/src/font.c
   ${PLUSSDK_DIR}/src/fs.c
   ${PLUSSDK_DIR}/src/gfx.c

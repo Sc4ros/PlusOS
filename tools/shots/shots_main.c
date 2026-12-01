@@ -22,6 +22,8 @@
 #include "envol/envol.h"
 #include "sudoku/sudoku.h"
 #include "memoire/memoire.h"
+#include "dedale/dedale.h"
+#include "cubes/cubes.h"
 
 static char const *dir;
 static FILE *anim;
@@ -87,7 +89,7 @@ static void open_game(int index)
     nav_home();
     key(PLUS_KEY_BACK);
     for(int i = 0; i < 12; i++) key(PLUS_KEY_LEFT);
-    for(int i = 0; i < index; i++) key(PLUS_KEY_RIGHT);
+    for(int i = 0; i < index + 2; i++) key(PLUS_KEY_RIGHT);   /* après les 2 jeux 3D */
     key(PLUS_KEY_OK);
 }
 
@@ -133,7 +135,8 @@ int main(int argc, char **argv)
     key(PLUS_KEY_OK); act(700);                           /* thème Sombre */
     key(PLUS_KEY_TAB_NEXT); act(500);                     /* Jeux */
     for(int i = 0; i < 12; i++) key(PLUS_KEY_LEFT);
-    key(PLUS_KEY_RIGHT); key(PLUS_KEY_RIGHT); act(400);   /* sur Blocs */
+    for(int i = 0; i < 4; i++) key(PLUS_KEY_RIGHT);
+    act(400);                                             /* sur Blocs */
     key(PLUS_KEY_OK); act(900);                           /* Blocs : titre */
     key(PLUS_KEY_OK);
     for(int i = 0; i < 36; i++) {                           /* une partie */
@@ -328,6 +331,94 @@ int main(int argc, char **argv)
     me->lit = 1;
     me->lit_until = 100000;
     shot("memoire");
+
+    /* --- 3D : Dédale, depuis le plus long couloir --- */
+    nav_home();
+    key(PLUS_KEY_BACK);
+    for(int i = 0; i < 16; i++) key(PLUS_KEY_LEFT);
+    key(PLUS_KEY_OK);
+    key(PLUS_KEY_OK);
+    plus_rand_seed(31);
+    game_dedale.start();
+    dedale_build_level(3);
+    struct dedale_state *dd = dedale_state();
+    int32_t best = 0, bx = dd->px, by = dd->py;
+    int ba = 0;
+    for(int y = 1; y < dd->size - 1; y++)
+        for(int x = 1; x < dd->size - 1; x++) {
+            if(dd->map[y][x]) continue;
+            for(int ang = 0; ang < 1024; ang += 256) {
+                dd->px = x * DD_ONE + DD_ONE / 2;
+                dd->py = y * DD_ONE + DD_ONE / 2;
+                dd->angle = ang;
+                int32_t dist = dedale_cast(0);
+                if(dist > best) { best = dist; bx = dd->px; by = dd->py; ba = ang; }
+            }
+        }
+    dd->px = bx; dd->py = by; dd->angle = ba + 12;
+    /* Un cristal un peu plus loin dans le couloir */
+    dd->crystals[0].x = bx + plus_cos(ba) * 3 / 4 * (DD_ONE / PLUS_Q14) * 4;
+    dd->crystals[0].y = by + plus_sin(ba) * 3 / 4 * (DD_ONE / PLUS_Q14) * 4;
+    dd->crystals[0].taken = false;
+    for(int y = 0; y < dd->size; y++)
+        for(int x = 0; x < dd->size; x++) {
+            int ddx = x - (bx >> DD_FX), ddy = y - (by >> DD_FX);
+            if(ddx * ddx + ddy * ddy <= 30) dd->seen[y][x] = true;
+        }
+    dd->show_map = true;
+    dd->score = 350;
+    shot("dedale");
+
+    /* --- 3D : Cubes, vue dégagée et petite construction --- */
+    nav_home();
+    key(PLUS_KEY_RIGHT);
+    key(PLUS_KEY_OK);
+    key(PLUS_KEY_OK);
+    plus_rand_seed(77);
+    game_cubes.start();
+    struct cubes_state *cb = cubes_state();
+    /* Une petite maison au milieu du monde : murs de planches, fenêtres en
+       verre, rangée de briques en haut. */
+    int hx0 = 15, hz0 = 14;
+    for(int dz = 0; dz < 5; dz++)
+        for(int dx = 0; dx < 5; dx++) {
+            bool edge = dx == 0 || dx == 4 || dz == 0 || dz == 4;
+            int ground = 0;
+            while(ground < CB_WY - 1 && cubes_get(hx0 + dx, ground + 1, hz0 + dz) != CB_AIR) ground++;
+            for(int dy = 1; dy <= 3 && edge; dy++) {
+                uint8_t blk = dy == 3 ? CB_BRICK : CB_PLANKS;
+                if(dy == 2 && (dx == 2 || dz == 2)) blk = CB_GLASS;
+                cb->blocks[ground + dy][hz0 + dz][hx0 + dx] = blk;
+            }
+        }
+    cb->fast = false;
+    cb->placed = 52;
+    cb->selected = CB_BRICK;
+    /* Pour les captures seulement : pas d'arbre collé à la caméra. */
+    static int const cams[2][2] = { {5, 5}, {2, 16} };
+    for(int k = 0; k < 2; k++)
+        for(int y = 0; y < CB_WY; y++)
+            for(int z = 0; z < CB_WZ; z++)
+                for(int x = 0; x < CB_WX; x++) {
+                    int ex = x - cams[k][0], ez = z - cams[k][1];
+                    uint8_t blk = cb->blocks[y][z][x];
+                    if(ex * ex + ez * ez <= 36 && (blk == CB_LEAVES || blk == CB_WOOD))
+                        cb->blocks[y][z][x] = CB_AIR;
+                }
+    /* Vue d'ensemble depuis un coin, en hauteur */
+    cb->x = 5 * CB_ONE;
+    cb->z = 5 * CB_ONE;
+    cb->y = 12 * CB_ONE;
+    cb->yaw = 128;
+    cb->pitch = -45;
+    shot("cubes");
+    /* Paysage avec l'horizon et le ciel */
+    cb->x = 2 * CB_ONE;
+    cb->z = 16 * CB_ONE;
+    cb->y = 11 * CB_ONE;
+    cb->yaw = 0;
+    cb->pitch = -35;
+    shot("cubes_paysage");
 
     nav_home();
     nav_push(&screen_about);

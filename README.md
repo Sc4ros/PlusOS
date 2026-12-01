@@ -18,6 +18,18 @@ Tout le projet est libre (GPL-3.0) et écrit en C avec [gint](https://git.planet
 
 ## Ce qu'il y a dedans
 
+### Jeux en 3D
+
+| | | |
+|---|---|---|
+| ![Dédale 3D](docs/img/dedale.png) | ![Cubes 3D](docs/img/cubes.png) | ![Cubes, paysage](docs/img/cubes_paysage.png) |
+| **Dédale 3D** : un labyrinthe vu à la première personne, nouveau à chaque niveau | **Cubes 3D** : un monde en cubes où tu poses et casses des blocs | Relief, arbres, plages, ciel |
+
+- **Dédale** : murs texturés (pierre, briques, mousse), brume au loin, cristaux à ramasser et portail de sortie, contre la montre. La mini-carte se dévoile au fil de l'exploration.
+- **Cubes** : 9 sortes de blocs, gravité et saut, viseur. Le rendu en vraie 3D se fait pixel par pixel. Sur la calculatrice, il démarre en mode rapide (gros pixels) ; SHIFT passe en mode détaillé.
+
+La calculatrice n'a pas de calcul en virgule flottante : toute la 3D est faite avec des entiers, comme dans CGDoom. Sa vitesse réelle sur la Graph Math+ reste à mesurer.
+
 ### Jeux
 
 | | | |
@@ -31,7 +43,7 @@ Tout le projet est libre (GPL-3.0) et écrit en C avec [gint](https://git.planet
 | ![Raquettes](docs/img/pong.png) | ![Morpion](docs/img/morpion.png) | |
 | **Raquettes** : renvoie la balle, le premier à 7 points gagne | **Morpion** : contre l'ordinateur, en série de manches | |
 
-En plus de ces 11 jeux, il y a la **démo du SDK** et un jeu bonus caché.
+En plus de ces 11 jeux et des 2 jeux en 3D, il y a la **démo du SDK** et un jeu bonus caché.
 
 Chaque jeu a :
 
@@ -165,7 +177,8 @@ python tools/make_screenshots.py build-pc/tools/shots/plus_shots
 - [ ] Plus de fiches, et lecture de fiches copiées sur la calculatrice
 - [x] Outils : chronomètre, minuteur, convertisseur, explorateur de fichiers
 - [ ] PlusOS Lite : une version en Python, sans MPM
-- [ ] Jeux en 3D : labyrinthe, monde en cubes
+- [x] Jeux en 3D : labyrinthe (Dédale), monde en cubes (Cubes)
+- [ ] 3D : sauvegarde du monde de Cubes, ennemis dans Dédale
 - [ ] Site web pour choisir ses jeux et télécharger un zip prêt à copier
 - [ ] **Tests sur une vraie Graph Math+**
 

@@ -14,6 +14,7 @@
 #include <plus/audio.h>
 #include <plus/sys.h>
 #include <plus/ui.h>
+#include <plus/fixed.h>
 
 #ifdef __cplusplus
 extern "C" {

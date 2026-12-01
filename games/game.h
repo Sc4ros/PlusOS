@@ -41,6 +41,8 @@ extern plus_game_t const game_pong;
 extern plus_game_t const game_envol;
 extern plus_game_t const game_sudoku;
 extern plus_game_t const game_memoire;
+extern plus_game_t const game_dedale;
+extern plus_game_t const game_cubes;
 
 /* Barre du haut d'une partie : nom du jeu et score. */
 void game_hud(char const *name, int32_t score);

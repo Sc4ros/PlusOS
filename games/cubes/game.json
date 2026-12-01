@@ -1,0 +1,8 @@
+{
+  "id": "cubes",
+  "save_id": "CUBES",
+  "name": { "fr": "Cubes 3D", "en": "Cubes 3D" },
+  "category": "games",
+  "builtin": true,
+  "3d": true
+}

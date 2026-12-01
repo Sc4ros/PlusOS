@@ -36,6 +36,8 @@ set(LAUNCHER_CORE_SOURCES
   ${GAMES_DIR}/envol/envol.c
   ${GAMES_DIR}/sudoku/sudoku.c
   ${GAMES_DIR}/memoire/memoire.c
+  ${GAMES_DIR}/dedale/dedale.c
+  ${GAMES_DIR}/cubes/cubes.c
 )
 get_directory_property(LAUNCHER_HAS_PARENT PARENT_DIRECTORY)
 if(LAUNCHER_HAS_PARENT)

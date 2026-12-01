@@ -119,6 +119,7 @@ int catalog_list(int cat, lc_app_t const **out, int max)
         lc_app_t const *a = &apps[i];
         if(a->cat != cat) continue;
         if(a->unlock && !(settings.unlocked & a->unlock)) continue;
+        if(a->game && config_hidden(a->game->save_id)) continue;
         if(n < max) out[n] = a;
         n++;
     }

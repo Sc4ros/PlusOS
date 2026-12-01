@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlusOS – jeux et cours pour Graph Math+</title>
+  <meta name="description" content="PlusOS : des jeux, des cours et des outils pour la Casio Graph Math+, dans un seul menu. Libre et gratuit.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark">+</span>PlusOS</a>
+      <nav>
+        <a href="index.html#jeux">Jeux</a>
+        <a href="install.html">Installer</a>
+        <a href="studio.html">Studio</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Ta Graph Math+,<br>en <em>mieux</em>.</h1>
+          <p class="lead">Des jeux (même en 3D), des fiches de cours et des outils, réunis dans un seul menu rapide et joli. Libre, gratuit, et sans toucher au système de ta calculatrice.</p>
+          <div class="btns">
+            <a class="btn" href="studio.html">Composer mon pack</a>
+            <a class="btn ghost" href="install.html">Installer en 5 minutes</a>
+          </div>
+        </div>
+        <div class="screen"><img src="img/demo.gif" width="396" height="224" alt="Animation de démarrage de PlusOS puis visite du menu"></div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="facts" id="facts">
+        <div class="fact"><b id="n-games">16</b><span>jeux originaux</span></div>
+        <div class="fact"><b>2</b><span>jeux en 3D</span></div>
+        <div class="fact"><b id="n-courses">4</b><span>fiches de cours</span></div>
+        <div class="fact"><b>0</b><span>modification de l'OS</span></div>
+      </div>
+      <div class="note"><b>En développement.</b> Tout est testé automatiquement sur ordinateur, mais PlusOS n'a pas encore été essayé sur une vraie calculatrice. Les premiers essais sont en cours.</div>
+    </div>
+
+    <section id="jeux">
+      <div class="wrap">
+        <h2>Les jeux</h2>
+        <p class="muted">Touche une carte pour voir les commandes.</p>
+        <div class="filters" role="group" aria-label="Filtrer">
+          <button class="chip" data-filter="all" aria-pressed="true">Tous</button>
+          <button class="chip" data-filter="3d" aria-pressed="false">3D</button>
+          <button class="chip" data-filter="2d" aria-pressed="false">2D</button>
+        </div>
+        <div class="grid" id="games"></div>
+      </div>
+    </section>
+
+    <section id="cours">
+      <div class="wrap">
+        <h2>Cours et outils</h2>
+        <p class="muted">Les fiches affichent de vraies formules (fractions, racines, sommes, intégrales). Les outils sont faits pour la classe.</p>
+        <div class="grid" id="extras"></div>
+      </div>
+    </section>
+
+    <section id="lite">
+      <div class="wrap">
+        <h2>PlusOS Lite, sans rien installer</h2>
+        <p>Pas envie d'installer MPM ? <b>PlusOS Lite</b> tourne dans l'appli Python officielle de la calculatrice : un menu, Snake, 2048, Morpion, Démineur, Envol et des fiches. C'est plus simple, mais moins beau et plus lent que l'add-in.</p>
+        <a class="btn ghost" href="studio.html">L'ajouter à mon pack</a>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>Questions fréquentes</h2>
+        <details>
+          <summary>Ma calculatrice est-elle compatible ?</summary>
+          <p>PlusOS vise la <b>Casio Graph Math+ (fx-CG100) avec l'OS 02.00</b>. Pour le voir : menu Paramètres, puis Version. Avec l'OS 02.10 ou 02.20, MPM ne s'installe pas pour l'instant. Une version pour Graph 90+E existe aussi (sans MPM). PlusOS Lite marche sur toute Graph Math+ qui a l'appli Python.</p>
+        </details>
+        <details>
+          <summary>C'est autorisé pendant un examen ?</summary>
+          <p>Non. MPM, qui lance les add-ins, est inactif en mode examen : PlusOS ne se lance pas. PlusOS Lite non plus ne doit pas servir pendant un examen. PlusOS ne cherchera <b>jamais</b> à contourner, cacher ou imiter le mode examen. Avant un examen, copie tes fichiers sur ton ordinateur : ce que devient la mémoire de stockage après l'examen n'est pas encore vérifié.</p>
+        </details>
+        <details>
+          <summary>Est-ce que ça peut abîmer ma calculatrice ?</summary>
+          <p>PlusOS est un simple add-in : il n'écrit pas dans la mémoire du système et ne modifie pas l'OS. MPM, lui, modifie l'OS une fois à l'installation ; c'est un outil de la communauté Planète Casio, à installer en suivant leur guide. Une mise à jour Casio efface MPM.</p>
+        </details>
+        <details>
+          <summary>Ça prend combien de place ?</summary>
+          <p>La calculatrice a environ 4,5 Mo de stockage. PlusOS en entier pèse une fraction de ça : le Studio affiche la taille exacte de ton pack.</p>
+        </details>
+        <details>
+          <summary>Comment je quitte un jeu ?</summary>
+          <p><kbd>BACK</kbd> met en pause (Reprendre, Recommencer, Quitter). <kbd>HOME</kbd> quitte PlusOS. En cas de souci : <kbd>SHIFT</kbd> + <kbd>ALPHA</kbd> + <kbd>AC</kbd> en même temps.</p>
+        </details>
+        <details>
+          <summary>Je peux ajouter mon propre jeu ?</summary>
+          <p>Oui : le code est libre (GPL-3.0). Une commande crée un jeu prêt à compiler, et un guide explique la suite (docs/make-a-game.md dans le dépôt).</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="sheet">
+    <img id="sheet-img" alt="">
+    <div class="body">
+      <button class="btn ghost close" id="sheet-close">Fermer</button>
+      <h3 id="sheet-title"></h3>
+      <p id="sheet-help" class="muted"></p>
+      <dl class="keys">
+        <dt>Pause</dt><dd><kbd>BACK</kbd></dd>
+        <dt>Quitter</dt><dd><kbd>BACK</kbd> puis Quitter</dd>
+      </dl>
+      <a class="btn" href="studio.html">Ajouter à mon pack</a>
+    </div>
+  </dialog>
+
+  <footer>
+    <div class="wrap">PlusOS est un logiciel libre (GPL-3.0), sans lien avec Casio. Pas de traceur ni de publicité sur ce site.</div>
+  </footer>
+
+  <script src="data/catalog.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

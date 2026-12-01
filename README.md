@@ -42,8 +42,10 @@ La calculatrice n'a pas de calcul en virgule flottante : toute la 3D est faite a
 | **Envol** : un avion en papier entre les nuages et les immeubles | **Sudoku** : des grilles générées, toujours à solution unique | **Mémoire** : retiens la suite de couleurs, elle s'allonge à chaque manche |
 | ![Raquettes](docs/img/pong.png) | ![Morpion](docs/img/morpion.png) | |
 | **Raquettes** : renvoie la balle, le premier à 7 points gagne | **Morpion** : contre l'ordinateur, en série de manches | |
+| ![Orbite](docs/img/orbite.png) | ![Caisses](docs/img/caisses.png) | ![Solitaire](docs/img/solitaire.png) |
+| **Orbite** : tir spatial, une vague après l'autre | **Caisses** : 8 niveaux à pousser, tous prouvés solubles par un solveur | **Solitaire** : la réussite classique, avec annulation |
 
-Et aussi **Orbite** (tir spatial en vagues), **Caisses** (8 niveaux de caisses à pousser, tous vérifiés solubles par un solveur) et **Solitaire** (la réussite classique). En tout : **16 jeux**, la **démo du SDK** et un jeu bonus caché.
+En tout : **16 jeux**, la **démo du SDK** et un jeu bonus caché.
 
 Chaque jeu a :
 
@@ -115,6 +117,16 @@ Avant un examen, copie sur ton ordinateur tes fichiers `.g3a` et `PLUSOS.SAV` : 
 
 Pour qui ne veut pas installer MPM, **PlusOS Lite** tourne dans l'**application Python officielle** de la calculatrice. Il contient Snake, 2048, Morpion, Démineur, Envol et les fiches de cours en texte. On copie simplement des fichiers `.py` : voir [docs/LITE.md](docs/LITE.md) et l'artefact `plusos-lite` de la CI.
 
+## PlusOS Studio : compose ton pack
+
+Le dossier [`studio/`](studio) contient le site de PlusOS : une vitrine avec le catalogue, un guide d'installation, une FAQ et le **Studio**. Dans le Studio, on coche ses jeux, on choisit un code secret, et on télécharge un **zip prêt à copier** sur la calculatrice. Une jauge montre la place prise sur les 4,5 Mo. Le zip est fabriqué dans le navigateur, sans rien envoyer.
+
+| | |
+|---|---|
+| ![Accueil du site](docs/img/site_index.png) | ![Studio](docs/img/site_studio.png) |
+
+Les jeux décochés sont masqués par le fichier `PLUSOS.CFG` (`hide = SNAKE G2048`). Le site est assemblé par la CI (artefact `site-plusos-studio`) ; il n'est pas encore en ligne. Détails : [docs/STUDIO.md](docs/STUDIO.md).
+
 ## Installer
 
 Il faut une **Graph Math+ (fx-CG100) avec l'OS 02.00** et un **ordinateur Windows** (pour installer MPM une fois).
@@ -125,7 +137,7 @@ Il faut une **Graph Math+ (fx-CG100) avec l'OS 02.00** et un **ordinateur Window
 4. **Copie `PlusOS_cw.g3a` à la racine** de la calculatrice, puis éjecte-la proprement.
 5. Sur la calculatrice : **HOME → TOOLS → PlusOS**.
 
-Facultatif : copie aussi [`launcher/PLUSOS.CFG`](launcher/PLUSOS.CFG) à la racine pour choisir ton propre code secret.
+Facultatif : copie aussi [`launcher/PLUSOS.CFG`](launcher/PLUSOS.CFG) à la racine pour choisir ton propre code secret ou masquer des jeux. Le guide complet, avec quoi faire en cas de problème : [INSTALL.md](INSTALL.md).
 
 Une version pour **Graph 90+E** (`PlusOS_cg.g3a`) est aussi compilée. Sur ce modèle, F1 sert de OK, et F5/F6 servent de TAB.
 
@@ -159,7 +171,10 @@ docs/       documentation
 ```
 
 - [docs/SDK.md](docs/SDK.md) : l'API de PlusSDK
-- [games/README.md](games/README.md) : ajouter un jeu
+- [docs/make-a-game.md](docs/make-a-game.md) : écrire un jeu (`python tools/new_game.py course "Course folle"` crée le squelette)
+- [games/README.md](games/README.md) : les jeux intégrés
+- [docs/STUDIO.md](docs/STUDIO.md) : le site et le Studio
+- [CONTRIBUTING.md](CONTRIBUTING.md) et [CHANGELOG.md](CHANGELOG.md)
 - [docs/LAUNCHER.md](docs/LAUNCHER.md) : le lanceur, le démarrage sûr, la sortie d'urgence, le menu secret
 - [docs/SAVE_FORMAT.md](docs/SAVE_FORMAT.md) : le format de `PLUSOS.SAV`
 - [docs/TOOLCHAIN.md](docs/TOOLCHAIN.md) : compiler les `.g3a`
@@ -183,7 +198,8 @@ python tools/make_screenshots.py build-pc/tools/shots/plus_shots
 - [x] PlusOS Lite : une version en Python, sans MPM
 - [x] Jeux en 3D : labyrinthe (Dédale), monde en cubes (Cubes)
 - [ ] 3D : sauvegarde du monde de Cubes, ennemis dans Dédale
-- [ ] Site web pour choisir ses jeux et télécharger un zip prêt à copier
+- [x] Site web (Studio) pour choisir ses jeux et télécharger un zip prêt à copier
+- [ ] Émulateur web, Studio v2 (add-in sur mesure)
 - [ ] **Tests sur une vraie Graph Math+**
 
 ## Licence

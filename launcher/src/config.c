@@ -136,6 +136,20 @@ static bool parse_keys(char const *p, char const *end, struct lc_code *out)
     return true;
 }
 
+/* Si la ligne [p, end) est « key = ... » (sans tenir compte de la casse),
+   retourne le début de la valeur, sinon NULL. */
+static char const *value_of(char const *p, char const *end, char const *key)
+{
+    while(p < end && is_sep(*p)) p++;
+    size_t klen = strlen(key);
+    if((size_t)(end - p) <= klen) return NULL;
+    for(size_t i = 0; i < klen; i++)
+        if(tolower((unsigned char)p[i]) != key[i]) return NULL;
+    p += klen;
+    while(p < end && is_sep(*p)) p++;
+    return (p < end && *p == '=') ? p + 1 : NULL;
+}
+
 bool config_parse(char const *text, struct lc_code *c)
 {
     bool found = false;
@@ -144,26 +158,15 @@ bool config_parse(char const *text, struct lc_code *c)
     while(line && *line) {
         char const *end = strchr(line, '\n');
         if(!end) end = line + strlen(line);
-        char const *p = line;
-        while(p < end && is_sep(*p)) p++;
-
-        static char const key[] = "secret";
-        size_t klen = sizeof key - 1;
-        bool match = (size_t)(end - p) > klen;
-        for(size_t i = 0; match && i < klen; i++)
-            if(tolower((unsigned char)p[i]) != key[i]) match = false;
-        if(match) {
-            p += klen;
-            while(p < end && is_sep(*p)) p++;
-            if(p < end && *p == '=') {
-                struct lc_code tmp;
-                if(parse_keys(p + 1, end, &tmp)) {
-                    *c = tmp;
-                    found = true;
-                }
-                else {
-                    plus_log("PLUSOS.CFG : code secret invalide, ignoré");
-                }
+        char const *v = value_of(line, end, "secret");
+        if(v) {
+            struct lc_code tmp;
+            if(parse_keys(v, end, &tmp)) {
+                *c = tmp;
+                found = true;
+            }
+            else {
+                plus_log("PLUSOS.CFG : code secret invalide, ignoré");
             }
         }
         line = *end ? end + 1 : NULL;
@@ -171,9 +174,61 @@ bool config_parse(char const *text, struct lc_code *c)
     return found;
 }
 
+/* --- Jeux masqués --- */
+
+char hidden_games[LC_HIDE_MAX];
+
+int config_parse_hide(char const *text, char *out, size_t size)
+{
+    size_t len = 0;
+    int count = 0;
+    char const *line = text;
+
+    if(size < 2) return 0;
+    out[len++] = ' ';
+    out[len] = 0;
+    while(line && *line) {
+        char const *end = strchr(line, '\n');
+        if(!end) end = line + strlen(line);
+        char const *p = value_of(line, end, "hide");
+        while(p && p < end) {
+            while(p < end && is_sep(*p)) p++;
+            if(p >= end || *p == '#') break;
+            char const *w = p;
+            while(p < end && !is_sep(*p) && *p != '#') p++;
+            size_t n = (size_t)(p - w);
+            if(len + n + 2 > size) {
+                plus_log("PLUSOS.CFG : liste hide trop longue, coupée");
+                return count;
+            }
+            for(size_t i = 0; i < n; i++)
+                out[len++] = (char)toupper((unsigned char)w[i]);
+            out[len++] = ' ';
+            out[len] = 0;
+            count++;
+        }
+        line = *end ? end + 1 : NULL;
+    }
+    return count;
+}
+
+bool config_hidden(char const *save_id)
+{
+    if(!save_id || !hidden_games[0]) return false;
+    char want[16];
+    size_t n = strlen(save_id);
+    if(n + 3 > sizeof want) return false;
+    want[0] = ' ';
+    memcpy(want + 1, save_id, n);
+    want[n + 1] = ' ';
+    want[n + 2] = 0;
+    return strstr(hidden_games, want) != NULL;
+}
+
 void config_load(void)
 {
     code_default(&secret_code);
+    hidden_games[0] = 0;
 
     static char text[1024];
     long n = plus_fs_read(LC_CFG_FILE, text, sizeof text - 1);
@@ -185,6 +240,8 @@ void config_load(void)
     text[n] = 0;
     if(config_parse(text, &secret_code))
         plus_log("PLUSOS.CFG : code secret de %d touches", secret_code.len);
+    int hidden = config_parse_hide(text, hidden_games, sizeof hidden_games);
+    if(hidden) plus_log("PLUSOS.CFG : %d jeu(x) masqué(s)", hidden);
 }
 
 bool code_matches(struct lc_code const *c, plus_key_t const *history, int n)

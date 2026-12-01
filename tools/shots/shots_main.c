@@ -88,7 +88,7 @@ static void open_game(int index)
 {
     nav_home();
     key(PLUS_KEY_BACK);
-    for(int i = 0; i < 12; i++) key(PLUS_KEY_LEFT);
+    for(int i = 0; i < 20; i++) key(PLUS_KEY_LEFT);
     for(int i = 0; i < index + 2; i++) key(PLUS_KEY_RIGHT);   /* après les 2 jeux 3D */
     key(PLUS_KEY_OK);
 }
@@ -331,6 +331,35 @@ int main(int argc, char **argv)
     me->lit = 1;
     me->lit_until = 100000;
     shot("memoire");
+
+    /* Orbite : quelques secondes de jeu, en tirant. */
+    open_game(11);
+    key(PLUS_KEY_OK);
+    plus_rand_seed(11);
+    for(int i = 0; i < 60; i++) {
+        if(i % 4 == 0) key(PLUS_KEY_OK);
+        if(i % 20 == 5) key(PLUS_KEY_LEFT);
+        plus_headless_advance(50);
+        launcher_frame();
+    }
+    shot("orbite");
+
+    /* Caisses : premier niveau, après quelques pas. */
+    open_game(12);
+    key(PLUS_KEY_OK);
+    key(PLUS_KEY_LEFT);
+    key(PLUS_KEY_UP);
+    shot("caisses");
+
+    /* Solitaire : une donne fixe, après quelques tirages de la pioche. */
+    open_game(13);
+    plus_rand_seed(5);
+    key(PLUS_KEY_OK);
+    for(int i = 0; i < 3; i++) {
+        plus_headless_advance(50);
+        launcher_frame();
+    }
+    shot("solitaire");
 
     /* --- 3D : Dédale, depuis le plus long couloir --- */
     nav_home();

@@ -7,6 +7,7 @@ Copie python/lite/*.py avec des fins de ligne CR+LF (format de l'appli
 Python de la Graph Math+) et ajoute LISEZMOI.txt. Il suffit ensuite de
 copier le dossier à la racine de la calculatrice (mode clé USB).
 """
+import argparse
 import shutil
 import sys
 from pathlib import Path
@@ -38,16 +39,18 @@ Logiciel libre (GPL-3.0).
 """
 
 
-def main() -> int:
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir(parents=True)
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Prépare PlusOS Lite")
+    ap.add_argument("--out", type=Path, default=OUT)
+    out = ap.parse_args(argv).out
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
     for p in sorted(SRC.glob("*.py")):
         text = p.read_bytes().decode("ascii").replace("\r\n", "\n")
-        (OUT / p.name).write_bytes(text.replace("\n", "\r\n").encode("ascii"))
-        print(p.name)
-    (OUT / "LISEZMOI.txt").write_bytes(README.replace("\n", "\r\n").encode("ascii"))
-    print(f"-> {OUT.relative_to(ROOT)}")
+        (out / p.name).write_bytes(text.replace("\n", "\r\n").encode("ascii"))
+    (out / "LISEZMOI.txt").write_bytes(README.replace("\n", "\r\n").encode("ascii"))
+    print(f"PlusOS Lite -> {out}")
     return 0
 
 

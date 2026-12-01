@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installer PlusOS</title>
+  <meta name="description" content="Installer PlusOS sur une Casio Graph Math+ pas à pas.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark">+</span>PlusOS</a>
+      <nav>
+        <a href="index.html#jeux">Jeux</a>
+        <a href="install.html" aria-current="page">Installer</a>
+        <a href="studio.html">Studio</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h1>Installer PlusOS</h1>
+      <p><span class="time">environ 5 minutes</span> une fois MPM installé.</p>
+      <p class="muted">Il te faut une Graph Math+ avec l'OS 02.00, son câble USB et un ordinateur Windows (seulement pour MPM, une seule fois).</p>
+
+      <ol class="steps">
+        <li>
+          <h3>Vérifie la version de l'OS</h3>
+          <p>Sur la calculatrice : menu Paramètres, puis Version. Il faut <b>02.00</b>. Avec 02.10 ou 02.20, MPM ne s'installe pas pour l'instant : prends <b>PlusOS Lite</b> à la place.</p>
+        </li>
+        <li>
+          <h3>Installe MPM (une seule fois)</h3>
+          <p>MPM permet de lancer des add-ins sur la Graph Math+. Télécharge l'installeur sur <a href="https://www.planet-casio.com/" rel="noopener">Planète Casio</a> (cherche « MPM ») et suis leur guide, sous Windows. Ensuite, <b>ne mets plus à jour l'OS</b> : une mise à jour Casio efface MPM.</p>
+        </li>
+        <li>
+          <h3>Compose ton pack</h3>
+          <p>Dans le <a href="studio.html">Studio</a>, coche tes jeux et télécharge le zip. Décompresse-le sur ton ordinateur.</p>
+        </li>
+        <li>
+          <h3>Branche la calculatrice</h3>
+          <p>Câble USB, puis choisis le mode <b>clé USB</b> sur l'écran de la calculatrice. Elle apparaît comme un disque sur l'ordinateur.</p>
+        </li>
+        <li>
+          <h3>Copie les fichiers à la racine</h3>
+          <p><code>PlusOS_cw.g3a</code> et <code>PLUSOS.CFG</code>, directement à la racine (pas dans un dossier). Pour PlusOS Lite : les fichiers <code>.py</code> du dossier <code>lite</code>.</p>
+        </li>
+        <li>
+          <h3>Éjecte proprement</h3>
+          <p>Utilise « Éjecter » sur l'ordinateur avant de débrancher, sinon la copie peut être incomplète.</p>
+        </li>
+        <li>
+          <h3>Lance PlusOS</h3>
+          <p>Sur la calculatrice : <kbd>HOME</kbd>, puis <kbd>TOOLS</kbd>, puis choisis PlusOS. Pour PlusOS Lite : appli Python, puis <code>plusos.py</code>.</p>
+        </li>
+      </ol>
+
+      <div class="note"><b>Si ça plante :</b> <kbd>SHIFT</kbd> + <kbd>ALPHA</kbd> + <kbd>AC</kbd> quitte PlusOS. Si l'écran reste figé, redémarre la calculatrice comme l'explique le manuel Casio. Note la version de l'OS et prends l'écran en photo pour signaler le problème.</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">PlusOS est un logiciel libre (GPL-3.0), sans lien avec Casio.</div>
+  </footer>
+</body>
+</html>

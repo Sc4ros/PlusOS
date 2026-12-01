@@ -101,6 +101,13 @@ void code_default(struct lc_code *c);
 bool config_parse(char const *text, struct lc_code *c);
 /* Lit PLUSOS.CFG s'il existe, sinon garde le code par défaut. */
 void config_load(void);
+/* Jeux masqués : "hide = SNAKE 2048 ..." (identifiants de sauvegarde,
+   sans tenir compte de la casse). La liste est rangée sous la forme
+   " SNAKE 2048 " dans out ; retourne le nombre de jeux lus. */
+#define LC_HIDE_MAX 256
+extern char hidden_games[LC_HIDE_MAX];
+int config_parse_hide(char const *text, char *out, size_t size);
+bool config_hidden(char const *save_id);
 /* true si les dernières touches de history (n touches) forment le code. */
 bool code_matches(struct lc_code const *c, plus_key_t const *history, int n);
 

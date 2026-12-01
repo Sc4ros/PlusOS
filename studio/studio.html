@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlusOS Studio</title>
+  <meta name="description" content="Compose ton pack PlusOS pour Graph Math+ et télécharge-le en zip.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark">+</span>PlusOS</a>
+      <nav>
+        <a href="index.html#jeux">Jeux</a>
+        <a href="install.html">Installer</a>
+        <a href="studio.html" aria-current="page">Studio</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h1>PlusOS Studio</h1>
+      <p class="muted">Coche ce que tu veux voir dans le menu, puis télécharge ton pack. Tout se fabrique dans ton navigateur : rien n'est envoyé nulle part.</p>
+
+      <div class="studio">
+        <div style="display:grid;gap:20px">
+          <div class="panel">
+            <h3>Jeux <button class="btn ghost" type="button" id="toggle-all">Tout décocher</button></h3>
+            <p class="small muted">Les jeux décochés sont masqués dans le menu grâce au fichier PLUSOS.CFG. Ils restent dans l'add-in : la taille ne change pas.</p>
+            <div class="picks" id="pick-games"></div>
+          </div>
+          <div class="panel">
+            <h3>Cours et outils</h3>
+            <p class="small muted">Toujours inclus : ils sont légers.</p>
+            <ul class="small" id="list-extras"></ul>
+          </div>
+          <div class="panel">
+            <h3>Options</h3>
+            <label class="pick" style="margin-bottom:8px"><input type="checkbox" id="opt-g3a" checked><span><b>PlusOS</b> (add-in, demande MPM)</span></label>
+            <label class="pick" style="margin-bottom:12px"><input type="checkbox" id="opt-lite"><span><b>PlusOS Lite</b> (Python, sans MPM)</span></label>
+            <label for="secret" class="small"><b>Code secret</b> (facultatif) : 4 à 16 touches, par exemple <code>7 7 UP DOWN</code></label>
+            <input type="text" id="secret" placeholder="code par défaut" autocomplete="off" spellcheck="false">
+            <div class="error" id="secret-error" role="status"></div>
+          </div>
+        </div>
+
+        <aside class="panel summary" aria-live="polite">
+          <h3>Ton pack</h3>
+          <div>
+            <div class="gauge" role="img" id="gauge-box" aria-label="Place utilisée"><div id="gauge"></div></div>
+            <div class="gauge-label"><span id="size-used">0 Ko</span><span id="size-total">sur 4,5 Mo</span></div>
+          </div>
+          <ul class="files" id="files"></ul>
+          <button class="btn" type="button" id="download">Télécharger le zip</button>
+          <p class="error" id="dl-error"></p>
+          <p class="small muted">Ensuite : <a href="install.html">guide d'installation</a>.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">PlusOS est un logiciel libre (GPL-3.0), sans lien avec Casio. MPM n'est pas inclus : il s'installe depuis Planète Casio.</div>
+  </footer>
+
+  <script src="data/catalog.js"></script>
+  <script src="js/zip.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>

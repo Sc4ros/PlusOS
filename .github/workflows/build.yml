@@ -103,6 +103,15 @@ jobs:
       - name: Rapport de taille
         run: python3 tools/size_report.py --build build/launcher-cw
 
+      - name: Site PlusOS Studio
+        run: python3 tools/build_site.py --dist dist --out site
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-plusos-studio
+          path: site
+          if-no-files-found: error
+
       - uses: actions/upload-artifact@v4
         with:
           name: g3a-graph-math-plus

@@ -172,6 +172,31 @@ static void test_config_parse(void)
     CHECK(!code_matches(&c, h1, 0));
 }
 
+static void test_config_hide(void)
+{
+    char out[LC_HIDE_MAX];
+    CHECK_EQ(config_parse_hide("secret = 1 2 3 4\nHide = snake, g2048 # fin\r\n", out, sizeof out), 2);
+    CHECK(!strcmp(out, " SNAKE G2048 "));
+    CHECK_EQ(config_parse_hide("# hide = snake\nhider = mines\n", out, sizeof out), 0);
+    CHECK(!strcmp(out, " "));
+    /* Liste trop longue : coupée proprement. */
+    CHECK_EQ(config_parse_hide("hide = aaaa bbbb cccc\n", out, 12), 2);
+    CHECK(!strcmp(out, " AAAA BBBB "));
+
+    /* Le catalogue saute les jeux masqués. */
+    lc_app_t const *list[32];
+    int before = catalog_list(CAT_GAMES, list, 32);
+    config_parse_hide("hide = SNAKE caisses inconnu", hidden_games, sizeof hidden_games);
+    CHECK(config_hidden("SNAKE"));
+    CHECK(config_hidden("CAISSES"));
+    CHECK(!config_hidden("SNAK"));
+    CHECK_EQ(catalog_list(CAT_GAMES, list, 32), before - 2);
+    for(int i = 0; i < before - 2; i++)
+        CHECK(list[i]->game != &game_snake && list[i]->game != &game_caisses);
+    hidden_games[0] = 0;
+    CHECK_EQ(catalog_list(CAT_GAMES, list, 32), before);
+}
+
 static void test_config_file(void)
 {
     clean_files();
@@ -561,6 +586,7 @@ struct test_case const launcher_tests[] = {
     { "home_quit", test_home_quit },
     { "konami", test_konami },
     { "config_parse", test_config_parse },
+    { "config_hide", test_config_hide },
     { "config_file", test_config_file },
     { "code_screen", test_code_screen },
     { "settings_persist", test_settings_persist },

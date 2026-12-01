@@ -154,8 +154,8 @@ def main(argv=None) -> int:
     meta = {"id": gid, "save_id": values["save_id"],
             "name": {"fr": args.name_fr, "en": name_en},
             "category": "games", "builtin": True}
-    (folder / "game.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n",
-                                      encoding="utf-8")
+    (folder / "game.json").write_bytes(
+        (json.dumps(meta, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
 
     insert_before(root / "games" / "game.h", "tools/new_game.py : nouveaux jeux",
                   f"extern plus_game_t const game_{gid};")

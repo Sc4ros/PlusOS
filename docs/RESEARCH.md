@@ -228,12 +228,19 @@ Toutes lues dans le fork `cheparukhin/gint`, commit `4562f2a` (le commit épingl
 
 - Méthode fiable pour détecter le mode examen depuis un add-in.
 - Licence de MPM.
-- Contenu du patch OS de l'installeur (pour la recherche 6C).
+- Contenu du patch OS de l'installeur : toujours inconnu (installeur fermé). Voir [SECRET_TRIGGER_RESEARCH.md](SECRET_TRIGGER_RESEARCH.md).
 - Support 02.10 côté gint (Prizoop dit le supporter : avec quel gint ?).
 - PythonExtra sur Math+.
 - Manuel `casioplot` officiel (certificat Casio expiré au 30/11/2026).
 - Fréquence de base réelle.
 - Comportement après « quitter puis lancer un autre add-in ».
+
+## Recherche 6C : installeur MPM (01/12/2026)
+
+- [rapporté, pages Planète Casio et TI-Planet ci-dessous] L'installeur `mpm-installer-1.0bw.exe` patche l'OS via le mode « Mise à jour SE ». Il ajoute le raccourci qui lance `mpm.bin`. Le menu `mpm.bin` n'est pas lancé en mode examen.
+- [lu, dépôt `PlaneteCasio/mpm`] Le dépôt public ne contient ni l'installeur ni le patch. Les sources de ceux-ci ne sont pas publiées.
+- [non trouvé] Ni la zone de flash modifiée ni une procédure de désinstallation ne sont documentées.
+- Conclusion : aucun patch d'OS dans PlusOS. Rapport complet : [SECRET_TRIGGER_RESEARCH.md](SECRET_TRIGGER_RESEARCH.md).
 
 ## Sources
 
@@ -251,3 +258,6 @@ Toutes lues dans le fork `cheparukhin/gint`, commit `4562f2a` (le commit épingl
 - NumPlay : https://github.com/Mason363/NumPlay (clone, `f540746`) · Studio : https://mason363.github.io/NumPlay/customize/
 - Calcade : https://jeux.w-production.fr/
 - Manuel Casio fx-CG100 (inaccessible, certificat expiré) : https://support.casio.com/global/en/calc/manual/fx-CG100_1AUGRAPHv220_en/BONDSYlkjdoxxc.html
+- MPM, bêta-test public (Critor, 09/02/2025) : https://www.planet-casio.com/Fr/forums/topic18626-1-beta-test-public-mpm-mod-graph-math-et-fx-cg100-pour-lancer-add-ins-g3a.html (lu le 01/12/2026)
+- MPM, fil principal (Lephenixnoir) : https://www.planet-casio.com/Fr/forums/topic18534-1-mpm-mod-add-ins-math.html (page 1 sur 24, lue le 01/12/2026)
+- TI-Planet, annonce MPM : https://tiplanet.org/forum/viewtopic.php?f=51&t=26948 (lu le 01/12/2026)

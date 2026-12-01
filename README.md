@@ -185,6 +185,7 @@ docs/       documentation
 - [docs/SAVE_FORMAT.md](docs/SAVE_FORMAT.md) : le format de `PLUSOS.SAV`
 - [docs/TOOLCHAIN.md](docs/TOOLCHAIN.md) : compiler les `.g3a`
 - [docs/RESEARCH.md](docs/RESEARCH.md) : recherches sur la Graph Math+, MPM et gint, avec leurs sources
+- [docs/SECRET_TRIGGER_RESEARCH.md](docs/SECRET_TRIGGER_RESEARCH.md) : pourquoi PlusOS ne patche pas l'OS pour changer le raccourci (rapport 6C)
 
 Les captures de ce README sont produites automatiquement :
 

@@ -38,4 +38,18 @@ void hal_sleep_ms(uint32_t ms);
    Retourne false si le nom est trop long pour out. */
 bool hal_fs_path(char const *name, char *out, size_t out_size);
 
+/* État physique d'une touche, même si son appui a eu lieu avant le
+   lancement (démarrage sûr). */
+bool hal_key_held(plus_key_t key);
+/* Sortie d'urgence. Sur la calculatrice, ne revient pas : le programme se
+   termine comme s'il sortait de main(), sans rien écrire. Ailleurs, la
+   fermeture est seulement demandée (hal_quit_requested). */
+void hal_emergency_exit(void);
+/* Heure locale. Retourne false si l'horloge n'est pas disponible. */
+bool hal_clock(int *hours, int *minutes);
+/* Mémoire libre pour malloc, en octets, ou -1 si elle est inconnue. */
+int32_t hal_mem_free(void);
+/* Version de l'OS ("02.00.0000" sur la calculatrice), jamais NULL. */
+char const *hal_os_version(void);
+
 #endif /* PLUS_HAL_H */

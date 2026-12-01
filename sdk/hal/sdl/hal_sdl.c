@@ -11,6 +11,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/stat.h>
+#include <time.h>
 #ifdef _WIN32
 #include <direct.h>
 #define make_dir(p) _mkdir(p)
@@ -210,4 +211,35 @@ bool hal_fs_path(char const *name, char *out, size_t out_size)
 {
     int n = snprintf(out, out_size, "%s/%s", data_dir, name);
     return n > 0 && (size_t)n < out_size;
+}
+
+bool hal_key_held(plus_key_t key)
+{
+    pump_sdl();
+    int n = 0;
+    Uint8 const *state = SDL_GetKeyboardState(&n);
+    for(int sc = 0; sc < n; sc++) {
+        if(state[sc] && translate(SDL_GetKeyFromScancode((SDL_Scancode)sc)) == key)
+            return true;
+    }
+    return false;
+}
+
+void hal_emergency_exit(void) { quit = true; }
+
+bool hal_clock(int *hours, int *minutes)
+{
+    time_t now = time(NULL);
+    struct tm *tm = localtime(&now);
+    if(!tm) return false;
+    *hours = tm->tm_hour;
+    *minutes = tm->tm_min;
+    return true;
+}
+
+int32_t hal_mem_free(void) { return -1; }
+
+char const *hal_os_version(void)
+{
+    return SDL_GetPlatform();
 }

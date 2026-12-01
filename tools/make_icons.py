@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw
 
 W, H = 92, 64
 ACCENT = (40, 116, 232)
-APPS = Path(__file__).resolve().parent.parent / "apps"
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def base(selected: bool) -> tuple[Image.Image, ImageDraw.ImageDraw]:
@@ -42,12 +42,29 @@ def sdkdemo(selected: bool) -> Image.Image:
     return img
 
 
-DRAWERS = {"hello": hello, "sdkdemo": sdkdemo}
+def launcher(selected: bool) -> Image.Image:
+    """Une grille de tuiles dont la première porte le « + » de PlusOS."""
+    img, d = base(selected)
+    for i in range(6):
+        x = 22 + (i % 3) * 17
+        y = 14 + (i // 3) * 19
+        fill = (255, 255, 255) if i == 0 else (120, 170, 245)
+        d.rectangle((x, y, x + 13, y + 14), fill=fill)
+    d.rectangle((22 + 5, 14 + 2, 22 + 8, 14 + 12), fill=ACCENT)
+    d.rectangle((22 + 1, 14 + 6, 22 + 12, 14 + 8), fill=ACCENT)
+    return img
+
+
+DRAWERS = {
+    "apps/hello": hello,
+    "apps/sdkdemo": sdkdemo,
+    "launcher": launcher,
+}
 
 
 def main() -> None:
-    for app, draw in DRAWERS.items():
-        out = APPS / app / "assets"
+    for folder, draw in DRAWERS.items():
+        out = ROOT / folder / "assets"
         out.mkdir(parents=True, exist_ok=True)
         draw(False).save(out / "icon-uns.png")
         draw(True).save(out / "icon-sel.png")

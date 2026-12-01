@@ -12,6 +12,8 @@ set(PLUSSDK_CORE_SOURCES
   ${PLUSSDK_DIR}/src/i18n.c
   ${PLUSSDK_DIR}/src/input.c
   ${PLUSSDK_DIR}/src/save.c
+  ${PLUSSDK_DIR}/src/sys.c
+  ${PLUSSDK_DIR}/src/ui.c
 )
 
 # Aucun warning toléré dans le SDK.

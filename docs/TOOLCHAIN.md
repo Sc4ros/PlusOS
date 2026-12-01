@@ -8,6 +8,7 @@
 | Compiler en local sous Linux / WSL2 | `tools/setup_toolchain.sh` une fois, puis `tools/build_g3a.sh` |
 | Compiler en local avec Docker | `docker build -t plusos-sdk .` puis `docker run --rm -v "$PWD:/src" plusos-sdk tools/build_g3a.sh` |
 | Tester les outils Python | `python -m unittest discover tests` |
+| Lancer PlusOS sur PC (avec SDL2) | Même build PC, puis `build-pc/launcher/plusos` (option `--safe` pour le démarrage sûr) |
 | Compiler et tester le SDK sur PC | `cmake -S . -B build-pc`, `cmake --build build-pc --config Debug`, puis `ctest --test-dir build-pc -C Debug` (voir [SDK.md](SDK.md)) |
 
 Le PC de développement actuel est sous **Windows sans WSL2 ni Docker**. Les `.g3a` passent donc par la CI GitHub. Le SDK et ses tests se compilent directement sous Windows avec MSVC (Build Tools 2022).

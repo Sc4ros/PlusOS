@@ -37,5 +37,12 @@ extern struct test_case const input_tests[];
 extern struct test_case const save_tests[];
 extern struct test_case const i18n_tests[];
 extern struct test_case const render_tests[];
+extern struct test_case const ui_tests[];
+extern struct test_case const launcher_tests[];
+
+/* Tests de rendu : capture le framebuffer sous ce nom, puis golden_check()
+   compare toutes les captures à tests/c/golden.txt. */
+void golden_take(char const *name);
+void golden_check(void);
 
 #endif /* PLUS_TEST_H */

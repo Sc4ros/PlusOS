@@ -6,12 +6,14 @@ add_executable(plus_tests
   test_save.c
   test_i18n.c
   test_render.c
-  ${CMAKE_SOURCE_DIR}/apps/sdkdemo/src/scene.c
+  test_ui.c
+  test_launcher.c
+  ${LAUNCHER_CORE_SOURCES}
 )
 target_link_libraries(plus_tests PRIVATE plussdk_headless)
 target_include_directories(plus_tests PRIVATE
   ${CMAKE_SOURCE_DIR}/sdk/src
-  ${CMAKE_SOURCE_DIR}/apps/sdkdemo/src)
+  ${LAUNCHER_INCLUDE_DIRS})
 set_target_properties(plus_tests PROPERTIES C_STANDARD 11 C_STANDARD_REQUIRED ON)
 plussdk_warnings(plus_tests)
 

@@ -13,6 +13,9 @@ if(DEFINED FXSDK_PLATFORM)
 endif()
 
 add_subdirectory(sdk)
+# Le lanceur fournit ses sources aux tests ; l'exécutable plusos n'est
+# compilé que si SDL2 est présent.
+add_subdirectory(launcher)
 
 enable_testing()
 add_subdirectory(tests/c)

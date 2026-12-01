@@ -25,6 +25,8 @@ static struct { char const *group; struct test_case const *cases; } const groups
     { "save", save_tests },
     { "i18n", i18n_tests },
     { "render", render_tests },
+    { "ui", ui_tests },
+    { "launcher", launcher_tests },
 };
 
 int main(int argc, char **argv)

@@ -1,7 +1,9 @@
 // PlusSDK : état du clavier, file d'événements et répétition automatique.
 // Code portable : le HAL ne fournit que des appuis et relâchements bruts.
 #include <plus/input.h>
+#include <plus/sys.h>
 #include <plus/time.h>
+#include <ctype.h>
 #include <string.h>
 #include "hal.h"
 
@@ -17,6 +19,7 @@ static int q_head = 0, q_len = 0;
 
 static uint32_t rep_first = 400, rep_next = 100;
 static bool rep_all = false;
+static bool emergency = false;
 
 static void push(plus_event_type_t type, plus_key_t key, uint32_t t)
 {
@@ -64,6 +67,14 @@ static void pump(void)
         }
     }
 
+    /* Sortie d'urgence : SHIFT + ALPHA + AC (voir <plus/sys.h>). */
+    if(!emergency && down[PLUS_KEY_SHIFT] && down[PLUS_KEY_ALPHA] &&
+       down[PLUS_KEY_AC]) {
+        emergency = true;
+        plus_log("Sortie d'urgence");
+        hal_emergency_exit();
+    }
+
     for(int k = 1; k < PLUS_KEY_COUNT; k++) {
         if(!down[k] || !repeats((plus_key_t)k)) continue;
         /* Différence signée : juste même quand l'horloge reboucle. */
@@ -105,7 +116,7 @@ plus_event_t plus_input_next(void)
 plus_key_t plus_input_wait_key(uint32_t timeout_ms)
 {
     uint32_t start = plus_time_ms();
-    while(!hal_quit_requested()) {
+    while(!plus_input_quit_requested()) {
         plus_event_t ev = plus_input_next();
         if(ev.type == PLUS_EV_DOWN || ev.type == PLUS_EV_REPEAT)
             return ev.key;
@@ -139,7 +150,17 @@ void plus_input_set_repeat(uint32_t first_ms, uint32_t next_ms, bool all_keys)
 
 bool plus_input_quit_requested(void)
 {
-    return hal_quit_requested();
+    return emergency || hal_quit_requested();
+}
+
+bool plus_emergency_requested(void)
+{
+    return emergency;
+}
+
+bool plus_input_held(plus_key_t k)
+{
+    return valid(k) && hal_key_held(k);
 }
 
 /* Remise à zéro complète (plus_init). */
@@ -153,6 +174,7 @@ void input_reset(void)
     rep_first = 400;
     rep_next = 100;
     rep_all = false;
+    emergency = false;
 }
 
 static char const *const key_names[PLUS_KEY_COUNT] = {
@@ -183,4 +205,47 @@ char const *plus_key_name(plus_key_t k)
     if(k == PLUS_KEY_NONE) return "-";
     if(!valid(k) || !key_names[k]) return "?";
     return key_names[k];
+}
+
+/* Identifiants ASCII stables, utilisés par PLUSOS.CFG. */
+static char const *const key_ids[PLUS_KEY_COUNT] = {
+    [PLUS_KEY_NONE] = "NONE",
+    [PLUS_KEY_UP] = "UP", [PLUS_KEY_DOWN] = "DOWN",
+    [PLUS_KEY_LEFT] = "LEFT", [PLUS_KEY_RIGHT] = "RIGHT",
+    [PLUS_KEY_OK] = "OK", [PLUS_KEY_BACK] = "BACK", [PLUS_KEY_HOME] = "HOME",
+    [PLUS_KEY_TAB_PREV] = "TAB_PREV", [PLUS_KEY_TAB_NEXT] = "TAB_NEXT",
+    [PLUS_KEY_PAGE_UP] = "PAGE_UP", [PLUS_KEY_PAGE_DOWN] = "PAGE_DOWN",
+    [PLUS_KEY_SETTINGS] = "SETTINGS", [PLUS_KEY_CATALOG] = "CATALOG",
+    [PLUS_KEY_TOOLS] = "TOOLS", [PLUS_KEY_VARIABLE] = "VARIABLE",
+    [PLUS_KEY_SHIFT] = "SHIFT", [PLUS_KEY_ALPHA] = "ALPHA",
+    [PLUS_KEY_DEL] = "DEL", [PLUS_KEY_AC] = "AC", [PLUS_KEY_EXE] = "EXE",
+    [PLUS_KEY_XOT] = "XOT", [PLUS_KEY_FRAC] = "FRAC", [PLUS_KEY_SQRT] = "SQRT",
+    [PLUS_KEY_POWER] = "POWER", [PLUS_KEY_SQUARE] = "SQUARE",
+    [PLUS_KEY_EXPFUN] = "EXPFUN", [PLUS_KEY_COMMA] = "COMMA",
+    [PLUS_KEY_SIN] = "SIN", [PLUS_KEY_COS] = "COS", [PLUS_KEY_TAN] = "TAN",
+    [PLUS_KEY_LEFTP] = "LEFTP", [PLUS_KEY_RIGHTP] = "RIGHTP",
+    [PLUS_KEY_0] = "0", [PLUS_KEY_1] = "1", [PLUS_KEY_2] = "2",
+    [PLUS_KEY_3] = "3", [PLUS_KEY_4] = "4", [PLUS_KEY_5] = "5",
+    [PLUS_KEY_6] = "6", [PLUS_KEY_7] = "7", [PLUS_KEY_8] = "8",
+    [PLUS_KEY_9] = "9", [PLUS_KEY_DOT] = "DOT", [PLUS_KEY_EXP10] = "EXP10",
+    [PLUS_KEY_NEG] = "NEG", [PLUS_KEY_PLUS] = "PLUS", [PLUS_KEY_MINUS] = "MINUS",
+    [PLUS_KEY_MUL] = "MUL", [PLUS_KEY_DIV] = "DIV",
+};
+
+char const *plus_key_id(plus_key_t k)
+{
+    int i = (int)k;
+    if(i < 0 || i >= PLUS_KEY_COUNT || !key_ids[i]) return "NONE";
+    return key_ids[i];
+}
+
+plus_key_t plus_key_from_id(char const *id)
+{
+    if(!id) return PLUS_KEY_NONE;
+    for(int k = 1; k < PLUS_KEY_COUNT; k++) {
+        char const *a = key_ids[k], *b = id;
+        while(*a && *b && toupper((unsigned char)*b) == *a) { a++; b++; }
+        if(!*a && !*b) return (plus_key_t)k;
+    }
+    return PLUS_KEY_NONE;
 }

@@ -189,6 +189,20 @@ Artefacts : `prizoop_cw.g3a` (Math+) et `prizoop_cg.g3a` (Graph 90+E).
 - **MPM : pas encore installé.** Il faut l'installer avant le premier test `.g3a` (fin de phase 2). Installeur Windows, lien Planète Casio. **Ne pas mettre à jour l'OS Casio** : on perdrait la compatibilité 02.00.
 - **PC : Windows seul** (pas de WSL2). Les `.g3a` seront compilés par la **CI GitHub (Ubuntu)**, ou en local via Docker/WSL2 si on les installe. La version PC (SDL2) doit compiler nativement sous Windows (MSYS2/MinGW ou MSVC).
 
+## 10 ter. Vérifications de la phase 4 (01/12/2026)
+
+Toutes lues dans le fork `cheparukhin/gint`, commit `4562f2a` (le commit épinglé par la toolchain).
+
+- **Quitter avec `exit()`** [lu, `src/kernel/start.c`] : le code de démarrage appelle `exit(main())` derrière un `setjmp(gint_exitbuf)`. `_Exit()` (appelé par `exit()` de fxlibc) range le code de sortie et fait `longjmp(gint_exitbuf, 1)`. Un `exit()` en plein programme suit donc le même chemin qu'un retour de `main()`. La sortie d'urgence de PlusOS s'en sert.
+  https://github.com/cheparukhin/gint/blob/4562f2a/src/kernel/start.c
+- **Heure** [lu, `include/gint/rtc.h`] : `rtc_get_time(rtc_time_t *)` remplit `hours` (0 à 23) et `minutes` (0 à 59). PlusOS l'affiche dans la barre du haut. **Non vérifié sur la Math+** : que l'horloge soit à l'heure dépend du réglage de la calculatrice.
+  https://github.com/cheparukhin/gint/blob/4562f2a/include/gint/rtc.h
+- **Mémoire libre** [lu, `include/gint/kmalloc.h`] : `kmalloc_get_gint_stats(arena)->free_memory`. PlusOS additionne les arènes `_uram` et `_ld1`, celle-ci étant le bloc annoncé par MPM.
+  https://github.com/cheparukhin/gint/blob/4562f2a/include/gint/kmalloc.h
+- **État d'une touche** [lu, `include/gint/keyboard.h`] : `keydown()` suit les événements déjà lus. Après `clearevents()` au lancement, il donne l'état réel : c'est ce qui permet le démarrage sûr (DEL maintenue).
+- **Batterie** : aucune fonction de lecture trouvée dans les en-têtes de gint. La barre du haut n'affiche donc pas la batterie. À rechercher plus tard, sans deviner de registre.
+- **Mode examen** : rien de nouveau. Aucune détection n'est inventée, et le menu secret est inaccessible parce que PlusOS ne peut pas être lancé en examen (C7).
+
 ## 11. Questions ouvertes (à vérifier plus tard)
 
 - Méthode fiable pour détecter le mode examen depuis un add-in.

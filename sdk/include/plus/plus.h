@@ -12,12 +12,14 @@
 #include <plus/save.h>
 #include <plus/i18n.h>
 #include <plus/audio.h>
+#include <plus/sys.h>
+#include <plus/ui.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-#define PLUS_SDK_VERSION "0.1.0"
+#define PLUS_SDK_VERSION "0.2.0"
 
 typedef enum {
     PLUS_PLATFORM_CALC = 0,   /* calculatrice (gint) */

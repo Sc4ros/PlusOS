@@ -10,14 +10,14 @@ PlusSDK est la bibliothèque commune de PlusOS. Un jeu n'inclut que `<plus/plus.
 
 ```
 sdk/
-├── include/plus/   plus.h (en-tête principal), gfx.h, input.h, time.h, fs.h, save.h, i18n.h, audio.h
+├── include/plus/   plus.h (en-tête principal), gfx.h, input.h, time.h, fs.h, save.h, i18n.h, audio.h, sys.h, ui.h
 ├── src/            cœur portable : dessin, police, clavier, temps, fichiers, sauvegardes, traductions
 ├── hal/gint/       calculatrice
 ├── hal/sdl/        PC avec fenêtre
 └── hal/headless/   tests et captures
 ```
 
-Le cœur fait tout le travail. Un HAL ne fournit que cinq choses : un framebuffer, l'affichage, les appuis bruts, l'horloge et le dossier des fichiers (interface interne `sdk/src/hal.h`). C'est ce qui garantit **le même rendu au pixel près** partout : PlusSDK ne passe pas par les fonctions de dessin de gint.
+Le cœur fait tout le travail. Un HAL fournit seulement un framebuffer, l'affichage, les appuis bruts et l'état des touches, l'horloge, le dossier des fichiers, et quelques infos système : heure, mémoire, version d'OS (interface interne `sdk/src/hal.h`). C'est ce qui garantit **le même rendu au pixel près** partout : PlusSDK ne passe pas par les fonctions de dessin de gint.
 
 ## Exemple minimal
 
@@ -54,6 +54,22 @@ La démo complète est dans [`apps/sdkdemo`](../apps/sdkdemo). Elle compile en `
 | `save.h` | `PLUSOS.SAV` : une section par jeu, CRC32 et écriture atomique (voir [SAVE_FORMAT.md](SAVE_FORMAT.md)). |
 | `i18n.h` | Français et anglais. Chaînes communes `plus_tr(PLUS_STR_*)`, chaînes d'un jeu avec `PLUS_TR("fr", "en")`. |
 | `audio.h` | Fonctions qui ne font rien pour l'instant : aucun haut-parleur n'est accessible. |
+| `sys.h` | Heure (`plus_sys_clock`), mémoire libre, version d'OS et si elle a été testée. Journal en mémoire (`plus_log`, 32 lignes). Sortie d'urgence (`plus_emergency_requested`). |
+| `ui.h` | Thème de couleurs partagé (`plus_theme_t`), barre du haut, ligne d'aide, texte coupé aux espaces, boîte de dialogue, liste verticale avec défilement. |
+
+Dans `input.h` s'ajoutent aussi :
+
+- `plus_key_id()` et `plus_key_from_id()` : identifiants ASCII stables (`"UP"`, `"7"`…), utilisés par `PLUSOS.CFG` ;
+- `plus_input_held()` : état physique d'une touche, même enfoncée avant le lancement (démarrage sûr).
+
+## Sortie d'urgence
+
+Maintenir **SHIFT** et **ALPHA**, puis appuyer sur **AC**. Le SDK surveille la combinaison à chaque lecture du clavier : un jeu n'a rien à faire pour en profiter, sauf lire le clavier régulièrement.
+
+- Sur la calculatrice, le programme se termine aussitôt par `exit()`, sans rien écrire.
+- Sur PC et dans les tests, `plus_input_quit_requested()` devient vrai, et la boucle du jeu doit s'arrêter.
+
+Un jeu qui écrit ses sauvegardes avec `plus_save_commit()` ne perd rien : l'écriture est atomique.
 
 ## Police
 
@@ -72,7 +88,9 @@ Un caractère absent s'affiche `?`. Un test vérifie que toutes les chaînes tra
 | Framebuffer | VRAM de gint, **simple tampon** : `dupdate()` attend la fin du transfert, et la VRAM garde l'image après l'affichage. C'est plus lent que le triple tampon, mais le comportement est le même partout. | Tableau en mémoire, fenêtre agrandie ×2 (`PLUSOS_SCALE` = 1 à 4) | Tableau en mémoire |
 | Horloge | RTC à 128 Hz : environ 8 ms de résolution, passage de minuit géré | `SDL_GetTicks` | Simulée : elle n'avance que par les pauses et l'attente |
 | Fichiers | `\\fls0\` (stockage utilisateur) | `./plusos-data/` ou `PLUSOS_DATA` | Dossier choisi par le test |
-| Fermeture | Le programme décide (HOME) | Fermeture de la fenêtre | Après un délai sans touche |
+| Fermeture | Le programme décide (HOME), ou sortie d'urgence | Fermeture de la fenêtre, ou sortie d'urgence | Après un délai sans touche, ou sortie d'urgence |
+| Heure | RTC | Heure du PC | Aucune (captures identiques chaque jour) |
+| Mémoire libre | Arènes `_uram` et `_ld1` de gint | Inconnue (-1) | Inconnue (-1) |
 
 Sur Graph 90+E, il n'y a pas de touche OK ni TAB : F1 = OK, F5 = TAB ◀, F6 = TAB ▶.
 

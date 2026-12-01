@@ -20,6 +20,8 @@ static uint32_t idle_limit_ms = 60u * 60u * 1000u;
 static uint32_t idle_ms = 0;
 static unsigned present_count = 0;
 static char data_dir[400] = ".";
+static bool held[PLUS_KEY_COUNT];
+static bool emergency_exit = false;
 
 bool hal_init(void)
 {
@@ -27,6 +29,8 @@ bool hal_init(void)
     q_head = q_len = 0;
     idle_ms = 0;
     present_count = 0;
+    memset(held, 0, sizeof held);
+    emergency_exit = false;
     return true;
 }
 
@@ -57,11 +61,12 @@ void hal_idle(void)
 bool hal_quit_requested(void)
 {
     /* Évite qu'un test attende une touche sans fin. */
-    return q_len == 0 && idle_ms >= idle_limit_ms;
+    return emergency_exit || (q_len == 0 && idle_ms >= idle_limit_ms);
 }
 
 uint32_t hal_time_ms(void) { return clock_ms; }
-void hal_sleep_ms(uint32_t ms) { clock_ms += ms; }
+/* Une pause compte comme du temps sans touche. */
+void hal_sleep_ms(uint32_t ms) { clock_ms += ms; idle_ms += ms; }
 
 bool hal_fs_path(char const *name, char *out, size_t out_size)
 {
@@ -69,10 +74,31 @@ bool hal_fs_path(char const *name, char *out, size_t out_size)
     return n > 0 && (size_t)n < out_size;
 }
 
+bool hal_key_held(plus_key_t key)
+{
+    int k = (int)key;
+    return k > 0 && k < PLUS_KEY_COUNT && held[k];
+}
+
+void hal_emergency_exit(void) { emergency_exit = true; }
+
+/* Pas d'horloge murale : les captures restent identiques d'un jour à l'autre. */
+bool hal_clock(int *hours, int *minutes)
+{
+    (void)hours;
+    (void)minutes;
+    return false;
+}
+
+int32_t hal_mem_free(void) { return -1; }
+char const *hal_os_version(void) { return "PC"; }
+
 /* --- Fonctions réservées aux tests --- */
 
 void plus_headless_push_key(plus_key_t key, bool down)
 {
+    int k = (int)key;
+    if(k > 0 && k < PLUS_KEY_COUNT) held[k] = down;
     if(q_len == QUEUE_SIZE) return;
     queue[(q_head + q_len) % QUEUE_SIZE] = (struct hal_key_event){ key, down };
     q_len++;

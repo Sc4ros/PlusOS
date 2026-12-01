@@ -78,12 +78,24 @@ void plus_input_clear(void);
    seulement). first_ms = 0 désactive la répétition. */
 void plus_input_set_repeat(uint32_t first_ms, uint32_t next_ms, bool all_keys);
 
-/* Fermeture demandée : fenêtre fermée sur PC. Sur la calculatrice, c'est au
-   programme de décider ce que fait HOME (voir plus_key_*). */
+/* Fermeture demandée : fenêtre fermée sur PC, ou sortie d'urgence (voir
+   <plus/sys.h>). Sur la calculatrice, c'est au programme de décider ce que
+   fait HOME (voir plus_key_*). */
 bool plus_input_quit_requested(void);
 
 /* Nom lisible d'une touche (« OK », « 7 »...), pour les écrans d'aide. */
 char const *plus_key_name(plus_key_t k);
+
+/* Identifiant stable d'une touche, en ASCII ("UP", "EXE", "7"...), pour les
+   fichiers de configuration. "NONE" pour PLUS_KEY_NONE. */
+char const *plus_key_id(plus_key_t k);
+/* Inverse de plus_key_id(), sans tenir compte des majuscules.
+   Retourne PLUS_KEY_NONE si le nom est inconnu. */
+plus_key_t plus_key_from_id(char const *id);
+
+/* État physique de la touche en ce moment, y compris si elle était déjà
+   enfoncée au lancement du programme. Sert au démarrage sûr. */
+bool plus_input_held(plus_key_t k);
 
 #ifdef __cplusplus
 }

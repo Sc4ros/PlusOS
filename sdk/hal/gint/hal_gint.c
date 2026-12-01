@@ -13,14 +13,21 @@
 #include <gint/display.h>
 #include <gint/hardware.h>
 #include <gint/keyboard.h>
+#include <gint/kmalloc.h>
 #include <gint/rtc.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 #if DWIDTH != PLUS_W || DHEIGHT != PLUS_H
 #error "La taille d'écran de gint ne correspond pas à PLUS_W x PLUS_H"
 #endif
 
 static bool is_cg100 = false;
+static plus_key_t translate(int key);
+
+/* Code gint de chaque touche abstraite (0 si aucune), pour keydown(). */
+static uint8_t key_codes[PLUS_KEY_COUNT];
 
 bool hal_init(void)
 {
@@ -33,6 +40,15 @@ bool hal_init(void)
     dgetvram(&main_vram, &second_vram);
     dsetvram(main_vram, main_vram);
 
+    /* Les codes gint tiennent sur un octet (rangée << 4 | colonne). */
+    memset(key_codes, 0, sizeof key_codes);
+    for(int code = 0xff; code > 0; code--) {
+        plus_key_t k = translate(code);
+        if(k != PLUS_KEY_NONE) key_codes[k] = (uint8_t)code;
+    }
+
+    /* Lit les appuis faits avant le lancement : keydown() reflète ensuite
+       l'état réel du clavier (démarrage sûr). */
     clearevents();
     return true;
 }
@@ -174,4 +190,63 @@ bool hal_fs_path(char const *name, char *out, size_t out_size)
 {
     int n = snprintf(out, out_size, "/%s", name);
     return n > 0 && (size_t)n < out_size;
+}
+
+bool hal_key_held(plus_key_t key)
+{
+    int k = (int)key;
+    if(k <= 0 || k >= PLUS_KEY_COUNT || !key_codes[k]) return false;
+    return keydown(key_codes[k]) != 0;
+}
+
+void hal_emergency_exit(void)
+{
+    /* exit() de fxlibc appelle _Exit() de gint, qui revient au code de
+       démarrage par longjmp : même chemin qu'un retour de main(), donc retour
+       propre à MPM et au menu Casio. Rien n'est écrit. */
+    hal_quit();
+    exit(0);
+}
+
+bool hal_clock(int *hours, int *minutes)
+{
+    rtc_time_t t;
+    rtc_get_time(&t);
+    *hours = t.hours;
+    *minutes = t.minutes;
+    return true;
+}
+
+int32_t hal_mem_free(void)
+{
+    /* Arènes de gint : RAM utilisateur et bloc annoncé par MPM. */
+    static char const *const names[] = { "_uram", "_ld1" };
+    int32_t total = 0;
+    bool found = false;
+    for(unsigned i = 0; i < sizeof names / sizeof *names; i++) {
+        kmalloc_arena_t *a = kmalloc_get_arena(names[i]);
+        if(!a) continue;
+        kmalloc_gint_stats_t *s = kmalloc_get_gint_stats(a);
+        if(!s) continue;
+        total += (int32_t)s->free_memory;
+        found = true;
+    }
+    return found ? total : -1;
+}
+
+char const *hal_os_version(void)
+{
+    /* Même adresse que gint (kernel.c) : zone ROM en lecture seule,
+       10 caractères sans octet nul final. */
+    static char version[11];
+    if(!version[0]) {
+        char const *rom = (void *)0x80020020;
+        memcpy(version, rom, 10);
+        version[10] = 0;
+        for(int i = 0; i < 10; i++) {
+            char c = version[i];
+            if(!((c >= '0' && c <= '9') || c == '.')) version[i] = '?';
+        }
+    }
+    return version;
 }

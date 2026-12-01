@@ -38,3 +38,15 @@ Il sera remplacé par le relevé de Hello Math+ (test guidé → `KEYS.TXT` →
 
 AC/ON n'a pas de code en Python. En C, gint l'appelle `KEY_ACON` (0x07).
 Les touches de la ligne X,θ,t … EXP et sin/cos/tan/( ) restent à relever.
+
+## Combinaisons de PlusOS
+
+Ces combinaisons ont été choisies pour PlusOS. Elles ne sont pas encore testées sur la calculatrice. Détails dans [LAUNCHER.md](LAUNCHER.md).
+
+| Combinaison | Effet |
+|---|---|
+| Maintenir **DEL** au lancement | Démarrage sûr : réglages du lanceur remis à zéro, sauvegardes des jeux gardées |
+| Maintenir **SHIFT** et **ALPHA**, puis **AC** | Sortie d'urgence : PlusOS se ferme sans rien écrire et revient au menu Casio |
+| ↑ ↑ ↓ ↓ ← → ← → OK sur l'accueil | Menu secret (code modifiable dans `PLUSOS.CFG`) |
+
+Les identifiants de touches utilisés dans `PLUSOS.CFG` (`UP`, `TAB_NEXT`, `7`…) sont donnés par `plus_key_id()` et affichés par le test du clavier du menu secret.

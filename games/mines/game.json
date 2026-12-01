@@ -1,0 +1,7 @@
+{
+  "id": "mines",
+  "save_id": "MINES",
+  "name": { "fr": "Démineur", "en": "Minesweeper" },
+  "category": "games",
+  "builtin": true
+}

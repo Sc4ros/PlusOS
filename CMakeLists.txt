@@ -19,6 +19,7 @@ add_subdirectory(launcher)
 
 enable_testing()
 add_subdirectory(tests/c)
+add_subdirectory(tools/shots)
 
 if(PLUSSDK_HAS_SDL)
   add_subdirectory(apps/sdkdemo)

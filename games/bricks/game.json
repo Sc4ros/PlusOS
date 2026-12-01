@@ -1,0 +1,7 @@
+{
+  "id": "bricks",
+  "save_id": "BRICKS",
+  "name": { "fr": "Casse-briques", "en": "Brick breaker" },
+  "category": "games",
+  "builtin": true
+}

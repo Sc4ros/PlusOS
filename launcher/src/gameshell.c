@@ -218,7 +218,8 @@ static void shell_draw(void)
             plus_tr(PLUS_STR_SCORE), (long)game->score(),
             plus_tr(PLUS_STR_BEST), (long)best,
             new_best ? PLUS_TR("\nNouveau record !", "\nNew record!") : "");
-        plus_ui_dialog(plus_tr(PLUS_STR_GAME_OVER), text,
+        bool won = game->won && game->won();
+        plus_ui_dialog(won ? PLUS_TR("Gagné !", "You won!") : plus_tr(PLUS_STR_GAME_OVER), text,
             PLUS_TR("OK rejouer   BACK menu", "OK again   BACK menu"));
         break;
     }

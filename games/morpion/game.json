@@ -1,0 +1,7 @@
+{
+  "id": "morpion",
+  "save_id": "MORPION",
+  "name": { "fr": "Morpion", "en": "Tic-tac-toe" },
+  "category": "games",
+  "builtin": true
+}

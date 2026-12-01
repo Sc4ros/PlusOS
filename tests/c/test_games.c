@@ -6,6 +6,10 @@
 #include "snake/snake.h"
 #include "g2048/g2048.h"
 #include "blocs/blocs.h"
+#include "mines/mines.h"
+#include "morpion/morpion.h"
+#include "aligne4/aligne4.h"
+#include "bricks/bricks.h"
 #include "test.h"
 
 /* ===== Snake ===== */
@@ -429,6 +433,294 @@ static void test_render_games(void)
     golden_check();
 }
 
+/* ===== Démineur ===== */
+
+static void test_mines_first_click_safe(void)
+{
+    for(uint32_t seed = 1; seed <= 20; seed++) {
+        plus_rand_seed(seed);
+        game_mines.start();
+        struct mines_state *m = mines_state();
+        mines_reveal(0, 0);
+        CHECK(!m->over || m->won);
+        int count = 0;
+        for(int y = 0; y < MINES_H; y++)
+            for(int x = 0; x < MINES_W; x++) count += m->mine[y][x];
+        CHECK_EQ(count, MINES_COUNT);
+        CHECK(!m->mine[0][0] && !m->mine[0][1] && !m->mine[1][0] && !m->mine[1][1]);
+        CHECK(m->opened >= 4);       /* le coin vide s'ouvre en zone */
+    }
+}
+
+static void test_mines_flood_and_win(void)
+{
+    plus_rand_seed(9);
+    game_mines.start();
+    struct mines_state *m = mines_state();
+    /* Mines à la main : toutes en haut à gauche (20 cases). */
+    memset(m->mine, 0, sizeof m->mine);
+    for(int i = 0; i < MINES_COUNT; i++) m->mine[i / 5][i % 5] = true;
+    mines_count_all();
+    m->placed = true;
+    mines_reveal(MINES_W - 1, MINES_H - 1);   /* tout le reste s'ouvre */
+    CHECK(m->won);
+    CHECK(m->over);
+    CHECK(game_mines.won());
+    CHECK(game_mines.score() >= 1000);
+}
+
+static void test_mines_lose_and_flags(void)
+{
+    plus_rand_seed(10);
+    game_mines.start();
+    struct mines_state *m = mines_state();
+    memset(m->mine, 0, sizeof m->mine);
+    m->mine[4][8] = true;
+    mines_count_all();
+    m->placed = true;
+
+    /* Un drapeau empêche d'ouvrir la case. */
+    m->cx = 8; m->cy = 4;
+    game_mines.key(PLUS_KEY_EXE, false);
+    CHECK(m->flag[4][8]);
+    CHECK_EQ(m->flags, 1);
+    game_mines.key(PLUS_KEY_OK, false);
+    CHECK(!m->over);
+    game_mines.key(PLUS_KEY_EXE, false);
+    CHECK(!m->flag[4][8]);
+    game_mines.key(PLUS_KEY_OK, false);
+    CHECK(m->over);
+    CHECK(!m->won);
+    CHECK(!game_mines.won());
+}
+
+/* ===== Morpion ===== */
+
+static void test_morpion_rules(void)
+{
+    uint8_t c[9] = { 1, 1, 1, 0, 2, 2, 0, 0, 0 };
+    int line[3];
+    CHECK_EQ(morpion_winner(c, line), 1);
+    CHECK_EQ(line[0], 0);
+    uint8_t d[9] = { 2, 0, 0, 1, 2, 0, 1, 0, 2 };
+    CHECK_EQ(morpion_winner(d, NULL), 2);
+    uint8_t full[9] = { 1, 2, 1, 1, 2, 2, 2, 1, 1 };
+    CHECK_EQ(morpion_winner(full, NULL), 3);
+
+    /* L'ordinateur gagne s'il peut, sinon il bloque. */
+    uint8_t w[9] = { 2, 2, 0, 1, 1, 0, 0, 0, 0 };
+    CHECK_EQ(morpion_cpu_move(w, true), 2);
+    uint8_t b[9] = { 1, 1, 0, 0, 2, 0, 0, 0, 0 };
+    CHECK_EQ(morpion_cpu_move(b, true), 2);
+}
+
+/* Toutes les parties possibles contre l'ordinateur sans erreur : il ne
+   perd jamais. */
+static int player_wins_found;
+
+static void explore(uint8_t c[9])
+{
+    for(int i = 0; i < 9; i++) {
+        if(c[i]) continue;
+        c[i] = 1;
+        int w = morpion_winner(c, NULL);
+        if(w == 1) player_wins_found++;
+        if(!w) {
+            int m = morpion_cpu_move(c, false);
+            c[m] = 2;
+            if(!morpion_winner(c, NULL)) explore(c);
+            c[m] = 0;
+        }
+        c[i] = 0;
+    }
+}
+
+static void test_morpion_cpu_never_loses(void)
+{
+    uint8_t c[9] = { 0 };
+    player_wins_found = 0;
+    explore(c);
+    CHECK_EQ(player_wins_found, 0);
+}
+
+static void test_morpion_flow(void)
+{
+    plus_rand_seed(11);
+    game_morpion.start();
+    struct morpion_state *m = morpion_state();
+    CHECK_EQ(m->round, 1);
+    CHECK_EQ(m->phase, MP_PLAYING);
+    game_morpion.key(PLUS_KEY_5, false);
+    game_morpion.key(PLUS_KEY_OK, false);
+    CHECK_EQ(m->cell[4], MP_PLAYER);
+    CHECK_EQ(m->phase, MP_CPU_WAIT);
+    CHECK(!game_morpion.step(100));       /* l'ordinateur attend un peu */
+    CHECK(game_morpion.step(400));
+    CHECK_EQ(m->phase, MP_PLAYING);
+    int cpu = 0;
+    for(int i = 0; i < 9; i++) cpu += m->cell[i] == MP_CPU;
+    CHECK_EQ(cpu, 1);
+    game_morpion.key(PLUS_KEY_OK, false); /* case déjà prise : rien */
+    CHECK_EQ(m->phase, MP_PLAYING);
+}
+
+/* ===== Aligne 4 ===== */
+
+static void test_aligne4_rules(void)
+{
+    uint8_t c[A4_ROWS][A4_COLS];
+    memset(c, 0, sizeof c);
+    CHECK_EQ(aligne4_drop_row(c, 0), A4_ROWS - 1);
+    for(int r = 0; r < A4_ROWS; r++) c[r][0] = 1;
+    CHECK_EQ(aligne4_drop_row(c, 0), -1);
+    CHECK_EQ(aligne4_drop_row(c, 7), -1);
+    int win[4][2];
+    CHECK_EQ(aligne4_winner(c, win), 1);       /* colonne */
+
+    memset(c, 0, sizeof c);
+    for(int i = 0; i < 4; i++) c[5 - i][1 + i] = 2;
+    CHECK_EQ(aligne4_winner(c, win), 2);       /* diagonale */
+
+    memset(c, 0, sizeof c);
+    c[5][0] = c[5][1] = c[5][2] = 2;
+    CHECK_EQ(aligne4_winner(c, NULL), 0);
+    CHECK_EQ(aligne4_cpu_move(c, 4), 3);       /* il finit sa ligne */
+
+    memset(c, 0, sizeof c);
+    c[5][1] = c[5][2] = c[5][3] = 1;   /* une seule menace : colonne 4 */
+    c[5][0] = 2;
+    int m = aligne4_cpu_move(c, 4);
+    CHECK_EQ(m, 4);                            /* il bloque */
+}
+
+static void test_aligne4_flow(void)
+{
+    plus_rand_seed(12);
+    game_aligne4.start();
+    struct aligne4_state *a = aligne4_state();
+    game_aligne4.key(PLUS_KEY_OK, false);
+    CHECK_EQ(a->phase, A4_FALLING);
+    game_aligne4.step(50);
+    CHECK_EQ(a->phase, A4_FALLING);            /* le pion tombe encore */
+    game_aligne4.step(1000);
+    CHECK_EQ(a->cell[A4_ROWS - 1][3], A4_PLAYER);
+    CHECK_EQ(a->phase, A4_CPU_WAIT);
+    game_aligne4.step(1400);
+    CHECK_EQ(a->phase, A4_FALLING);
+    game_aligne4.step(3000);
+    CHECK_EQ(a->phase, A4_PLAYING);
+    int cpu = 0;
+    for(int r = 0; r < A4_ROWS; r++)
+        for(int c = 0; c < A4_COLS; c++) cpu += a->cell[r][c] == A4_CPU;
+    CHECK_EQ(cpu, 1);
+    game_aligne4.key(PLUS_KEY_1, false);       /* colonne directe */
+    CHECK_EQ(a->fall_col, 0);
+}
+
+/* ===== Casse-briques ===== */
+
+static void test_bricks_play(void)
+{
+    plus_rand_seed(13);
+    game_bricks.start();
+    struct bricks_state *b = bricks_state();
+    int total = b->left;
+    CHECK(b->stuck);
+    bricks_tick(1);                            /* la balle suit la raquette */
+    CHECK_EQ(b->bx / BR_FX, b->paddle_x);
+    bricks_launch();
+    CHECK(!b->stuck);
+    CHECK(b->vy < 0);
+
+    /* Une raquette qui suit la balle : des briques cassent, aucune vie perdue. */
+    for(int i = 0; i < 20000 && b->left == total && !b->over; i++) {
+        int x = b->bx / BR_FX;
+        bricks_tick(x > b->paddle_x ? 1 : (x < b->paddle_x ? -1 : 0));
+    }
+    CHECK(b->left < total);
+    CHECK(b->score > 0);
+    CHECK_EQ(b->lives, 3);
+
+    /* Raquette bloquée à gauche : la balle finit par tomber. */
+    int lives = b->lives;
+    for(int i = 0; i < 20000 && b->lives == lives; i++) {
+        if(b->stuck) bricks_launch();
+        bricks_tick(-1);
+    }
+    CHECK(b->lives < lives || b->level > 1);
+}
+
+static void test_bricks_level_up(void)
+{
+    plus_rand_seed(14);
+    game_bricks.start();
+    struct bricks_state *b = bricks_state();
+    memset(b->hp, 0, sizeof b->hp);
+    b->hp[b->rows - 1][0] = 1;
+    b->left = 1;
+    /* Balle juste sous la dernière brique, vers le haut. */
+    b->stuck = false;
+    b->bx = (PLUS_SAFE_X + 2 + 19) * BR_FX;
+    b->by = (PLUS_UI_BAR_H + 2 + 16 + b->rows * 10 + 4) * BR_FX;
+    b->vx = 0;
+    b->vy = -40;
+    for(int i = 0; i < 5 && b->level == 1; i++) bricks_tick(0);
+    CHECK_EQ(b->level, 2);
+    CHECK(b->stuck);
+    CHECK_EQ(b->rows, 5);
+    CHECK_EQ(b->hp[0][0], 2);                  /* rangée solide */
+}
+
+/* ===== Rendu des nouveaux jeux ===== */
+
+static void open_game_at(int index)
+{
+    nav_home();
+    tap_ev(PLUS_KEY_BACK);                     /* catégorie Jeux */
+    for(int i = 0; i < 12; i++) tap_ev(PLUS_KEY_LEFT);
+    for(int i = 0; i < index; i++) tap_ev(PLUS_KEY_RIGHT);
+    tap_ev(PLUS_KEY_OK);
+    tap_ev(PLUS_KEY_OK);
+}
+
+static void test_render_more_games(void)
+{
+    start_launcher();
+    shot("games_home_full");
+
+    open_game_at(3);                           /* Casse-briques */
+    struct bricks_state *b = bricks_state();
+    for(int c = 2; c < 6; c++) b->hp[2][c] = 0;
+    b->hp[0][4] = 0;
+    b->stuck = false;
+    b->bx = 150 * BR_FX;
+    b->by = 150 * BR_FX;
+    shot("game_bricks");
+
+    open_game_at(4);                           /* Démineur */
+    struct mines_state *m = mines_state();
+    plus_rand_seed(42);
+    mines_reveal(3, 4);
+    m->cx = 10; m->cy = 2;
+    game_mines.key(PLUS_KEY_EXE, false);
+    shot("game_mines");
+
+    open_game_at(5);                           /* Aligne 4 */
+    struct aligne4_state *a = aligne4_state();
+    a->cell[5][3] = A4_PLAYER; a->cell[5][4] = A4_CPU; a->cell[4][3] = A4_PLAYER;
+    a->cell[5][2] = A4_CPU; a->cell[4][4] = A4_PLAYER;
+    a->cursor = 5;
+    shot("game_aligne4");
+
+    open_game_at(6);                           /* Morpion */
+    struct morpion_state *mp = morpion_state();
+    mp->cell[4] = MP_PLAYER; mp->cell[0] = MP_CPU; mp->cell[8] = MP_PLAYER;
+    mp->cursor = 2;
+    shot("game_morpion");
+
+    golden_check();
+}
+
 struct test_case const games_tests[] = {
     { "snake_moves", test_snake_moves },
     { "snake_eat_and_walls", test_snake_eat_and_walls },
@@ -444,5 +736,16 @@ struct test_case const games_tests[] = {
     { "shell_pause_stops_clock", test_shell_pause_stops_clock },
     { "shell_keys_reach_game", test_shell_keys_reach_game },
     { "render_games", test_render_games },
+    { "mines_first_click_safe", test_mines_first_click_safe },
+    { "mines_flood_and_win", test_mines_flood_and_win },
+    { "mines_lose_and_flags", test_mines_lose_and_flags },
+    { "morpion_rules", test_morpion_rules },
+    { "morpion_cpu_never_loses", test_morpion_cpu_never_loses },
+    { "morpion_flow", test_morpion_flow },
+    { "aligne4_rules", test_aligne4_rules },
+    { "aligne4_flow", test_aligne4_flow },
+    { "bricks_play", test_bricks_play },
+    { "bricks_level_up", test_bricks_level_up },
+    { "render_more_games", test_render_more_games },
     { NULL, NULL },
 };

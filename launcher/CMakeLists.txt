@@ -24,6 +24,10 @@ set(LAUNCHER_CORE_SOURCES
   ${GAMES_DIR}/snake/snake.c
   ${GAMES_DIR}/g2048/g2048.c
   ${GAMES_DIR}/blocs/blocs.c
+  ${GAMES_DIR}/mines/mines.c
+  ${GAMES_DIR}/morpion/morpion.c
+  ${GAMES_DIR}/aligne4/aligne4.c
+  ${GAMES_DIR}/bricks/bricks.c
 )
 get_directory_property(LAUNCHER_HAS_PARENT PARENT_DIRECTORY)
 if(LAUNCHER_HAS_PARENT)

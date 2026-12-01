@@ -14,6 +14,12 @@ Le jeu ne gère que la partie en cours. Son horloge part de 0 et s'arrête penda
 | Snake | `snake/` | `SNAKE` | Flèches |
 | 2048 | `g2048/` | `G2048` | Flèches |
 | Blocs | `blocs/` | `BLOCS` | ← → bouger, ↓ descendre, ↑ ou OK tourner, ALPHA tourner à l'envers, EXE lâcher |
+| Casse-briques | `bricks/` | `BRICKS` | Maintenir ← → pour la raquette, OK pour lancer |
+| Démineur | `mines/` | `MINES` | Flèches, OK ouvrir, EXE drapeau |
+| Aligne 4 | `aligne4/` | `ALIGNE4` | ← → puis OK, ou 1 à 7 |
+| Morpion | `morpion/` | `MORPION` | Flèches ou pavé numérique, puis OK |
+
+Pour Morpion et Aligne 4, on joue une série de manches contre l'ordinateur : une victoire rapporte 3 points, un nul 1 point, et la série s'arrête à la première défaite. L'ordinateur de Morpion se trompe une fois sur quatre (sinon il est imbattable). Celui d'Aligne 4 prévoit 4 coups d'avance.
 
 Les graphismes, les couleurs et les textes sont originaux, faits pour PlusOS. Blocs reprend un genre de jeu connu (des pièces de 4 cases qui tombent), mais pas le nom, les couleurs ni l'apparence d'un jeu existant.
 

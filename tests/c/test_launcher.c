@@ -50,7 +50,7 @@ static void test_boot(void)
     plus_headless_advance(200);
     launcher_frame();
     CHECK(nav_top() == &screen_boot);      /* encore en cours */
-    plus_headless_advance(600);
+    plus_headless_advance(700);
     launcher_frame();
     CHECK(nav_top() == &screen_home);      /* moins d'une seconde */
     CHECK_EQ(nav_depth(), 1);
@@ -91,7 +91,7 @@ static void test_categories(void)
     CHECK_EQ(settings.last_cat, CAT_SETTINGS);
 
     lc_app_t const *apps[16];
-    CHECK_EQ(catalog_list(CAT_GAMES, apps, 16), 4);
+    CHECK_EQ(catalog_list(CAT_GAMES, apps, 16), 8);
     CHECK_EQ(catalog_list(CAT_COURSES, apps, 16), 0);
     CHECK_EQ(catalog_list(CAT_SETTINGS, apps, 16), 5);
     CHECK_EQ(catalog_list(CAT_SETTINGS, apps, 2), 2);   /* tableau trop petit */
@@ -378,7 +378,7 @@ static void test_secret_menu(void)
 {
     start();
     lc_app_t const *apps[16];
-    CHECK_EQ(catalog_list(CAT_GAMES, apps, 16), 4);
+    CHECK_EQ(catalog_list(CAT_GAMES, apps, 16), 8);
     CHECK_EQ(theme_cycle(2, +1), 0);         /* thèmes cachés exclus */
     CHECK(!theme_available(3));
 
@@ -389,7 +389,7 @@ static void test_secret_menu(void)
     tap(PLUS_KEY_DOWN);
     tap(PLUS_KEY_RIGHT);                     /* jeux bonus */
     CHECK(settings.unlocked & LC_UNLOCK_BONUS);
-    CHECK_EQ(catalog_list(CAT_GAMES, apps, 16), 5);
+    CHECK_EQ(catalog_list(CAT_GAMES, apps, 16), 9);
     tap(PLUS_KEY_DOWN);
     tap(PLUS_KEY_OK);                        /* thèmes cachés */
     CHECK(settings.unlocked & LC_UNLOCK_THEMES);
@@ -437,7 +437,7 @@ static void test_keytest_raw_keys(void)
 static void test_demo_keeps_language(void)
 {
     start();
-    for(int i = 0; i < 3; i++) tap(PLUS_KEY_RIGHT);
+    for(int i = 0; i < 7; i++) tap(PLUS_KEY_RIGHT);
     tap(PLUS_KEY_OK);                        /* Démo SDK */
     CHECK(nav_top() == &screen_demo);
     tap(PLUS_KEY_OK);                        /* la démo passe en anglais */
@@ -451,7 +451,7 @@ static void test_stars(void)
 {
     start();
     settings.unlocked = LC_UNLOCK_BONUS;
-    for(int i = 0; i < 4; i++) tap(PLUS_KEY_RIGHT);   /* Étoiles, la 5e */
+    for(int i = 0; i < 8; i++) tap(PLUS_KEY_RIGHT);   /* Étoiles, la 9e */
     tap(PLUS_KEY_OK);
     CHECK(nav_top() == &screen_stars);
     unsigned before = plus_headless_present_count();

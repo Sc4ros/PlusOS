@@ -43,6 +43,10 @@ static char const *value_anim(void)
 static void open_snake(void)   { lc_open_game(&game_snake); }
 static void open_2048(void)    { lc_open_game(&game_2048); }
 static void open_blocs(void)   { lc_open_game(&game_blocs); }
+static void open_mines(void)   { lc_open_game(&game_mines); }
+static void open_morpion(void) { lc_open_game(&game_morpion); }
+static void open_aligne4(void) { lc_open_game(&game_aligne4); }
+static void open_bricks(void)  { lc_open_game(&game_bricks); }
 static void open_demo(void)    { nav_push(&screen_demo); }
 static void open_stars(void)   { nav_push(&screen_stars); }
 static void open_about(void)   { nav_push(&screen_about); }
@@ -53,6 +57,10 @@ static lc_app_t const apps[] = {
     { "Snake", "Snake", CAT_GAMES, ICON_SNAKE, 0, open_snake, NULL },
     { "2048", "2048", CAT_GAMES, ICON_2048, 0, open_2048, NULL },
     { "Blocs", "Blocks", CAT_GAMES, ICON_BLOCS, 0, open_blocs, NULL },
+    { "Casse-briques", "Bricks", CAT_GAMES, ICON_BRICKS, 0, open_bricks, NULL },
+    { "Démineur", "Minesweeper", CAT_GAMES, ICON_MINES, 0, open_mines, NULL },
+    { "Aligne 4", "Line 4", CAT_GAMES, ICON_ALIGNE4, 0, open_aligne4, NULL },
+    { "Morpion", "Tic-tac-toe", CAT_GAMES, ICON_MORPION, 0, open_morpion, NULL },
     { "Démo SDK", "SDK demo", CAT_GAMES, ICON_DEMO, 0, open_demo, NULL },
     { "Étoiles", "Stars", CAT_GAMES, ICON_STARS, LC_UNLOCK_BONUS, open_stars, NULL },
     { "À propos", "About", CAT_TOOLS, ICON_INFO, 0, open_about, NULL },
@@ -208,6 +216,53 @@ void icon_draw(int icon, int cx, int cy, bool selected)
         for(size_t i = 0; i < sizeof cells / sizeof *cells; i++)
             plus_gfx_fill_rect(x + 5 + cells[i][0] * 4, y + 6 + cells[i][1] * 4 + 1, 3, 3,
                 i >= 8 ? PLUS_RGB(250, 190, 60) : PLUS_RGB(90, 150, 250));
+        break;
+    }
+    case ICON_MINES: {
+        /* Grille avec une mine et un drapeau */
+        plus_color_t cl = PLUS_RGB(110, 150, 210), op = PLUS_RGB(232, 238, 246);
+        for(int i = 0; i < 12; i++) {
+            int gx = x + 4 + (i % 4) * 6, gy = y + 3 + (i / 4) * 6;
+            plus_gfx_fill_rect(gx, gy, 5, 5, (i == 5 || i == 6 || i == 9) ? op : cl);
+        }
+        plus_gfx_fill_circle(x + 13, y + 11, 2, PLUS_RGB(30, 30, 40));
+        plus_gfx_vline(x + 23, y + 3, y + 8, PLUS_RGB(30, 30, 40));
+        plus_gfx_fill_rect(x + 24, y + 3, 3, 3, PLUS_RGB(230, 60, 70));
+        plus_gfx_fill_rect(x + 21, y + 21, 1, 1, cl);
+        break;
+    }
+    case ICON_MORPION:
+        plus_gfx_fill_rect(x + 14, y + 1, 2, 22, fg);
+        plus_gfx_fill_rect(x + 21, y + 1, 2, 22, fg);
+        plus_gfx_fill_rect(x + 7, y + 8, 22, 2, fg);
+        plus_gfx_fill_rect(x + 7, y + 15, 22, 2, fg);
+        plus_gfx_line(x + 8, y + 2, x + 12, y + 6, PLUS_RGB(60, 130, 240));
+        plus_gfx_line(x + 8, y + 6, x + 12, y + 2, PLUS_RGB(60, 130, 240));
+        plus_gfx_circle(x + 18, y + 12, 2, PLUS_RGB(240, 90, 100));
+        plus_gfx_line(x + 24, y + 18, x + 28, y + 22, PLUS_RGB(60, 130, 240));
+        plus_gfx_line(x + 24, y + 22, x + 28, y + 18, PLUS_RGB(60, 130, 240));
+        break;
+    case ICON_ALIGNE4:
+        plus_gfx_fill_rect(x + 3, y + 2, 26, 22, PLUS_RGB(40, 90, 190));
+        for(int r = 0; r < 3; r++)
+            for(int c = 0; c < 4; c++) {
+                plus_color_t pc = PLUS_RGB(16, 24, 48);
+                if(r == 2 && c < 3) pc = PLUS_RGB(240, 90, 90);
+                if(r == 1 && c == 1) pc = PLUS_RGB(250, 196, 60);
+                if(r == 2 && c == 3) pc = PLUS_RGB(250, 196, 60);
+                plus_gfx_fill_circle(x + 7 + c * 6, y + 7 + r * 7, 2, pc);
+            }
+        break;
+    case ICON_BRICKS: {
+        plus_gfx_fill_rect(x, y, 32, 24, PLUS_RGB(14, 18, 34));
+        static plus_color_t const bc[3] = {
+            PLUS_RGB(240, 80, 90), PLUS_RGB(250, 200, 60), PLUS_RGB(80, 140, 250) };
+        for(int r = 0; r < 3; r++)
+            for(int c = 0; c < 4; c++)
+                if(!(r == 2 && c == 1))
+                    plus_gfx_fill_rect(x + 2 + c * 7, y + 2 + r * 4, 6, 3, bc[r]);
+        plus_gfx_fill_rect(x + 14, y + 15, 3, 3, PLUS_WHITE);
+        plus_gfx_fill_rect(x + 10, y + 20, 12, 2, PLUS_RGB(220, 230, 255));
         break;
     }
     default:

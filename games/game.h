@@ -24,6 +24,8 @@ typedef struct {
     void (*draw)(void);
     int32_t (*score)(void);
     bool (*over)(void);
+    /* Facultatif : true si la partie finie est gagnée (titre « Gagné ! »). */
+    bool (*won)(void);
     /* Répétition des touches pendant la partie (0 = valeurs par défaut). */
     uint16_t repeat_first_ms, repeat_next_ms;
 } plus_game_t;
@@ -31,6 +33,10 @@ typedef struct {
 extern plus_game_t const game_snake;
 extern plus_game_t const game_2048;
 extern plus_game_t const game_blocs;
+extern plus_game_t const game_mines;
+extern plus_game_t const game_morpion;
+extern plus_game_t const game_aligne4;
+extern plus_game_t const game_bricks;
 
 /* Barre du haut d'une partie : nom du jeu et score. */
 void game_hud(char const *name, int32_t score);

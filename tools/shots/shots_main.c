@@ -1,0 +1,219 @@
+// plus_shots : fait tourner PlusOS sans fenêtre avec des touches scriptées et
+// enregistre des images (PPM) pour le README et le site.
+//
+//   plus_shots <dossier>
+//
+// Écrit <dossier>/<nom>.ppm pour chaque capture, et la liste des images de
+// l'animation dans <dossier>/anim.txt (nom et durée en ms). Le script
+// tools/make_screenshots.py en fait des PNG et un GIF.
+#include <plus/plus.h>
+#include <headless.h>
+#include <stdio.h>
+#include <string.h>
+#include "lc.h"
+#include "snake/snake.h"
+#include "g2048/g2048.h"
+#include "blocs/blocs.h"
+#include "mines/mines.h"
+#include "aligne4/aligne4.h"
+#include "morpion/morpion.h"
+#include "bricks/bricks.h"
+
+static char const *dir;
+static FILE *anim;
+static int anim_n;
+
+static void save(char const *name)
+{
+    char path[600];
+    snprintf(path, sizeof path, "%s/%s.ppm", dir, name);
+    if(!plus_headless_write_ppm(path, 1)) fprintf(stderr, "Écriture impossible : %s\n", path);
+}
+
+/* Une image de l'animation, affichée ms millisecondes. */
+static void frame(int ms)
+{
+    nav_dirty();
+    launcher_frame();
+    char name[32];
+    snprintf(name, sizeof name, "anim_%03d", anim_n++);
+    save(name);
+    fprintf(anim, "%s %d\n", name, ms);
+}
+
+static void shot(char const *name)
+{
+    nav_dirty();
+    launcher_frame();
+    save(name);
+}
+
+static void key(plus_key_t k)
+{
+    plus_event_t ev = { PLUS_EV_DOWN, k, 0 };
+    launcher_event(&ev);
+    ev.type = PLUS_EV_UP;
+    launcher_event(&ev);
+}
+
+static void open_game(int index)
+{
+    nav_home();
+    key(PLUS_KEY_BACK);
+    for(int i = 0; i < 12; i++) key(PLUS_KEY_LEFT);
+    for(int i = 0; i < index; i++) key(PLUS_KEY_RIGHT);
+    key(PLUS_KEY_OK);
+}
+
+int main(int argc, char **argv)
+{
+    if(argc < 2) {
+        fprintf(stderr, "Usage : plus_shots <dossier>\n");
+        return 2;
+    }
+    dir = argv[1];
+    char path[600];
+    snprintf(path, sizeof path, "%s/anim.txt", dir);
+    anim = fopen(path, "w");
+    if(!anim || !plus_init()) return 1;
+    plus_headless_set_data_dir(dir);
+    plus_fs_remove("PLUSOS.SAV");
+    plus_fs_remove("PLUSOS.TMP");
+    plus_rand_seed(2026);
+
+    /* --- Animation : démarrage puis visite du menu --- */
+    launcher_init(false);
+    for(int i = 0; i < 36; i++) {
+        frame(i == 35 ? 500 : 25);
+        plus_headless_advance(25);
+    }
+    plus_headless_advance(100);
+    launcher_frame();                       /* fin de l'animation : accueil */
+    frame(900);
+    for(int i = 0; i < 3; i++) { key(PLUS_KEY_RIGHT); frame(350); }
+    key(PLUS_KEY_DOWN); frame(350);
+    key(PLUS_KEY_LEFT); frame(500);
+    key(PLUS_KEY_TAB_NEXT); frame(450);
+    key(PLUS_KEY_TAB_NEXT); frame(450);
+    key(PLUS_KEY_TAB_NEXT); frame(700);
+    key(PLUS_KEY_RIGHT); key(PLUS_KEY_OK); frame(700);      /* thème Sombre */
+    key(PLUS_KEY_TAB_NEXT); frame(600);                     /* retour aux Jeux */
+    for(int i = 0; i < 4; i++) { key(PLUS_KEY_LEFT); frame(220); }   /* sur Blocs */
+    key(PLUS_KEY_OK); frame(900);                           /* Blocs : titre */
+    key(PLUS_KEY_OK);
+    for(int i = 0; i < 36; i++) {                           /* une partie */
+        int piece = i / 6;
+        if(i % 6 == 1) {
+            /* Chaque pièce va vers une autre colonne. */
+            static int const target[6] = { -4, 3, -1, 1, -3, 4 };
+            int dx = target[piece % 6];
+            for(int k = 0; k < (dx < 0 ? -dx : dx); k++)
+                key(dx < 0 ? PLUS_KEY_LEFT : PLUS_KEY_RIGHT);
+        }
+        if(i % 6 == 3 && piece % 2) key(PLUS_KEY_UP);
+        if(i % 6 == 5) key(PLUS_KEY_EXE);
+        plus_headless_advance(120);
+        frame(120);
+    }
+    fclose(anim);
+
+    /* --- Captures fixes --- */
+    settings.theme = 0;
+    settings_apply();
+    nav_home();
+    key(PLUS_KEY_BACK);
+    for(int i = 0; i < 12; i++) key(PLUS_KEY_LEFT);
+    shot("home");
+
+    settings.theme = 1;
+    settings_apply();
+    key(PLUS_KEY_SETTINGS);
+    shot("settings_dark");
+    settings.theme = 0;
+    settings_apply();
+
+    lc_open_secret();
+    shot("secret");
+    nav_home();
+
+    open_game(0);
+    shot("snake_title");
+    key(PLUS_KEY_OK);
+    for(int i = 0; i < 9; i++) {
+        snake_set_food(snake_state()->body[0].x + 1, snake_state()->body[0].y);
+        snake_advance();
+    }
+    game_snake.key(PLUS_KEY_UP, false); snake_advance(); snake_advance();
+    game_snake.key(PLUS_KEY_LEFT, false); snake_advance();
+    snake_set_food(9, 3);
+    shot("snake");
+
+    open_game(1);
+    key(PLUS_KEY_OK);
+    uint8_t (*g)[G2048_N] = g2048_grid();
+    static uint8_t const tiles[16] = { 1, 2, 0, 1, 3, 5, 2, 0, 6, 7, 4, 1, 11, 9, 8, 3 };
+    for(int i = 0; i < 16; i++) g[i / 4][i % 4] = tiles[i];
+    g2048_set_score(5280);
+    shot("2048");
+
+    open_game(2);
+    key(PLUS_KEY_OK);
+    struct blocs_state *b = blocs_state();
+    static char const *const pile[] = {
+        "..........", ".......4..", "......44..", "1.....63..",
+        "11...6633.", "1222.66322", "1225577722", "3355577422",
+    };
+    for(int r = 0; r < 8; r++)
+        for(int x = 0; x < BLOCS_W; x++) {
+            char c = pile[r][x];
+            b->board[BLOCS_H - 8 + r][x] = (uint8_t)(c == '.' ? 0 : c - '0');
+        }
+    b->score = 3420;
+    b->lines = 12;
+    b->level = 2;
+    b->cur.y = 8;
+    shot("blocs");
+
+    open_game(3);
+    key(PLUS_KEY_OK);
+    struct bricks_state *br = bricks_state();
+    for(int c = 2; c < 7; c++) br->hp[3][c] = 0;
+    br->hp[2][4] = br->hp[2][5] = 0;
+    br->stuck = false;
+    br->bx = 230 * BR_FX;
+    br->by = 140 * BR_FX;
+    br->score = 180;
+    shot("bricks");
+
+    open_game(4);
+    key(PLUS_KEY_OK);
+    plus_rand_seed(7);
+    mines_reveal(4, 4);
+    struct mines_state *m = mines_state();
+    m->cx = 11; m->cy = 3;
+    shot("mines");
+
+    open_game(5);
+    key(PLUS_KEY_OK);
+    struct aligne4_state *a = aligne4_state();
+    a->cell[5][3] = A4_PLAYER; a->cell[5][4] = A4_CPU; a->cell[4][3] = A4_PLAYER;
+    a->cell[5][2] = A4_CPU; a->cell[4][4] = A4_PLAYER; a->cell[3][3] = A4_CPU;
+    a->cursor = 2;
+    shot("aligne4");
+
+    open_game(6);
+    key(PLUS_KEY_OK);
+    struct morpion_state *mp = morpion_state();
+    mp->cell[4] = MP_PLAYER; mp->cell[0] = MP_CPU; mp->cell[8] = MP_PLAYER;
+    mp->cell[2] = MP_CPU;
+    mp->cursor = 1;
+    shot("morpion");
+
+    nav_home();
+    nav_push(&screen_about);
+    shot("about");
+
+    plus_quit();
+    printf("Captures écrites dans %s\n", dir);
+    return 0;
+}

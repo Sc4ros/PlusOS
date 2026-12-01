@@ -6,10 +6,11 @@
 
 /* ===== Animation de démarrage (moins d'une seconde, touche = passer) ===== */
 
-#define BOOT_MS 700
+#define BOOT_MS 900
+#define BOOT_STEPS 36   /* une image toutes les 25 ms */
 
 static uint32_t boot_start;
-static int boot_step;   /* progression de 0 à 16 */
+static int boot_step;   /* progression de 0 à BOOT_STEPS */
 
 static void boot_enter(void)
 {
@@ -30,33 +31,106 @@ static bool boot_tick(uint32_t now)
         nav_pop();
         return true;
     }
-    int step = (int)(t * 16 / BOOT_MS);
+    int step = (int)(t * BOOT_STEPS / BOOT_MS);
     if(step == boot_step) return false;
     boot_step = step;
     return true;
 }
 
+/* Mélange de deux couleurs RGB565 : k = 0 donne a, k = 256 donne b. */
+static plus_color_t mix(plus_color_t a, plus_color_t b, int k)
+{
+    if(k <= 0) return a;
+    if(k >= 256) return b;
+    int r = (((a >> 11) & 31) * (256 - k) + ((b >> 11) & 31) * k) >> 8;
+    int g = (((a >> 5) & 63) * (256 - k) + ((b >> 5) & 63) * k) >> 8;
+    int bl = ((a & 31) * (256 - k) + (b & 31) * k) >> 8;
+    return (plus_color_t)((r << 11) | (g << 5) | bl);
+}
+
+/* Avancement 0..256 d'une étape entre first et last, ralenti à la fin. */
+static int ease(int step, int first, int last)
+{
+    if(step <= first) return 0;
+    if(step >= last) return 256;
+    int p = (step - first) * 256 / (last - first);
+    int q = 256 - p;
+    return 256 - q * q / 256 * q / 256;   /* 1 - (1 - p)^3 */
+}
+
 static void boot_draw(void)
 {
     plus_theme_t const *t = plus_ui_theme();
-    plus_gfx_clear(t->bar_bg);
-    int cx = PLUS_W / 2, cy = PLUS_H / 2 - 16;
+    plus_color_t bg = t->bar_bg;
+    plus_color_t deep = mix(bg, PLUS_BLACK, 110);
 
-    /* Le « + » grandit, puis le nom apparaît. */
-    int s = 4 + boot_step * 2;
-    if(s > 24) s = 24;
-    plus_gfx_fill_rect(cx - s, cy - 4, 2 * s + 1, 9, t->accent);
-    plus_gfx_fill_rect(cx - 4, cy - s, 9, 2 * s + 1, t->accent);
+    /* Fond en dégradé vertical. */
+    for(int y = 0; y < PLUS_H; y++)
+        plus_gfx_hline(0, PLUS_W - 1, y, mix(bg, deep, y * 256 / PLUS_H));
 
-    if(boot_step >= 8) {
-        struct plus_text_style st = { t->bar_fg, PLUS_NONE, PLUS_ALIGN_CENTER, 2 };
-        plus_text_ex(cx, cy + 34, &st, "PlusOS");
-        st.scale = 1;
-        st.fg = t->muted;
-        plus_text_ex(cx, cy + 56, &st, "v" PLUSOS_VERSION);
+    int cx = PLUS_W / 2, cy = 74, b = 14;
+
+    /* Halo qui s'élargit quand le « + » se forme. */
+    if(boot_step >= 14) {
+        int k = boot_step - 14;
+        int r = 18 + k * 7;
+        plus_color_t c = mix(t->accent, bg, 60 + k * 9);
+        plus_gfx_circle(cx, cy, r, c);
+        plus_gfx_circle(cx, cy, r + 1, mix(c, bg, 128));
     }
-    int w = 120 * boot_step / 16;
-    plus_gfx_fill_rect(cx - 60, PLUS_H - 30, w, 3, t->accent);
+
+    /* Cinq blocs arrivent des quatre côtés et forment le « + ». */
+    static struct { int dx, dy, from_x, from_y; } const blocks[5] = {
+        { 0, -1, 0, -1 }, { 1, 0, 1, 0 }, { 0, 1, 0, 1 }, { -1, 0, -1, 0 }, { 0, 0, 0, 0 },
+    };
+    static plus_color_t const colors[5] = {
+        PLUS_RGB(240, 80, 90), PLUS_RGB(250, 196, 60), PLUS_RGB(70, 200, 120),
+        PLUS_RGB(70, 150, 255), PLUS_WHITE,
+    };
+    for(int i = 0; i < 5; i++) {
+        int e = ease(boot_step, i * 2, 12 + i * 2);
+        if(e == 0 && i < 4) continue;
+        int tx = cx + blocks[i].dx * (b + 2) - b / 2;
+        int ty = cy + blocks[i].dy * (b + 2) - b / 2;
+        int dist = 200 * (256 - e) / 256;
+        int x = tx + blocks[i].from_x * dist, y = ty + blocks[i].from_y * dist;
+        if(i == 4) {
+            /* Le centre apparaît en grandissant. */
+            int s = b * e / 256;
+            if(s <= 0) continue;
+            plus_gfx_fill_rect(cx - s / 2, cy - s / 2, s, s, colors[i]);
+            continue;
+        }
+        plus_gfx_fill_rect(x, y, b, b, colors[i]);
+    }
+
+    /* « PlusOS » lettre par lettre, chaque lettre tombe de quelques pixels. */
+    static char const name[] = "PlusOS";
+    int scale = 3, cw = PLUS_FONT_W * scale;
+    int len = (int)sizeof name - 1;
+    int x0 = cx - len * cw / 2;
+    for(int i = 0; i < len; i++) {
+        int e = ease(boot_step, 12 + i * 2, 18 + i * 2);
+        if(e == 0) continue;
+        char letter[2] = { name[i], 0 };
+        struct plus_text_style st = { mix(bg, t->bar_fg, e), PLUS_NONE, PLUS_ALIGN_LEFT,
+            (uint8_t)scale };
+        plus_text_ex(x0 + i * cw, 112 - 8 * (256 - e) / 256, &st, letter);
+    }
+
+    /* Sous-titre et version, en fondu. */
+    int e = ease(boot_step, 22, 32);
+    if(e > 0) {
+        struct plus_text_style st = { mix(bg, t->muted, e), PLUS_NONE, PLUS_ALIGN_CENTER, 1 };
+        plus_text_ex(cx, 150, &st, PLUS_TR("Jeux  -  Cours  -  Outils",
+                                           "Games  -  Courses  -  Tools"));
+        plus_text_ex(cx, 164, &st, "v" PLUSOS_VERSION);
+    }
+
+    /* Barre de progression fine. */
+    int w = 160 * boot_step / BOOT_STEPS;
+    plus_gfx_fill_rect(cx - 80, PLUS_H - 26, 160, 2, mix(bg, t->muted, 60));
+    plus_gfx_fill_rect(cx - 80, PLUS_H - 26, w, 2, t->accent);
 }
 
 lc_screen_t const screen_boot = {

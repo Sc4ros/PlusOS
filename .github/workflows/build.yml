@@ -1,0 +1,70 @@
+# CI PlusOS (phase 2) : tests Python + compilation des .g3a.
+# Modèle : la CI de Prizoop (Ubuntu + GiteaPC + cache de ~/.local), avec le
+# fork gint CG100 épinglé comme CGDoom (tools/toolchain.env).
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests Python
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover tests -v
+
+  g3a:
+    name: Add-ins .g3a (Math+ et 90+E)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      # La toolchain (GCC compilé depuis les sources) prend 30 à 60 min la
+      # première fois ; ensuite elle vient du cache.
+      - name: Cache toolchain
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.local
+          key: plusos-toolchain-${{ runner.os }}-${{ hashFiles('tools/toolchain.env', 'tools/setup_toolchain.sh') }}
+
+      - name: Dépendances (cache présent)
+        if: steps.cache.outputs.cache-hit == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake python3-pil libpng-dev
+
+      - name: Toolchain complète (cache absent)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: bash tools/setup_toolchain.sh
+
+      - name: Versions
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          fxsdk --version || true
+          sh-elf-gcc --version | head -1
+
+      - name: Compilation
+        run: bash tools/build_g3a.sh cw cg
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hello-mathplus-g3a
+          path: dist/HelloMP_cw.g3a
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hello-g90e-g3a
+          path: dist/HelloMP_cg.g3a
+          if-no-files-found: error

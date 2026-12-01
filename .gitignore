@@ -1,0 +1,10 @@
+build/
+build-cg/
+build-cw/
+dist/
+*.g3a
+*.bin
+__pycache__/
+*.pyc
+# Relevés de la calculatrice : on versionne docs/KEYS.md, pas le brut
+KEYS.TXT

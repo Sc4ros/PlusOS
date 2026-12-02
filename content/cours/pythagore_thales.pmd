@@ -1,0 +1,29 @@
+@niveau: 3e
+@ordre: 6
+@sujet: maths
+# Pythagore et Thalès
+
+## Théorème de Pythagore
+> Si le triangle $ABC$ est rectangle en $A$, alors $BC^{2} = AB^{2} + AC^{2}$.
+$BC$ est l'**hypoténuse**, le côté opposé à l'angle droit, et le plus long.
+
+Exemple : $AB = 3$, $AC = 4$, donc $BC^{2} = 9 + 16 = 25$ et $BC = 5$.
+
+## Réciproque de Pythagore
+> Si $BC^{2} = AB^{2} + AC^{2}$, alors le triangle $ABC$ est rectangle en $A$.
+Si l'égalité est fausse, le triangle n'est pas rectangle (c'est la **contraposée**).
+
+## Théorème de Thalès
+Les droites $(BM)$ et $(CN)$ se coupent en $A$, et $(MN) \parallel (BC)$.
+> Alors $\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC}$.
+Cela marche dans la configuration « triangles emboîtés » comme dans la configuration « papillon ».
+
+## Réciproque de Thalès
+> Si les points $A, M, B$ et $A, N, C$ sont alignés dans le même ordre et si $\frac{AM}{AB} = \frac{AN}{AC}$, alors $(MN) \parallel (BC)$.
+
+## Agrandissement et réduction
+Dans un agrandissement ou une réduction de rapport $k$ :
+- les longueurs sont multipliées par $k$ ;
+- les aires par $k^{2}$ ;
+- les volumes par $k^{3}$ ;
+- les angles ne changent pas.

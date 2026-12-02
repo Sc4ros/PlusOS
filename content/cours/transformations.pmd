@@ -1,0 +1,24 @@
+@niveau: 3e
+@ordre: 8
+@sujet: maths
+# Transformations
+
+## Symétries
+- **Symétrie axiale** : le pli selon une droite. L'axe est la médiatrice du segment qui joint un point à son image.
+- **Symétrie centrale** de centre $O$ : un demi-tour autour de $O$. $O$ est le milieu du segment qui joint un point à son image.
+
+## Translation
+Une **translation** fait glisser la figure : tous les points bougent dans la même direction, le même sens, et de la même longueur.
+On la décrit par un vecteur, par exemple la translation qui transforme $A$ en $B$.
+
+## Rotation
+Une **rotation** de centre $O$ et d'angle $\alpha$ fait tourner la figure autour de $O$, dans un sens donné.
+> Symétries, translations et rotations conservent les longueurs, les angles, les aires et l'alignement.
+
+## Homothétie
+L'homothétie de centre $O$ et de rapport $k$ transforme $M$ en $M'$ tel que $O$, $M$ et $M'$ sont alignés et $OM' = |k| \times OM$.
+- Si $k > 0$, $M'$ est du même côté que $M$ par rapport à $O$.
+- Si $k < 0$, $M'$ est de l'autre côté.
+- Si $|k| > 1$ c'est un agrandissement ; si $|k| < 1$, une réduction.
+
+> Une homothétie multiplie les longueurs par $|k|$ et les aires par $k^{2}$. Elle conserve les angles et le parallélisme.

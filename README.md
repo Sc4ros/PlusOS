@@ -65,10 +65,15 @@ Les graphismes, les couleurs et les noms sont originaux. Quand un jeu reprend un
 
 | | | |
 |---|---|---|
-| ![Onglet Cours](docs/img/cours.png) | ![Fiche Dérivées](docs/img/cours_derivees.png) | ![Fiche Probabilités](docs/img/cours_probabilites.png) |
-| L'onglet Cours et ta progression | Fractions, racines et exposants bien dessinés | Encadrés « À retenir », loi binomiale |
+| ![Onglet Cours](docs/img/cours.png) | ![Fiche Pythagore et Thalès](docs/img/cours_pythagore.png) | ![Fiche Second degré](docs/img/cours_second_degre.png) |
+| L'onglet Cours : niveau et progression sur chaque fiche | 3e : Pythagore et Thalès | 1re : le second degré |
 
-Fiches de lycée : **Dérivées**, **Suites**, **Probabilités** et **Lois de Newton** (physique).
+**58 fiches, de la 3e à la 1re**, en maths et en physique-chimie, rangées par niveau :
+
+- **3e** (17) : nombres et calculs, arithmétique, calcul littéral, équations, fonctions, Pythagore et Thalès, trigonométrie, transformations, espace, statistiques et probabilités ; atomes et ions, transformations chimiques et pH, mouvement, énergie, électricité, gravitation, son et lumière.
+- **2de** (21) : intervalles et valeur absolue, puissances et racines, équations et signes, fonctions de référence, variations, fonctions affines, vecteurs, droites, systèmes, statistiques, probabilités, échantillonnage, Python ; atome et tableau périodique, mole, solutions, transformations, mouvement et forces, son, lumière, circuits.
+- **1re** (19) : second degré, suites, dérivées, exponentielle, trigonométrie, produit scalaire, géométrie repérée, probabilités conditionnelles, variables aléatoires ; oxydoréduction, dosages, structure des molécules, cohésion et solubilité, travail et énergie, champs, ondes, lentilles et couleurs, énergie électrique, combustions.
+- En bonus, les **lois de Newton** (Terminale).
 
 - Le défilement est doux, ← → passe d'une section à l'autre et OK ouvre le sommaire.
 - La position de lecture est gardée pour chaque fiche.

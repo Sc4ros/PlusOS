@@ -1,0 +1,28 @@
+@niveau: 3e
+@ordre: 12
+@sujet: physique
+# Transformations chimiques et pH
+
+## Transformation chimique
+Des **réactifs** disparaissent et des **produits** apparaissent. On l'écrit avec une équation de réaction :
+$$CH_{4} + 2O_{2} \to CO_{2} + 2H_{2}O$$
+> Au cours d'une transformation chimique, les atomes se conservent : il y a autant d'atomes de chaque sorte des deux côtés. La masse totale se conserve.
+
+## Tests chimiques
+- Eau : le sulfate de cuivre anhydre blanc devient bleu.
+- Dioxyde de carbone : l'eau de chaux se trouble.
+- Dihydrogène : petite détonation à l'approche d'une flamme.
+- Dioxygène : une bûchette incandescente se rallume.
+
+## Le pH
+Le pH mesure l'acidité d'une solution, de 0 à 14.
+- pH < 7 : solution **acide** (plus d'ions $H^{+}$ que d'ions $HO^{-}$).
+- pH = 7 : solution **neutre**.
+- pH > 7 : solution **basique**.
+> Diluer une solution acide fait monter son pH vers 7.
+
+## Acides et métaux
+Un acide réagit avec certains métaux (fer, zinc) : il se forme du dihydrogène et des ions métalliques, par exemple $Fe^{2+}$.
+
+## Sécurité
+Lunettes et gants avec les acides et les bases concentrés. On verse toujours l'acide dans l'eau, jamais l'inverse.

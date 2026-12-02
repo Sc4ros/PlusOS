@@ -1,0 +1,24 @@
+@niveau: 2de
+@ordre: 12
+@sujet: maths
+# Échantillonnage
+
+## Échantillon
+Un **échantillon** de taille $n$ est la liste des résultats de $n$ répétitions indépendantes d'une même expérience.
+La **fréquence** observée $f$ d'un caractère varie d'un échantillon à l'autre : c'est la **fluctuation d'échantillonnage**.
+
+## Loi des grands nombres
+> Plus $n$ est grand, plus la fréquence observée se rapproche de la probabilité $p$.
+
+## Estimation
+Pour $n$ assez grand, dans environ 95 % des échantillons de taille $n$ :
+> $|f - p| \leq \frac{1}{\sqrt{n}}$
+Donc, connaissant $f$, on estime que $p$ est dans $[f - \frac{1}{\sqrt{n}} ; f + \frac{1}{\sqrt{n}}]$.
+
+## Exemple
+Sur 400 personnes interrogées, 220 répondent oui : $f = 0,55$.
+- $\frac{1}{\sqrt{400}} = 0,05$
+- La proportion $p$ dans toute la population est probablement entre 0,50 et 0,60.
+
+## Simulation
+On simule une expérience avec la fonction hasard de la calculatrice ou un programme Python (module random). On compare la fréquence obtenue avec la probabilité théorique.

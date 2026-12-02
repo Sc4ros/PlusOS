@@ -1,0 +1,31 @@
+@niveau: 2de
+@ordre: 2
+@sujet: maths
+# Calcul : puissances et racines
+
+## Puissances
+Pour $a \neq 0$ et $m$, $n$ entiers relatifs :
+> $a^{m}a^{n} = a^{m+n}$ ; $\frac{a^{m}}{a^{n}} = a^{m-n}$ ; $(a^{m})^{n} = a^{mn}$
+> $(ab)^{n} = a^{n}b^{n}$ ; $a^{-n} = \frac{1}{a^{n}}$ ; $a^{0} = 1$
+Attention : $(a + b)^{2} \neq a^{2} + b^{2}$.
+
+## Racines carrées
+Pour $a \geq 0$ et $b > 0$ :
+> $\sqrt{ab} = \sqrt{a}\sqrt{b}$ et $\sqrt{\frac{a}{b}} = \frac{\sqrt{a}}{\sqrt{b}}$
+- $\sqrt{a^{2}} = |a|$ pour tout réel $a$.
+- Simplifier : $\sqrt{50} = \sqrt{25 \times 2} = 5\sqrt{2}$.
+- Enlever une racine au dénominateur : $\frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}$.
+
+## Identités remarquables
+> $(a + b)^{2} = a^{2} + 2ab + b^{2}$
+> $(a - b)^{2} = a^{2} - 2ab + b^{2}$
+> $(a - b)(a + b) = a^{2} - b^{2}$
+
+## Fractions
+- $\frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd}$
+- $\frac{a}{b} = \frac{c}{d} \iff ad = bc$ (produit en croix), pour $b, d \neq 0$.
+
+## Comparer des nombres
+- Pour comparer $a$ et $b$, on étudie le signe de $a - b$.
+- Si $0 < a < b$, alors $a^{2} < b^{2}$, $\sqrt{a} < \sqrt{b}$ et $\frac{1}{a} > \frac{1}{b}$.
+- Si $0 < a < 1$, alors $a^{2} < a < \sqrt{a}$.

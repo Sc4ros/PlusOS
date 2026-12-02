@@ -1,0 +1,31 @@
+@niveau: 3e
+@ordre: 5
+@sujet: maths
+# Fonctions
+
+## Vocabulaire
+Une **fonction** $f$ associe à chaque nombre $x$ un seul nombre $f(x)$.
+- $f(x)$ est l'**image** de $x$.
+- Si $f(a) = b$, alors $a$ est **un antécédent** de $b$.
+- Un nombre a une seule image, mais peut avoir plusieurs antécédents, ou aucun.
+
+Exemple : avec $f(x) = x^{2}$, l'image de 3 est 9 ; les antécédents de 9 sont 3 et -3.
+
+## Représentation graphique
+La courbe de $f$ est l'ensemble des points de coordonnées $(x ; f(x))$.
+- L'image se lit sur l'axe vertical (ordonnée).
+- Les antécédents se lisent sur l'axe horizontal (abscisse).
+
+## Fonction linéaire
+> $f(x) = ax$. Sa courbe est une droite qui passe par l'origine. Elle traduit une situation de **proportionnalité**.
+Le coefficient $a$ se calcule avec un point : $a = \frac{f(x)}{x}$.
+
+## Fonction affine
+> $f(x) = ax + b$. Sa courbe est une droite de **coefficient directeur** $a$ et d'**ordonnée à l'origine** $b$.
+- Si $a > 0$ la droite monte, si $a < 0 $ elle descend.
+- Avec deux points : $a = \frac{f(x_{2}) - f(x_{1})}{x_{2} - x_{1}}$
+
+## Pourcentages
+- Augmenter de $t$ % revient à multiplier par $1 + \frac{t}{100}$.
+- Diminuer de $t$ % revient à multiplier par $1 - \frac{t}{100}$.
+Exemple : une hausse de 20 % multiplie par 1,2 ; c'est une fonction linéaire.

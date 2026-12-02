@@ -1,0 +1,33 @@
+@niveau: 2de
+@ordre: 1
+@sujet: maths
+# Nombres et intervalles
+
+## Ensembles de nombres
+- $\N$ : entiers naturels, 0 ; 1 ; 2...
+- $Z$ : entiers relatifs, ... -2 ; -1 ; 0 ; 1...
+- $D$ : décimaux, qui s'écrivent $\frac{a}{10^{n}}$ avec $a$ entier.
+- $Q$ : rationnels, qui s'écrivent $\frac{p}{q}$ avec $p$ et $q \neq 0$ entiers.
+- $\R$ : réels, tous les nombres de la droite graduée.
+
+> $\N \subset Z \subset D \subset Q \subset \R$
+$\frac{1}{3}$ est rationnel mais pas décimal ; $\sqrt{2}$ et $\pi$ ne sont pas rationnels.
+
+## Intervalles
+- $[a ; b]$ : les réels $x$ tels que $a \leq x \leq b$ (bornes comprises).
+- $]a ; b[$ : $a < x < b$ (bornes exclues).
+- $[a ; +\infty[$ : $x \geq a$ ; $]-\infty ; b[$ : $x < b$.
+- Du côté de $\infty$, le crochet est toujours ouvert.
+
+## Réunion et intersection
+- $I \cap J$ : les réels qui sont dans $I$ **et** dans $J$.
+- $I \cup J$ : les réels qui sont dans $I$ **ou** dans $J$.
+Exemple : $[0 ; 5] \cap [3 ; 8] = [3 ; 5]$.
+
+## Valeur absolue
+> $|x| = x$ si $x \geq 0$, et $|x| = -x$ si $x < 0$.
+- $|a - b|$ est la **distance** entre $a$ et $b$ sur la droite.
+- $|x - a| \leq r \iff x \in [a - r ; a + r]$
+
+## Arrondis
+Arrondir à $10^{-2}$ : on garde deux décimales, et on augmente la dernière si la suivante est 5 ou plus. $\pi \approx 3,14$.

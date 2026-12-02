@@ -1,0 +1,25 @@
+@niveau: 1re
+@ordre: 15
+@sujet: physique
+# Interactions et champs
+
+## Loi de Coulomb
+Deux charges ponctuelles $q_{A}$ et $q_{B}$ à la distance $d$ :
+> $F = k\frac{|q_{A}q_{B}|}{d^{2}}$ avec $k = 9,0 \times 10^{9}$ $N \cdot m^{2}/C^{2}$.
+- Charges de même signe : elles se repoussent ; de signes contraires : elles s'attirent.
+
+## Loi de la gravitation
+> $F = G\frac{m_{A}m_{B}}{d^{2}}$ avec $G = 6,67 \times 10^{-11}$ $N \cdot m^{2}/kg^{2}$.
+La gravitation est toujours attractive.
+
+## Champ électrique
+Une charge $q$ placée en un point où règne le champ $\vec{E}$ subit :
+> $\vec{F} = q\vec{E}$ ; $E$ en V/m.
+- Entre deux plaques parallèles chargées (condensateur plan) : $E = \frac{U}{d}$, champ **uniforme**, dirigé de la plaque + vers la plaque -.
+
+## Champ de gravitation
+Un objet de masse $m$ placé dans le champ de gravitation $\vec{g}$ subit $\vec{F} = m\vec{g}$.
+- Près de la surface de la Terre, $\vec{g}$ est uniforme, $g \approx 9,8$ N/kg.
+
+## Lignes de champ
+Les lignes de champ sont tangentes au champ en chaque point. Le champ électrique d'une charge positive est dirigé vers l'extérieur ; celui d'une charge négative, vers la charge.

@@ -37,8 +37,10 @@ Ces lignes sont facultatives et sont retirées du texte affiché.
 
 | Ligne | Rôle |
 |---|---|
-| `@ordre: 5` | Position dans l'onglet Cours |
+| `@niveau: 2de` | `3e`, `2de`, `1re` ou `Tle` : les fiches sont rangées par niveau, affiché sur la tuile |
+| `@ordre: 5` | Position dans le niveau |
 | `@sujet: maths` | `maths` ou `physique` : choisit l'icône de la tuile |
+| `@lite: oui` | La fiche va aussi dans PlusOS Lite (quelques fiches seulement : 300 lignes par script) |
 
 ### Blocs
 
@@ -65,11 +67,12 @@ Les formules utilisent un sous-ensemble de LaTeX :
 | `\frac{a}{b}` | Fraction |
 | `\sqrt{x}` | Racine carrée |
 | `x^{2}`, `u_{n}` | Exposant, indice (petite police pour les chiffres et quelques lettres) |
-| `\bar{A}`, `\vec{v}` | Trait au-dessus, flèche de vecteur |
+| `\bar{A}`, `\vec{v}`, `\widehat{A}` | Trait au-dessus, flèche de vecteur, angle |
 | `\binom{n}{k}` | Coefficient binomial |
 | `\pi \theta \alpha \beta \lambda \mu \sigma \Delta \Omega` | Lettres grecques |
 | `\leq \geq \neq \approx \pm \times \div \cdot` | Comparaisons et opérations |
-| `\to \Rightarrow \iff \in \cup \cap \infty \sum \int \R \N` | Autres symboles |
+| `\to \Rightarrow \iff \in \subset \cup \cap \infty \sum \int \R \N` | Autres symboles |
+| `\rho \omega \varphi \varepsilon \perp \parallel` | Physique et géométrie |
 | `\ ` | Une espace (les autres espaces sont ignorées, comme en LaTeX) |
 
 Pour les fonctions comme `ln` ou `cos`, il faut écrire `ln\ x` ou `cos\ x`.
@@ -79,10 +82,10 @@ Pour les fonctions comme `ln` ou `cos`, il faut écrire `ln\ x` ou `cos\ x`.
 La police de PlusOS a :
 
 - l'ASCII ;
-- les accents du français : `àâçéèêëîïôùû ÀÇÉÈ` ;
-- les symboles ci-dessus, et `« » ° ² ± · × ÷`.
+- les accents du français : `àâçéèêëîïôùû ÀÂÇÉÈÊÎÔ` et `œ` ;
+- les symboles ci-dessus, et `« » ° ² ³ ± · × ÷`.
 
-Il manque `œ`, `Ê`, les guillemets courbes et les points de suspension en un seul caractère. Écris `oe`, `E`, `'` et `...` à la place.
+Il manque les guillemets courbes, les points de suspension en un seul caractère et les lettres grecques non listées (δ, γ, τ, η). Écris `'`, `...` ou un mot à la place.
 
 ## Compiler
 
@@ -98,4 +101,4 @@ Le script régénère `launcher/src/courses_data.c` ; il ne faut pas modifier ce
 - chaque fiche est valide : `$` fermés, commandes connues, caractères présents dans la police ;
 - chaque fiche se met en page sans problème.
 
-Au plus 16 fiches. Plus tard, PlusOS pourra aussi lire des fiches `.pmd` copiées directement sur la calculatrice.
+Au plus 64 fiches (58 aujourd'hui). Plus tard, PlusOS pourra aussi lire des fiches `.pmd` copiées directement sur la calculatrice.

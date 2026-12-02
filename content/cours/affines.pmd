@@ -1,0 +1,30 @@
+@niveau: 2de
+@ordre: 6
+@sujet: maths
+# Fonctions affines
+
+## Définition
+> $f(x) = mx + p$, avec $m$ et $p$ réels.
+- $m$ est le **coefficient directeur** (la pente).
+- $p$ est l'**ordonnée à l'origine** : $f(0) = p$.
+- Si $p = 0$, $f$ est **linéaire** ; si $m = 0$, $f$ est **constante**.
+
+## Courbe
+La courbe d'une fonction affine est une **droite**.
+> Pour deux réels distincts $x_{1}$ et $x_{2}$ : $m = \frac{f(x_{2}) - f(x_{1})}{x_{2} - x_{1}}$
+Quand $x$ augmente de 1, $f(x)$ augmente de $m$.
+
+## Variations
+- $m > 0$ : $f$ est croissante sur $\R$.
+- $m < 0$ : $f$ est décroissante sur $\R$.
+- $m = 0$ : $f$ est constante.
+
+## Signe
+$f(x) = mx + p$ s'annule en $x_{0} = -\frac{p}{m}$ (si $m \neq 0$).
+> À droite de $x_{0}$, $f(x)$ a le signe de $m$ ; à gauche, le signe contraire.
+
+## Trouver l'expression
+Exemple : $f(1) = 5$ et $f(3) = 9$.
+- $m = \frac{9 - 5}{3 - 1} = 2$
+- $f(1) = 2 \times 1 + p = 5$, donc $p = 3$.
+- Donc $f(x) = 2x + 3$.

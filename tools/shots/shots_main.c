@@ -85,6 +85,13 @@ static void key(plus_key_t k)
     launcher_event(&ev);
 }
 
+static int course_index(char const *id)
+{
+    for(int i = 0; i < lc_course_count; i++)
+        if(!strcmp(lc_courses[i].id, id)) return i;
+    return 0;
+}
+
 static void open_game(int index)
 {
     nav_home();
@@ -178,18 +185,27 @@ int main(int argc, char **argv)
     /* Cours : l'onglet, puis deux fiches */
     settings.last_cat = CAT_COURSES;
     shot("cours");
-    lc_open_course(0);
+    lc_open_course(course_index("derivees"));
     key(PLUS_KEY_PAGE_DOWN);
     shot("cours_derivees");
     nav_home();
-    lc_open_course(2);
+    lc_open_course(course_index("pythagore_thales"));
+    key(PLUS_KEY_PAGE_DOWN);
+    shot("cours_pythagore");
+    nav_home();
+    lc_open_course(course_index("second_degre"));
+    key(PLUS_KEY_RIGHT);
+    key(PLUS_KEY_RIGHT);
+    shot("cours_second_degre");
+    nav_home();
+    lc_open_course(course_index("probabilites"));
     key(PLUS_KEY_RIGHT);
     key(PLUS_KEY_RIGHT);
     key(PLUS_KEY_RIGHT);
     key(PLUS_KEY_RIGHT);
     shot("cours_probabilites");
     nav_home();
-    lc_open_course(3);
+    lc_open_course(course_index("newton"));
     shot("cours_newton");
     nav_home();
 

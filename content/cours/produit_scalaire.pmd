@@ -1,0 +1,30 @@
+@niveau: 1re
+@ordre: 6
+@sujet: maths
+# Produit scalaire
+
+## Définitions
+> Avec les normes et l'angle : $\vec{u} \cdot \vec{v} = ||\vec{u}|| \times ||\vec{v}|| \times cos(\vec{u}, \vec{v})$
+> En repère orthonormé : $\vec{u} \cdot \vec{v} = xx' + yy'$
+- Projection : $\vec{AB} \cdot \vec{AC} = \vec{AB} \cdot \vec{AH}$ où $H$ est le projeté orthogonal de $C$ sur $(AB)$.
+- $\vec{u} \cdot \vec{u} = ||\vec{u}||^{2}$
+
+## Orthogonalité
+> $\vec{u} \perp \vec{v} \iff \vec{u} \cdot \vec{v} = 0$
+Exemple : $\vec{u}(2 ; 3)$ et $\vec{v}(-3 ; 2)$ : $-6 + 6 = 0$, ils sont orthogonaux.
+
+## Règles de calcul
+- $\vec{u} \cdot \vec{v} = \vec{v} \cdot \vec{u}$
+- $\vec{u} \cdot (\vec{v} + \vec{w}) = \vec{u} \cdot \vec{v} + \vec{u} \cdot \vec{w}$
+- $(k\vec{u}) \cdot \vec{v} = k(\vec{u} \cdot \vec{v})$
+- $||\vec{u} + \vec{v}||^{2} = ||\vec{u}||^{2} + 2\vec{u} \cdot \vec{v} + ||\vec{v}||^{2}$
+
+## Formule d'Al-Kashi
+Dans un triangle $ABC$, avec $a = BC$, $b = AC$, $c = AB$ :
+> $a^{2} = b^{2} + c^{2} - 2bc\ cos\ \widehat{A}$
+Si l'angle $\widehat{A}$ est droit, on retrouve Pythagore.
+
+## Applications
+- Calculer un angle : $cos\ \widehat{A} = \frac{\vec{AB} \cdot \vec{AC}}{AB \times AC}$
+- Montrer que deux droites sont perpendiculaires.
+- Les points $M$ tels que $\vec{MA} \cdot \vec{MB} = 0$ forment le cercle de diamètre $[AB]$.

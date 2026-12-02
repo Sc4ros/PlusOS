@@ -1,0 +1,28 @@
+@niveau: 1re
+@ordre: 11
+@sujet: physique
+# Suivi et dosages
+
+## Avancement
+L'**avancement** $x$ (en mol) décrit l'évolution d'une réaction. Un **tableau d'avancement** donne les quantités de matière à l'état initial, en cours, et à l'état final.
+- Pour $aA + bB \to cC + dD$ : à l'avancement $x$, il reste $n_{A} - ax$ de $A$ et $n_{B} - bx$ de $B$.
+> L'avancement maximal $x_{max}$ est atteint quand le **réactif limitant** est épuisé.
+Les réactifs sont en proportions **stoechiométriques** si $\frac{n_{A}}{a} = \frac{n_{B}}{b}$.
+
+## Concentration en quantité de matière
+> $C = \frac{n}{V}$ en mol/L, et $C_{m} = C \times M$.
+
+## Absorbance
+Une solution colorée absorbe une partie de la lumière. On mesure son **absorbance** $A$ avec un spectrophotomètre.
+> Loi de Beer-Lambert : $A = k \times C$ (pour des solutions assez diluées)
+- On choisit la longueur d'onde où l'absorbance est maximale.
+- La couleur perçue est la couleur **complémentaire** de celle absorbée.
+
+## Dosage par étalonnage
+On mesure l'absorbance de solutions de concentrations connues, on trace $A = f(C)$ (une droite passant par l'origine), puis on lit la concentration inconnue.
+
+## Titrage
+On fait réagir l'espèce à doser avec un **réactif titrant** de concentration connue, versé avec une burette.
+> À l'**équivalence**, les réactifs ont été introduits en proportions stoechiométriques.
+Pour $aA + bB$ : $\frac{n_{A}}{a} = \frac{C_{B}V_{E}}{b}$, où $V_{E}$ est le volume versé à l'équivalence.
+L'équivalence se repère par un changement de couleur.

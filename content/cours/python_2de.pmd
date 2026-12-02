@@ -1,0 +1,31 @@
+@niveau: 2de
+@ordre: 13
+@sujet: maths
+# Algorithmique et Python
+
+## Variables
+Une variable a un nom et une valeur. **Affectation** : x = 5 donne la valeur 5 à x.
+- Types : entier (int), flottant (float), chaîne (str), booléen (True, False), liste (list).
+- x = x + 1 augmente x de 1.
+
+## Instruction conditionnelle
+On exécute un bloc seulement si une condition est vraie :
+- if x > 0: puis le bloc **indenté**
+- elif x == 0: (sinon si)
+- else: (sinon)
+Comparaisons : == égal, != différent, <, <=, >, >=.
+
+## Boucles
+- Boucle bornée : for i in range(n): répète $n$ fois, avec i de 0 à $n - 1$.
+- range(a, b) va de a à b - 1.
+- Boucle non bornée : while condition: répète tant que la condition est vraie.
+> Dans une boucle while, il faut que la condition finisse par devenir fausse, sinon le programme ne s'arrête jamais.
+
+## Fonctions
+def f(x): puis un bloc qui se termine par return valeur.
+Exemple : une fonction qui renvoie le carré de x est « def carre(x): return x*x ».
+
+## Listes
+- L = [3, 1, 4] ; L[0] vaut 3 ; len(L) vaut 3.
+- L.append(5) ajoute 5 à la fin.
+- for x in L: parcourt les éléments.

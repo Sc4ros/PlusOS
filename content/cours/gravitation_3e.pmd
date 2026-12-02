@@ -1,0 +1,27 @@
+@niveau: 3e
+@ordre: 16
+@sujet: physique
+# Gravitation et poids
+
+## Les actions mécaniques
+Une action mécanique se modélise par une **force**, représentée par un vecteur : point d'application, direction, sens et valeur (en newtons, N).
+- Action de contact : poussée, frottement, réaction d'un support.
+- Action à distance : attraction de la Terre, force magnétique.
+
+## Interaction gravitationnelle
+> Deux objets de masses $m_{A}$ et $m_{B}$, à une distance $d$, s'attirent avec des forces de même valeur :
+> $F = G\frac{m_{A}m_{B}}{d^{2}}$ avec $G = 6,67 \times 10^{-11}$ $N \cdot m^{2}/kg^{2}$.
+C'est la gravitation qui fait tourner la Lune autour de la Terre et les planètes autour du Soleil.
+
+## Le poids
+Le poids est la force d'attraction exercée par un astre sur un objet.
+> $P = m \times g$
+- $P$ en N, $m$ en kg, $g$ en N/kg.
+- Sur Terre, $g \approx 9,8\ N/kg$ ; sur la Lune, $g \approx 1,6\ N/kg$.
+
+## Masse et poids
+- La **masse** (en kg) se mesure avec une balance et ne dépend pas du lieu.
+- Le **poids** (en N) se mesure avec un dynamomètre et dépend de l'astre.
+
+## Équilibre
+Un objet immobile posé sur une table : son poids est compensé par la réaction de la table. Les deux forces ont la même direction, la même valeur, et des sens opposés.

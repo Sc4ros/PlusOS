@@ -1,0 +1,29 @@
+@niveau: 3e
+@ordre: 7
+@sujet: maths
+# Trigonométrie
+
+## Dans le triangle rectangle
+Le triangle $ABC$ est rectangle en $A$. Pour l'angle aigu $\widehat{B}$ :
+- l'**hypoténuse** est $BC$ ;
+- le côté **opposé** à l'angle est $AC$ ;
+- le côté **adjacent** à l'angle est $AB$.
+
+## Les trois formules
+> $cos\ B = \frac{adjacent}{hypoténuse}$
+> $sin\ B = \frac{opposé}{hypoténuse}$
+> $tan\ B = \frac{opposé}{adjacent}$
+Un moyen de s'en souvenir : SOH CAH TOA.
+
+## Calculer une longueur
+Exemple : $BC = 10$ cm et $\widehat{B} = 30°$.
+$$AC = BC \times sin\ 30° = 10 \times 0,5 = 5\ cm$$
+La calculatrice doit être en **degrés**.
+
+## Calculer un angle
+On calcule le cosinus, le sinus ou la tangente, puis on utilise la touche inverse ($cos^{-1}$, $sin^{-1}$ ou $tan^{-1}$).
+Exemple : $tan\ B = \frac{3}{4}$, donc $\widehat{B} \approx 36,9°$.
+
+## Propriétés
+- $cos$ et $sin$ d'un angle aigu sont entre 0 et 1.
+> $(cos\ x)^{2} + (sin\ x)^{2} = 1$ et $tan\ x = \frac{sin\ x}{cos\ x}$

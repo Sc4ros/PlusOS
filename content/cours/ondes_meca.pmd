@@ -1,0 +1,26 @@
+@niveau: 1re
+@ordre: 16
+@sujet: physique
+# Ondes mécaniques
+
+## Définition
+Une **onde mécanique** est la propagation d'une perturbation dans un milieu matériel, **sans transport de matière** mais avec transport d'énergie.
+- Exemples : son, vague à la surface de l'eau, onde le long d'une corde, onde sismique.
+- Une onde est **transversale** si la perturbation est perpendiculaire à la propagation (corde), **longitudinale** si elle est parallèle (son, ressort).
+
+## Célérité
+> $v = \frac{d}{\Delta t}$
+$d$ est la distance parcourue par la perturbation pendant la durée $\Delta t$.
+- Le **retard** d'un point situé à la distance $d$ de la source vaut $\frac{d}{v}$.
+
+## Onde périodique
+- **Période temporelle** $T$ (en s) : durée au bout de laquelle un point retrouve le même état.
+- **Longueur d'onde** $\lambda$ (en m) : distance entre deux points dans le même état, la période spatiale.
+> $\lambda = v \times T = \frac{v}{f}$
+
+## Onde sinusoïdale
+Pour une onde sinusoïdale, la perturbation en un point varie comme un sinus. On mesure $T$ sur un enregistrement en fonction du temps, et $\lambda$ sur une photo de l'onde à un instant donné.
+
+## Exemple
+Un son de 440 Hz dans l'air ($v = 340$ m/s) :
+$$\lambda = \frac{340}{440} \approx 0,77\ m$$

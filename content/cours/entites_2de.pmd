@@ -1,0 +1,34 @@
+@niveau: 2de
+@ordre: 14
+@sujet: physique
+# Atome et tableau périodique
+
+## Le noyau
+Un noyau est noté $^{A}_{Z}X$ :
+- $Z$ : **numéro atomique**, le nombre de protons ;
+- $A$ : **nombre de masse**, le nombre de nucléons (protons + neutrons) ;
+- nombre de neutrons : $N = A - Z$.
+> Des **isotopes** ont le même $Z$ mais des $A$ différents, par exemple $^{12}_{6}C$ et $^{14}_{6}C$.
+
+## Masses et tailles
+- Masse d'un nucléon : environ $1,67 \times 10^{-27}$ kg.
+- Masse d'un électron : environ $9,1 \times 10^{-31}$ kg, près de 2000 fois moins.
+- Masse d'un atome : environ $A \times 1,67 \times 10^{-27}$ kg.
+- Charge élémentaire : $e = 1,6 \times 10^{-19}$ C.
+
+## Configuration électronique
+Les électrons se répartissent en couches et sous-couches : 1s, 2s, 2p, 3s, 3p...
+- s contient au plus 2 électrons, p au plus 6.
+- Exemple : oxygène ($Z = 8$) : $1s^{2}\ 2s^{2}\ 2p^{4}$.
+- Les **électrons de valence** sont ceux de la dernière couche occupée.
+
+## Tableau périodique
+Les éléments sont rangés par $Z$ croissant.
+- Une **ligne** (période) correspond à une couche.
+- Une **colonne** (famille) regroupe des éléments qui ont le même nombre d'électrons de valence, donc des propriétés chimiques proches.
+- Dernière colonne : les **gaz nobles**, très stables.
+
+## Ions et stabilité
+Les atomes gagnent ou perdent des électrons pour avoir la configuration du gaz noble le plus proche.
+- Sodium : $Na \to Na^{+}$ ; chlore : $Cl \to Cl^{-}$.
+- Magnésium : $Mg^{2+}$ ; oxygène : $O^{2-}$.

@@ -80,11 +80,14 @@ def courses() -> list[dict]:
         title = next((l[2:].strip() for l in text.splitlines() if l.startswith("# ")), p.stem)
         sujet = re.search(r"^@sujet:\s*(\w+)", text, re.M)
         ordre = re.search(r"^@ordre:\s*(\d+)", text, re.M)
+        niveau = re.search(r"^@niveau:\s*(\w+)", text, re.M)
         img = f"cours_{p.stem}" if (ROOT / "docs/img" / f"cours_{p.stem}.png").exists() else "cours"
         out.append({"id": p.stem, "title": title, "image": f"img/{img}.png",
                     "subject": sujet.group(1) if sujet else "maths",
+                    "level": niveau.group(1) if niveau else "1re",
                     "order": int(ordre.group(1)) if ordre else 50})
-    return sorted(out, key=lambda c: (c["subject"], c["order"]))
+    levels = ["3e", "2de", "1re", "Tle"]
+    return sorted(out, key=lambda c: (levels.index(c["level"]) if c["level"] in levels else 9, c["order"]))
 
 
 def find_g3a(dist: Path) -> Path | None:

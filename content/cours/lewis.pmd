@@ -1,0 +1,28 @@
+@niveau: 1re
+@ordre: 12
+@sujet: physique
+# Structure des molécules
+
+## Schéma de Lewis
+Il montre les **doublets liants** (liaisons entre atomes) et les **doublets non liants** (propres à un atome).
+> Règle de l'octet : en formant des liaisons, les atomes cherchent à avoir 8 électrons sur leur couche externe (2 pour l'hydrogène, règle du duet).
+- H forme 1 liaison ; O en forme 2 (et a 2 doublets non liants) ; N en forme 3 (1 doublet non liant) ; C en forme 4.
+
+## Géométrie
+Les doublets autour d'un atome se repoussent et s'écartent le plus possible.
+- $CH_{4}$ : **tétraédrique**.
+- $NH_{3}$ : **pyramidale**.
+- $H_{2}O$ : **coudée**.
+- $CO_{2}$ : **linéaire**.
+
+## Électronégativité
+L'électronégativité mesure la capacité d'un atome à attirer les électrons d'une liaison. Elle augmente vers la droite et vers le haut du tableau périodique.
+> Une liaison est **polarisée** si les deux atomes ont des électronégativités différentes : l'atome le plus électronégatif porte une charge partielle négative, l'autre une charge partielle positive.
+
+## Molécule polaire
+Une molécule est **polaire** si le centre des charges partielles positives ne coïncide pas avec celui des charges négatives.
+- $H_{2}O$ est polaire (molécule coudée).
+- $CO_{2}$ est apolaire : ses deux liaisons polarisées se compensent (molécule linéaire).
+
+## Entités et formules
+Formule brute ($C_{2}H_{6}O$), formule développée (toutes les liaisons), formule semi-développée ($CH_{3}-CH_{2}-OH$).

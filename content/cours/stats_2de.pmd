@@ -1,0 +1,29 @@
+@niveau: 2de
+@ordre: 10
+@sujet: maths
+# Statistiques
+
+## Moyenne
+> $\bar{x} = \frac{n_{1}x_{1} + n_{2}x_{2} + ... + n_{p}x_{p}}{N}$ où $N$ est l'effectif total.
+- Avec les fréquences : $\bar{x} = f_{1}x_{1} + f_{2}x_{2} + ... + f_{p}x_{p}$.
+- Si on ajoute $b$ à toutes les valeurs, la moyenne augmente de $b$ ; si on les multiplie par $a$, elle est multipliée par $a$.
+
+## Médiane et quartiles
+La série est rangée dans l'ordre croissant.
+- **Médiane** : la moitié des valeurs lui sont inférieures ou égales, l'autre moitié supérieures ou égales.
+- **Premier quartile** $Q_{1}$ : la plus petite valeur telle qu'au moins 25 % des valeurs lui soient inférieures ou égales.
+- **Troisième quartile** $Q_{3}$ : même chose avec 75 %.
+> Écart interquartile : $Q_{3} - Q_{1}$. Il contient environ la moitié centrale des valeurs.
+
+## Écart type
+L'écart type $\sigma$ mesure la dispersion des valeurs autour de la moyenne.
+> $\sigma = \sqrt{V}$ avec $V = \frac{n_{1}(x_{1} - \bar{x})^{2} + ... + n_{p}(x_{p} - \bar{x})^{2}}{N}$
+Plus $\sigma$ est grand, plus les valeurs sont dispersées.
+
+## Sur la calculatrice
+Menu Statistiques : entrer les valeurs (et les effectifs), puis le calcul à une variable donne $\bar{x}$, $\sigma$, la médiane, $Q_{1}$ et $Q_{3}$.
+
+## Évolutions
+- Taux d'évolution : $t = \frac{V_{arrivée} - V_{départ}}{V_{départ}}$
+- Coefficient multiplicateur : $1 + t$. Des évolutions successives se **multiplient**.
+- Évolution réciproque : coefficient $\frac{1}{1 + t}$.

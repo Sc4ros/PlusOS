@@ -1,0 +1,27 @@
+@niveau: 1re
+@ordre: 18
+@sujet: physique
+# Énergie électrique
+
+## Intensité et charge
+> $I = \frac{Q}{\Delta t}$ ; $I$ en A, $Q$ en coulombs (C).
+Les électrons circulent dans le sens inverse du sens conventionnel du courant.
+
+## Générateur réel
+Un générateur de tension réel (pile) a une force électromotrice $E$ et une résistance interne $r$ :
+> $U_{PN} = E - rI$
+- La tension baisse quand l'intensité débitée augmente.
+
+## Puissance et énergie
+> $P = U \times I$ et $E = P \times \Delta t$
+- Résistance : effet Joule, $P = RI^{2} = \frac{U^{2}}{R}$.
+- Générateur : puissance fournie au circuit $UI = EI - rI^{2}$, la part $rI^{2}$ est dissipée en chaleur.
+
+## Bilan et rendement
+> Rendement $= \frac{P_{utile}}{P_{reçue}}$
+Pour un générateur, le rendement vaut $\frac{UI}{EI} = \frac{U}{E}$, toujours inférieur à 1.
+
+## Exemple
+Une pile de $E = 4,5$ V et $r = 1,5\ \Omega$ débite 0,30 A.
+$$U = 4,5 - 1,5 \times 0,30 = 4,05\ V$$
+Rendement : $\frac{4,05}{4,5} = 0,90$, soit 90 %.

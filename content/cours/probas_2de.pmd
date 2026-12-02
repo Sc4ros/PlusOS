@@ -1,0 +1,27 @@
+@niveau: 2de
+@ordre: 11
+@sujet: maths
+# Probabilités (2de)
+
+## Vocabulaire
+- L'**univers** $\Omega$ : l'ensemble des issues.
+- Un **événement** : une partie de $\Omega$.
+- $A \cap B$ : $A$ **et** $B$ ; $A \cup B$ : $A$ **ou** $B$ ; $\bar{A}$ : le contraire de $A$.
+- $A$ et $B$ sont **incompatibles** si $A \cap B$ est vide.
+
+## Loi de probabilité
+On donne la probabilité $p_{i}$ de chaque issue, avec $0 \leq p_{i} \leq 1$ et $p_{1} + p_{2} + ... + p_{n} = 1$.
+> **Équiprobabilité** : $P(A) = \frac{nombre\ d'issues\ de\ A}{nombre\ total\ d'issues}$
+
+## Propriétés
+> $P(\bar{A}) = 1 - P(A)$
+> $P(A \cup B) = P(A) + P(B) - P(A \cap B)$
+Si $A$ et $B$ sont incompatibles : $P(A \cup B) = P(A) + P(B)$.
+
+## Tableaux et arbres
+- **Tableau à double entrée** : pratique pour deux critères (par exemple fille ou garçon, externe ou demi-pensionnaire).
+- **Arbre** : pour des épreuves successives ; on multiplie les probabilités le long d'un chemin, et on additionne les chemins.
+
+## Exemple
+On lance deux dés. Il y a 36 issues équiprobables.
+- « Somme égale à 7 » : (1;6), (2;5), (3;4), (4;3), (5;2), (6;1), donc $P = \frac{6}{36} = \frac{1}{6}$.

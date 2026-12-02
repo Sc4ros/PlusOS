@@ -1,0 +1,30 @@
+@niveau: 3e
+@ordre: 11
+@sujet: physique
+# Atomes, ions et molécules
+
+## L'atome
+Un atome est formé :
+- d'un **noyau**, chargé positivement, qui contient des protons (+) et des neutrons (neutres) ;
+- d'**électrons** (-) en mouvement autour du noyau.
+> Un atome est électriquement neutre : il a autant d'électrons que de protons.
+Le noyau est environ 100 000 fois plus petit que l'atome : l'atome est surtout fait de vide.
+
+## Symboles
+Chaque élément a un symbole : H (hydrogène), C (carbone), N (azote), O (oxygène), Na (sodium), Cl (chlore), Fe (fer), Cu (cuivre).
+
+## Les ions
+Un ion est un atome (ou un groupe d'atomes) qui a gagné ou perdu des électrons.
+- Ion positif (cation) : il a **perdu** des électrons, par exemple $Na^{+}$, $Cu^{2+}$.
+- Ion négatif (anion) : il a **gagné** des électrons, par exemple $Cl^{-}$, $O^{2-}$.
+
+## Les molécules
+Une molécule est un assemblage d'atomes liés entre eux.
+- Eau : $H_{2}O$ (2 atomes d'hydrogène, 1 d'oxygène)
+- Dioxyde de carbone : $CO_{2}$
+- Dioxygène : $O_{2}$ ; méthane : $CH_{4}$
+
+## Masse et ordre de grandeur
+- Taille d'un atome : environ $10^{-10}$ m.
+- Taille d'un noyau : environ $10^{-15}$ m.
+- La masse d'un atome est presque toute dans son noyau.

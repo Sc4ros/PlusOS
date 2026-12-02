@@ -1,0 +1,26 @@
+@niveau: 2de
+@ordre: 21
+@sujet: physique
+# Circuits électriques
+
+## Intensité et tension
+- L'**intensité** $I$ (en A) est un débit de charges : $I = \frac{Q}{\Delta t}$.
+- La **tension** $U_{AB}$ (en V) est une différence de potentiel : $U_{AB} = V_{A} - V_{B}$.
+
+## Lois des circuits
+> Loi des noeuds : la somme des intensités qui arrivent à un noeud est égale à la somme de celles qui en partent.
+> Loi des mailles : dans une maille, la somme des tensions comptées dans un même sens est nulle.
+
+## Loi d'Ohm
+> $U = R \times I$
+- Résistances en série : $R = R_{1} + R_{2}$.
+- La caractéristique $U = f(I)$ d'un dipôle ohmique est une droite passant par l'origine.
+
+## Autres dipôles
+- **Générateur** réel : $U = E - rI$.
+- **Diode** : ne laisse passer le courant que dans un sens.
+- **Capteurs** : thermistance (sa résistance dépend de la température), photorésistance (de la lumière). On les étalonne avec une courbe.
+
+## Puissance et énergie
+> $P = U \times I$ et $E = P \times \Delta t$
+- Effet Joule dans une résistance : $P = RI^{2}$.

@@ -17,6 +17,8 @@ struct shot {
 };
 
 #define MAX_SHOTS 64
+/* Images de référence dans golden.txt, tous tests confondus. */
+#define MAX_GOLDEN 512
 static struct shot shots[MAX_SHOTS];
 static int nshots = 0;
 
@@ -68,8 +70,8 @@ static int read_all(struct shot *out, int max)
 
 static void write_golden(void)
 {
-    static struct shot all[2 * MAX_SHOTS];
-    int count = read_all(all, MAX_SHOTS);
+    static struct shot all[MAX_GOLDEN + MAX_SHOTS];
+    int count = read_all(all, MAX_GOLDEN);
     for(int i = 0; i < nshots; i++) {
         int j = 0;
         while(j < count && strcmp(all[j].name, shots[i].name)) j++;
@@ -95,8 +97,8 @@ void golden_check(void)
         nshots = 0;
         return;
     }
-    static struct shot all[MAX_SHOTS];
-    int count = read_all(all, MAX_SHOTS);
+    static struct shot all[MAX_GOLDEN];
+    int count = read_all(all, MAX_GOLDEN);
     for(int i = 0; i < nshots; i++) {
         int j = 0;
         while(j < count && strcmp(all[j].name, shots[i].name)) j++;

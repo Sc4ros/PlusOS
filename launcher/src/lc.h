@@ -201,6 +201,7 @@ typedef struct {
     char const *id;
     char const *title;
     uint8_t icon;
+    char const *level;     /* « 3e », « 2de », « 1re » ou « Tle » */
     char const *text;      /* fiche au format .pmd */
 } lc_course_t;
 
@@ -208,7 +209,7 @@ extern lc_course_t const lc_courses[];
 extern int const lc_course_count;
 extern lc_screen_t const screen_course;
 
-#define LC_COURSES_MAX 16
+#define LC_COURSES_MAX 64
 /* Ouvre la fiche i, à la position où on l'avait laissée. */
 void lc_open_course(int i);
 /* Pourcentage lu de la fiche i (0 à 100), ou -1 si jamais ouverte. */

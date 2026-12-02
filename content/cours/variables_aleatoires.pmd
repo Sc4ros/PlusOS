@@ -1,0 +1,27 @@
+@niveau: 1re
+@ordre: 9
+@sujet: maths
+# Variables aléatoires
+
+## Définition
+Une **variable aléatoire** $X$ associe un nombre réel à chaque issue d'une expérience aléatoire.
+Exemple : à un jeu, $X$ est le gain (positif ou négatif).
+
+## Loi de probabilité
+Donner la loi de $X$, c'est donner chaque valeur $x_{i}$ et sa probabilité $P(X = x_{i})$, dans un tableau. La somme des probabilités vaut 1.
+
+## Espérance
+> $E(X) = x_{1}P(X = x_{1}) + x_{2}P(X = x_{2}) + ... + x_{n}P(X = x_{n})$
+C'est la valeur moyenne de $X$ quand on répète l'expérience un grand nombre de fois.
+- Jeu **équitable** : $E(X) = 0$.
+- $E(aX + b) = aE(X) + b$.
+
+## Variance et écart type
+> $V(X) = \sum P(X = x_{i})(x_{i} - E(X))^{2}$ et $\sigma(X) = \sqrt{V(X)}$
+- $V(aX + b) = a^{2}V(X)$.
+- L'écart type mesure la dispersion des valeurs autour de l'espérance.
+
+## Exemple
+On gagne 10 euros avec une probabilité 0,1, et on perd 2 euros sinon.
+$$E(X) = 10 \times 0,1 + (-2) \times 0,9 = -0,8$$
+En moyenne, on perd 0,80 euro par partie : le jeu est défavorable.

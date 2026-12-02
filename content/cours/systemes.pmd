@@ -1,0 +1,29 @@
+@niveau: 2de
+@ordre: 9
+@sujet: maths
+# Systèmes d'équations
+
+## Système linéaire
+Un système de deux équations à deux inconnues :
+$$ax + by = c$$
+$$a'x + b'y = c'$$
+Une solution est un couple $(x ; y)$ qui vérifie les deux équations.
+
+## Nombre de solutions
+Chaque équation est celle d'une droite.
+- Droites sécantes : **une** solution. C'est le cas si $ab' - a'b \neq 0$.
+- Droites parallèles distinctes : **aucune** solution.
+- Droites confondues : une **infinité** de solutions.
+
+## Par substitution
+On exprime une inconnue en fonction de l'autre, puis on remplace.
+Exemple : $x + y = 10$ et $2x - y = 2$.
+- $y = 10 - x$, donc $2x - (10 - x) = 2$, soit $3x = 12$ et $x = 4$.
+- Puis $y = 10 - 4 = 6$. Solution : $(4 ; 6)$.
+
+## Par combinaison
+On multiplie les équations pour que l'addition fasse disparaître une inconnue.
+Exemple précédent : en additionnant les deux équations, $3x = 12$.
+
+## Vérifier
+> On remplace toujours la solution dans les **deux** équations : $4 + 6 = 10$ et $8 - 6 = 2$.

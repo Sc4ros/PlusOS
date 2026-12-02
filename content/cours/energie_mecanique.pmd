@@ -1,0 +1,26 @@
+@niveau: 1re
+@ordre: 14
+@sujet: physique
+# Travail et énergie mécanique
+
+## Travail d'une force
+Pour une force constante $\vec{F}$ dont le point d'application se déplace de $A$ à $B$ :
+> $W_{AB}(\vec{F}) = \vec{F} \cdot \vec{AB} = F \times AB \times cos\ \alpha$
+- $W > 0$ : travail **moteur** ; $W < 0$ : travail **résistant** ; $W = 0$ si $\vec{F}$ est perpendiculaire au déplacement.
+- Travail du poids : $W(\vec{P}) = mg(z_{A} - z_{B})$, il ne dépend pas du chemin suivi.
+
+## Énergie cinétique
+> $E_{c} = \frac{1}{2}mv^{2}$ en J.
+> Théorème de l'énergie cinétique : $E_{c}(B) - E_{c}(A) = \sum W_{AB}(\vec{F})$
+
+## Énergie potentielle de pesanteur
+> $E_{pp} = mgz$, avec l'axe $z$ vers le haut.
+
+## Énergie mécanique
+> $E_{m} = E_{c} + E_{pp}$
+- Si les forces qui travaillent sont conservatives (le poids seulement), $E_{m}$ se **conserve**.
+- Avec des frottements, $E_{m}$ diminue : $\Delta E_{m} = W(\vec{f})$, et l'énergie perdue devient de l'énergie thermique.
+
+## Exemple
+Une balle lâchée de 5,0 m sans vitesse, sans frottements :
+$$v = \sqrt{2gh} = \sqrt{2 \times 9,8 \times 5,0} \approx 9,9\ m/s$$

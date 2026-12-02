@@ -1,0 +1,24 @@
+@niveau: 1re
+@ordre: 13
+@sujet: physique
+# Cohésion et solubilité
+
+## Interactions entre entités
+- **Interaction de Van der Waals** : faible, entre toutes les molécules (plus forte pour les grosses molécules).
+- **Liaison hydrogène** : entre un H lié à un atome très électronégatif (O, N) et un doublet non liant d'un autre O ou N. Plus forte que Van der Waals.
+- Dans un solide ionique, les ions de charges opposées s'attirent (interaction électrostatique).
+> Plus les interactions sont fortes, plus la température de changement d'état est élevée.
+
+## Dissolution d'un solide ionique
+Elle se fait en trois étapes : **dissociation** des ions, **solvatation** (chaque ion s'entoure de molécules de solvant), **dispersion**.
+$$NaCl(s) \to Na^{+}(aq) + Cl^{-}(aq)$$
+
+## Solubilité
+- « Qui se ressemble s'assemble » : une espèce polaire se dissout bien dans un solvant polaire (comme l'eau) ; une espèce apolaire, dans un solvant apolaire.
+- Les liaisons hydrogène avec l'eau augmentent la solubilité.
+
+## Extraction par solvant
+On fait passer une espèce d'un solvant à un autre dans lequel elle est plus soluble, avec une **ampoule à décanter**. Les deux solvants ne doivent pas être miscibles. Le liquide le plus dense est en bas.
+
+## Savons
+Une molécule de savon a une tête **hydrophile** (attirée par l'eau) et une longue queue **hydrophobe**, qui se fixe sur les graisses. Les molécules entourent la graisse et l'emportent dans l'eau.

@@ -38,6 +38,8 @@ static struct { char const *name; char const *utf8; } const symbols[] = {
     { "pm", "±" }, { "to", "→" }, { "Rightarrow", "⇒" }, { "iff", "⇔" },
     { "in", "∈" }, { "R", "ℝ" }, { "N", "ℕ" }, { "sum", "∑" }, { "int", "∫" },
     { "cdot", "·" }, { "ldots", "..." }, { "cup", "∪" }, { "cap", "∩" },
+    { "rho", "ρ" }, { "omega", "ω" }, { "varphi", "φ" }, { "phi", "φ" },
+    { "varepsilon", "ε" }, { "epsilon", "ε" }, { "perp", "⊥" }, { "parallel", "∥" }, { "subset", "⊂" },
 };
 
 /* Nombre de commandes inconnues rencontrées (pour pmd_check). */
@@ -182,6 +184,25 @@ static struct pmd_metrics command(struct cur *c, int x, int y, plus_color_t col,
             }
         }
         struct pmd_metrics m = { b.w + (arrow ? 2 : 0), b.asc + (arrow ? 4 : 3), b.desc };
+        return m;
+    }
+
+    if(!strcmp(name, "widehat") || !strcmp(name, "hat")) {
+        /* Chapeau d'un angle : un petit accent circonflexe centré au-dessus. */
+        struct cur save = *c;
+        struct pmd_metrics b = arg(c, 0, 0, col, false, small);
+        int top = y - b.asc - 2;
+        if(draw) {
+            struct cur d = save;
+            arg(&d, x, y, col, true, small);
+            int cx = x + b.w / 2;
+            plus_gfx_pixel(cx - 2, top + 1, col);
+            plus_gfx_pixel(cx - 1, top, col);
+            plus_gfx_pixel(cx, top - 1, col);
+            plus_gfx_pixel(cx + 1, top, col);
+            plus_gfx_pixel(cx + 2, top + 1, col);
+        }
+        struct pmd_metrics m = { b.w, b.asc + 4, b.desc };
         return m;
     }
 

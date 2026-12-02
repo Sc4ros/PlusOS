@@ -1,0 +1,32 @@
+@niveau: 1re
+@ordre: 5
+@sujet: maths
+# Trigonométrie
+
+## Le radian
+On mesure les angles en **radians** : $\pi$ rad correspond à 180°.
+> Degrés vers radians : multiplier par $\frac{\pi}{180}$.
+- 90° = $\frac{\pi}{2}$ ; 60° = $\frac{\pi}{3}$ ; 45° = $\frac{\pi}{4}$ ; 30° = $\frac{\pi}{6}$.
+
+## Cercle trigonométrique
+C'est le cercle de centre $O$ et de rayon 1, parcouru dans le sens inverse des aiguilles d'une montre. Au réel $x$ correspond un point $M$ du cercle.
+> $cos\ x$ est l'abscisse de $M$ et $sin\ x$ son ordonnée.
+- Tous les réels $x + 2k\pi$ ($k$ entier) donnent le même point $M$.
+
+## Valeurs remarquables
+- $cos\ 0 = 1$, $sin\ 0 = 0$
+- $cos\ \frac{\pi}{6} = \frac{\sqrt{3}}{2}$, $sin\ \frac{\pi}{6} = \frac{1}{2}$
+- $cos\ \frac{\pi}{4} = sin\ \frac{\pi}{4} = \frac{\sqrt{2}}{2}$
+- $cos\ \frac{\pi}{3} = \frac{1}{2}$, $sin\ \frac{\pi}{3} = \frac{\sqrt{3}}{2}$
+- $cos\ \frac{\pi}{2} = 0$, $sin\ \frac{\pi}{2} = 1$ ; $cos\ \pi = -1$, $sin\ \pi = 0$
+
+## Propriétés
+> $cos^{2}x + sin^{2}x = 1$ ; $-1 \leq cos\ x \leq 1$ et $-1 \leq sin\ x \leq 1$
+- $cos(-x) = cos\ x$ et $sin(-x) = -sin\ x$
+- $cos(\pi - x) = -cos\ x$ et $sin(\pi - x) = sin\ x$
+- $cos(x + \pi) = -cos\ x$ et $sin(x + \pi) = -sin\ x$
+
+## Fonctions cosinus et sinus
+- Elles sont **périodiques** de période $2\pi$.
+- Cosinus est paire, sinus est impaire.
+- Leurs courbes sont des **sinusoïdes**.

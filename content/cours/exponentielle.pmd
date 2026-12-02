@@ -1,0 +1,28 @@
+@niveau: 1re
+@ordre: 4
+@sujet: maths
+# Fonction exponentielle
+
+## Définition
+> La fonction **exponentielle** est l'unique fonction $f$ dérivable sur $\R$ telle que $f' = f$ et $f(0) = 1$.
+On la note $exp$, et $exp(x) = e^{x}$ avec $e \approx 2,718$.
+
+## Propriétés algébriques
+Pour tous réels $a$ et $b$, et $n$ entier :
+> $e^{a+b} = e^{a}e^{b}$ ; $e^{-a} = \frac{1}{e^{a}}$ ; $e^{a-b} = \frac{e^{a}}{e^{b}}$ ; $(e^{a})^{n} = e^{na}$
+- $e^{0} = 1$ et $e^{1} = e$.
+- Pour tout $x$, $e^{x} > 0$.
+
+## Étude de la fonction
+- $(e^{x})' = e^{x} > 0$ : l'exponentielle est strictement croissante sur $\R$.
+- $(e^{ax+b})' = ae^{ax+b}$.
+> $e^{a} = e^{b} \iff a = b$ et $e^{a} < e^{b} \iff a < b$
+Exemple : $e^{2x - 1} = e^{3} \iff 2x - 1 = 3 \iff x = 2$.
+
+## Suites géométriques
+Pour $a$ réel, la suite $u_{n} = e^{na}$ est géométrique de raison $e^{a}$.
+
+## Croissance et décroissance
+Pour $k > 0$ :
+- $t \to e^{kt}$ est croissante : croissance exponentielle (population, intérêts).
+- $t \to e^{-kt}$ est décroissante : décroissance (radioactivité, refroidissement).

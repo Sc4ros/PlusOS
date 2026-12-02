@@ -1,0 +1,31 @@
+@niveau: 1re
+@ordre: 10
+@sujet: physique
+# Oxydoréduction
+
+## Oxydant et réducteur
+- Un **oxydant** est une espèce capable de **capter** un ou plusieurs électrons.
+- Un **réducteur** est une espèce capable de **céder** un ou plusieurs électrons.
+> Un couple oxydant/réducteur se note Ox/Red, avec la demi-équation : $Ox + n\ e^{-} = Red$
+
+Exemples : $Cu^{2+}/Cu$ : $Cu^{2+} + 2e^{-} = Cu$ ; $Fe^{3+}/Fe^{2+}$ : $Fe^{3+} + e^{-} = Fe^{2+}$.
+
+## Réaction d'oxydoréduction
+C'est un transfert d'électrons entre le réducteur d'un couple et l'oxydant d'un autre couple.
+- **Oxydation** : perte d'électrons (le réducteur est oxydé).
+- **Réduction** : gain d'électrons (l'oxydant est réduit).
+> On combine les deux demi-équations pour que les électrons cédés soient égaux aux électrons captés : les électrons n'apparaissent pas dans l'équation finale.
+
+## Exemple
+Le fer dans une solution de sulfate de cuivre :
+- $Fe = Fe^{2+} + 2e^{-}$ (oxydation)
+- $Cu^{2+} + 2e^{-} = Cu$ (réduction)
+$$Fe + Cu^{2+} \to Fe^{2+} + Cu$$
+
+## Demi-équations en milieu acide
+Pour équilibrer : d'abord l'élément principal, puis O avec $H_{2}O$, puis H avec $H^{+}$, enfin les charges avec $e^{-}$.
+$$MnO_{4}^{-} + 8H^{+} + 5e^{-} = Mn^{2+} + 4H_{2}O$$
+
+## Oxydants et réducteurs usuels
+- Oxydants : dioxygène, ions permanganate $MnO_{4}^{-}$, eau de Javel.
+- Réducteurs : métaux (fer, zinc), ions fer II.

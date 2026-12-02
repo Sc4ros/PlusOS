@@ -92,9 +92,9 @@ static void test_categories(void)
     tap(PLUS_KEY_SETTINGS);
     CHECK_EQ(settings.last_cat, CAT_SETTINGS);
 
-    lc_app_t const *apps[32];
+    lc_app_t const *apps[LC_COURSES_MAX];
     CHECK_EQ(catalog_list(CAT_GAMES, apps, 32), 18);
-    CHECK_EQ(catalog_list(CAT_COURSES, apps, 16), lc_course_count);
+    CHECK_EQ(catalog_list(CAT_COURSES, apps, LC_COURSES_MAX), lc_course_count);
     CHECK_EQ(catalog_list(CAT_SETTINGS, apps, 16), 5);
     CHECK_EQ(catalog_list(CAT_SETTINGS, apps, 2), 2);   /* tableau trop petit */
 }

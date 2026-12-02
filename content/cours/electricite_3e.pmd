@@ -1,0 +1,29 @@
+@niveau: 3e
+@ordre: 15
+@sujet: physique
+# Électricité
+
+## Grandeurs et appareils
+- **Intensité** $I$ en ampères (A), mesurée par un ampèremètre **en série**.
+- **Tension** $U$ en volts (V), mesurée par un voltmètre **en dérivation**.
+- **Résistance** $R$ en ohms ($\Omega$), mesurée par un ohmmètre, hors circuit.
+
+## Lois des circuits
+- Circuit en série : l'intensité est la même partout ; les tensions s'additionnent.
+- Circuit en dérivation : la tension est la même aux bornes des branches ; les intensités s'additionnent.
+
+## Loi d'Ohm
+> $U = R \times I$
+Pour une résistance (dipôle ohmique), la tension est proportionnelle à l'intensité. Sa caractéristique est une droite qui passe par l'origine.
+
+## Puissance
+> $P = U \times I$
+$P$ en watts (W). La puissance nominale est indiquée sur l'appareil.
+
+## Énergie électrique
+> $E = P \times t$
+- En joules si $P$ est en W et $t$ en s.
+- En kilowattheures (kWh) si $P$ est en kW et $t$ en h : $1\ kWh = 3,6 \times 10^{6}\ J$.
+
+## Sécurité
+Un court-circuit ou une surintensité peut provoquer un incendie : le fusible ou le disjoncteur coupe alors le courant. La prise de terre protège des appareils à carcasse métallique.

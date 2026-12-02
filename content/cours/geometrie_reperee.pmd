@@ -1,0 +1,24 @@
+@niveau: 1re
+@ordre: 7
+@sujet: maths
+# Géométrie repérée
+
+## Vecteur normal
+Un vecteur $\vec{n}$ non nul est **normal** à une droite $d$ s'il est orthogonal à un vecteur directeur de $d$.
+> La droite de vecteur normal $\vec{n}(a ; b)$ a une équation $ax + by + c = 0$.
+Exemple : droite passant par $A(1 ; 2)$, de vecteur normal $\vec{n}(3 ; -1)$ : $3x - y + c = 0$ et $3 - 2 + c = 0$, donc $3x - y - 1 = 0$.
+
+## Équation de cercle
+> Le cercle de centre $\Omega(a ; b)$ et de rayon $r$ a pour équation $(x - a)^{2} + (y - b)^{2} = r^{2}$.
+Pour reconnaître un cercle dans $x^{2} + y^{2} - 4x + 6y - 3 = 0$, on fait apparaître des carrés :
+$$(x - 2)^{2} - 4 + (y + 3)^{2} - 9 - 3 = 0$$
+Donc $(x - 2)^{2} + (y + 3)^{2} = 16$ : centre $(2 ; -3)$, rayon 4.
+
+## Parabole
+La courbe de $y = ax^{2} + bx + c$ est une parabole, d'axe de symétrie la droite d'équation $x = -\frac{b}{2a}$.
+
+## Projeté orthogonal
+Le projeté orthogonal $H$ d'un point $M$ sur une droite $d$ est le point de $d$ le plus proche de $M$. La longueur $MH$ est la **distance** de $M$ à $d$.
+
+## Méthode
+Pour l'intersection d'une droite et d'un cercle, on remplace $y$ (ou $x$) dans l'équation du cercle, puis on résout une équation du second degré.

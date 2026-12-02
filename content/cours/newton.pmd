@@ -1,5 +1,7 @@
-@ordre: 4
+@niveau: Tle
+@ordre: 1
 @sujet: physique
+@lite: oui
 # Lois de Newton
 
 ## Vitesse et accélération

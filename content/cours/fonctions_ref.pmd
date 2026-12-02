@@ -1,0 +1,30 @@
+@niveau: 2de
+@ordre: 4
+@sujet: maths
+# Fonctions de référence
+
+## Fonction carré
+> $f(x) = x^{2}$, définie sur $\R$
+- Décroissante sur $]-\infty ; 0]$, croissante sur $[0 ; +\infty[$.
+- Courbe : une **parabole**, symétrique par rapport à l'axe des ordonnées.
+- $x^{2} = a$ a deux solutions $\pm\sqrt{a}$ si $a > 0$.
+
+## Fonction inverse
+> $f(x) = \frac{1}{x}$, définie sur $]-\infty ; 0[ \cup ]0 ; +\infty[$
+- Décroissante sur $]-\infty ; 0[$ et décroissante sur $]0 ; +\infty[$.
+- Courbe : une **hyperbole**, symétrique par rapport à l'origine.
+- 0 n'a pas d'image.
+
+## Fonction racine carrée
+> $f(x) = \sqrt{x}$, définie sur $[0 ; +\infty[$
+- Croissante sur $[0 ; +\infty[$.
+- Pour $0 \leq x \leq 1$ : $x^{2} \leq x \leq \sqrt{x}$.
+
+## Fonction cube
+> $f(x) = x^{3}$, définie sur $\R$
+- Croissante sur $\R$.
+- Courbe symétrique par rapport à l'origine : $(-x)^{3} = -x^{3}$.
+
+## Parité
+- $f$ est **paire** si $f(-x) = f(x)$ : courbe symétrique par rapport à l'axe des ordonnées (carré).
+- $f$ est **impaire** si $f(-x) = -f(x)$ : courbe symétrique par rapport à l'origine (inverse, cube).

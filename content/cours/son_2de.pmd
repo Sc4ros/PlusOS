@@ -1,0 +1,27 @@
+@niveau: 2de
+@ordre: 19
+@sujet: physique
+# Ondes sonores
+
+## Émission et propagation
+Un son est produit par un objet qui vibre. Il se propage de proche en proche dans un milieu matériel : c'est une **onde mécanique**. Le son ne se propage pas dans le vide.
+> Vitesse du son : environ 340 m/s dans l'air, 1500 m/s dans l'eau, 5000 m/s dans l'acier.
+
+## Signal périodique
+- **Période** $T$ : la durée d'un motif, en s.
+- **Fréquence** : $f = \frac{1}{T}$, en Hz.
+- On mesure $T$ sur un oscillogramme : pour plus de précision, on mesure plusieurs périodes et on divise.
+
+## Hauteur et timbre
+- La **hauteur** d'un son est liée à sa fréquence : plus $f$ est grande, plus le son est aigu.
+- Le **timbre** dépend de la forme du signal : il permet de distinguer deux instruments qui jouent la même note.
+- Un son pur est sinusoïdal ; un son composé est la somme de plusieurs sons purs.
+
+## Intensité et niveau sonore
+L'intensité sonore $I$ se mesure en $W/m^{2}$. Le niveau sonore $L$ se mesure en décibels (dB).
+- Seuil d'audibilité : 0 dB ; seuil de douleur : environ 120 dB.
+- Quand l'intensité est multipliée par 2, le niveau augmente de 3 dB.
+
+## Domaines
+- Audible : 20 Hz à 20 kHz.
+- Infrasons en dessous, ultrasons au-dessus (échographie, sonar).

@@ -1,0 +1,29 @@
+@niveau: 3e
+@ordre: 4
+@sujet: maths
+# Équations et inéquations
+
+## Équations du premier degré
+On isole l'inconnue en faisant la même opération des deux côtés.
+$$3x - 5 = 7 \iff 3x = 12 \iff x = 4$$
+> On vérifie toujours la solution : $3 \times 4 - 5 = 7$.
+
+## Équation produit nul
+> Un produit est nul si et seulement si l'un de ses facteurs est nul : $AB = 0 \iff A = 0$ ou $B = 0$.
+Exemple : $(x - 2)(2x + 6) = 0 \iff x = 2$ ou $x = -3$.
+
+## Équation $x^{2} = a$
+- Si $a > 0$ : deux solutions, $\sqrt{a}$ et $-\sqrt{a}$.
+- Si $a = 0$ : une solution, $0$.
+- Si $a < 0$ : aucune solution.
+
+## Inéquations
+On résout comme une équation, mais :
+> Multiplier ou diviser par un nombre **négatif** change le sens de l'inégalité.
+$$-2x + 1 < 7 \iff -2x < 6 \iff x > -3$$
+Les solutions se représentent sur une droite graduée, ou par un intervalle : $]-3 ; +\infty[$.
+
+## Mettre un problème en équation
+- Choisir l'inconnue et dire ce qu'elle représente.
+- Traduire l'énoncé par une équation.
+- Résoudre, puis répondre par une phrase, avec l'unité.

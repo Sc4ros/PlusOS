@@ -53,8 +53,9 @@
 
   var extras = document.getElementById("extras");
   data.courses.forEach(function (c) {
-    extras.appendChild(card({ title: c.title, help: "Fiche de " + c.subject + ", lisible avec les flèches.",
-      short: "Fiche de " + c.subject, image: c.image, kind: "course" }, null));
+    var subj = c.subject === "physique" ? "physique-chimie" : "maths";
+    extras.appendChild(card({ title: c.title, help: "Fiche de " + subj + " (" + c.level + "), lisible avec les flèches.",
+      short: c.level + " · " + subj, image: c.image, kind: "course" }, c.level));
   });
   data.tools.forEach(function (t) {
     extras.appendChild(card({ title: t.name.fr, help: t.help, short: t.help, image: t.image, kind: "tool" }, null));

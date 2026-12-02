@@ -1,0 +1,35 @@
+@niveau: 1re
+@ordre: 1
+@sujet: maths
+# Second degré
+
+## Forme développée et forme canonique
+Un trinôme du second degré s'écrit $f(x) = ax^{2} + bx + c$ avec $a \neq 0$.
+> Forme canonique : $f(x) = a(x - \alpha)^{2} + \beta$ avec $\alpha = -\frac{b}{2a}$ et $\beta = f(\alpha)$.
+La courbe est une **parabole** de sommet $S(\alpha ; \beta)$.
+
+## Discriminant
+> $\Delta = b^{2} - 4ac$
+- $\Delta > 0$ : deux racines $x_{1} = \frac{-b - \sqrt{\Delta}}{2a}$ et $x_{2} = \frac{-b + \sqrt{\Delta}}{2a}$.
+- $\Delta = 0$ : une racine double $x_{0} = -\frac{b}{2a}$.
+- $\Delta < 0$ : aucune racine réelle.
+
+## Factorisation
+- Si $\Delta > 0$ : $f(x) = a(x - x_{1})(x - x_{2})$.
+- Si $\Delta = 0$ : $f(x) = a(x - x_{0})^{2}$.
+- Si $\Delta < 0$ : pas de factorisation.
+> Somme et produit des racines : $x_{1} + x_{2} = -\frac{b}{a}$ et $x_{1}x_{2} = \frac{c}{a}$.
+
+## Signe du trinôme
+> $f(x)$ est du signe de $a$, sauf entre les racines (quand il y en a).
+- $\Delta < 0$ : toujours du signe de $a$.
+- $\Delta = 0$ : du signe de $a$, nul en $x_{0}$.
+
+## Variations
+- Si $a > 0$ : décroissante puis croissante, minimum $\beta$ en $\alpha$.
+- Si $a < 0$ : croissante puis décroissante, maximum $\beta$ en $\alpha$.
+
+## Exemple
+$f(x) = 2x^{2} - 3x - 2$ : $\Delta = 9 + 16 = 25$.
+$$x_{1} = \frac{3 - 5}{4} = -\frac{1}{2}\ et\ x_{2} = \frac{3 + 5}{4} = 2$$
+Donc $f(x) = 2(x + \frac{1}{2})(x - 2)$, négatif seulement entre $-\frac{1}{2}$ et 2.

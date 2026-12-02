@@ -1,0 +1,29 @@
+@niveau: 3e
+@ordre: 9
+@sujet: maths
+# Géométrie dans l'espace
+
+## Aires à connaître
+- Rectangle : $L \times l$ ; triangle : $\frac{b \times h}{2}$
+- Disque de rayon $r$ : $\pi r^{2}$ ; périmètre du cercle : $2\pi r$
+- Sphère de rayon $r$ : aire $4\pi r^{2}$
+
+## Volumes
+> Prisme droit et cylindre : $V = B \times h$
+> Pyramide et cône : $V = \frac{B \times h}{3}$
+> Boule de rayon $r$ : $V = \frac{4}{3}\pi r^{3}$
+$B$ est l'aire de la base et $h$ la hauteur.
+
+## Unités
+- $1\ m^{3} = 1000\ dm^{3}$ et $1\ dm^{3} = 1\ L$
+- $1\ cm^{3} = 1\ mL$
+- Pour les aires, on passe d'une unité à la suivante en multipliant par 100 ; pour les volumes, par 1000.
+
+## Sections
+- Section d'un pavé par un plan parallèle à une face : un rectangle.
+- Section d'un cylindre par un plan parallèle à la base : un disque de même rayon.
+- Section d'une pyramide ou d'un cône par un plan parallèle à la base : une réduction de la base.
+- Section d'une sphère par un plan : un cercle.
+
+## Repérage sur la sphère
+Sur la Terre, un point est repéré par sa **latitude** (nord ou sud de l'équateur, de 0° à 90°) et sa **longitude** (est ou ouest du méridien de Greenwich, de 0° à 180°).

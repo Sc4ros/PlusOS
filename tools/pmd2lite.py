@@ -113,15 +113,23 @@ def course(path: Path) -> tuple[str, list[str]]:
 
 def generate() -> str:
     order = []
+    levels = ["3e", "2de", "1re", "Tle"]
     for p in SRC.glob("*.pmd"):
-        m = re.search(r"^@ordre:\s*(\d+)", p.read_text(encoding="utf-8"), re.M)
-        order.append((int(m.group(1)) if m else 99, p))
+        text = p.read_text(encoding="utf-8")
+        # Seules les fiches « @lite: oui » vont dans PlusOS Lite : un script
+        # Python de la calculatrice est limité à 300 lignes.
+        if not re.search(r"^@lite:\s*oui", text, re.M):
+            continue
+        m = re.search(r"^@ordre:\s*(\d+)", text, re.M)
+        lv = re.search(r"^@niveau:\s*(\w+)", text, re.M)
+        rank = levels.index(lv.group(1)) if lv and lv.group(1) in levels else 2
+        order.append((rank, int(m.group(1)) if m else 99, p))
     out = [
         "# PlusOS Lite : fiches de cours (produit par tools/pmd2lite.py).",
         "# Ne pas modifier : modifier content/cours/*.pmd puis relancer le script.",
         "FICHES = [",
     ]
-    for _, p in sorted(order):
+    for _, _, p in sorted(order):
         title, lines = course(p)
         out.append("  ('" + title + "', [")
         for line in lines:

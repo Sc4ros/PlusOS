@@ -1,0 +1,30 @@
+@niveau: 3e
+@ordre: 3
+@sujet: maths
+# Calcul littéral
+
+## Développer
+Développer, c'est transformer un produit en somme.
+- Distributivité simple : $k(a + b) = ka + kb$
+- Double distributivité : $(a + b)(c + d) = ac + ad + bc + bd$
+
+Exemple : $(2x + 3)(x - 4) = 2x^{2} - 8x + 3x - 12 = 2x^{2} - 5x - 12$
+
+## Identités remarquables
+> $(a + b)^{2} = a^{2} + 2ab + b^{2}$
+> $(a - b)^{2} = a^{2} - 2ab + b^{2}$
+> $(a + b)(a - b) = a^{2} - b^{2}$
+
+Exemple : $(3x - 1)^{2} = 9x^{2} - 6x + 1$
+
+## Factoriser
+Factoriser, c'est transformer une somme en produit.
+- Facteur commun : $5x^{2} + 10x = 5x(x + 2)$
+- Avec une identité : $x^{2} - 9 = (x - 3)(x + 3)$
+- $4x^{2} + 4x + 1 = (2x + 1)^{2}$
+
+## Réduire et substituer
+- Réduire : regrouper les termes semblables, $3x + 2 - x + 5 = 2x + 7$.
+- Substituer : remplacer la lettre par une valeur. Pour $x = -2$ : $x^{2} - 3x = 4 + 6 = 10$.
+
+> Pour prouver que deux expressions sont égales pour tout $x$, on développe et on réduit les deux. Un seul exemple ne suffit pas, mais un contre-exemple suffit à prouver qu'elles sont différentes.

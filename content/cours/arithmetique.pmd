@@ -1,0 +1,29 @@
+@niveau: 3e
+@ordre: 2
+@sujet: maths
+# Arithmétique
+
+## Multiples et diviseurs
+$a$ est un **multiple** de $b$ (et $b$ un **diviseur** de $a$) s'il existe un entier $k$ tel que $a = kb$.
+- Divisible par 2 : le dernier chiffre est pair.
+- Par 3 : la somme des chiffres est divisible par 3.
+- Par 5 : le dernier chiffre est 0 ou 5.
+- Par 9 : la somme des chiffres est divisible par 9.
+- Par 10 : le dernier chiffre est 0.
+
+## Division euclidienne
+> Pour deux entiers $a$ et $b > 0$ : $a = bq + r$ avec $0 \leq r < b$.
+$q$ est le quotient, $r$ le reste. Exemple : $47 = 6 \times 7 + 5$.
+
+## Nombres premiers
+Un nombre **premier** a exactement deux diviseurs : 1 et lui-même.
+- Les premiers : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29...
+- 1 n'est pas premier.
+
+> Tout entier supérieur à 1 se décompose de façon unique en produit de facteurs premiers.
+$$360 = 2^{3} \times 3^{2} \times 5$$
+
+## Fractions irréductibles
+Pour simplifier $\frac{a}{b}$, on décompose $a$ et $b$ en facteurs premiers et on enlève les facteurs communs.
+$$\frac{84}{90} = \frac{2 \times 2 \times 3 \times 7}{2 \times 3 \times 3 \times 5} = \frac{14}{15}$$
+Une fraction est **irréductible** quand le numérateur et le dénominateur n'ont plus de diviseur commun autre que 1.

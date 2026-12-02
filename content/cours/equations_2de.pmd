@@ -1,0 +1,29 @@
+@niveau: 2de
+@ordre: 3
+@sujet: maths
+# Équations, inéquations et signes
+
+## Équations
+- Premier degré : on isole $x$. $5x + 2 = 3x - 6 \iff 2x = -8 \iff x = -4$.
+- Produit nul : $(x - 1)(3x + 2) = 0 \iff x = 1$ ou $x = -\frac{2}{3}$.
+- Quotient nul : $\frac{A}{B} = 0 \iff A = 0$ et $B \neq 0$.
+> Pour une équation de degré 2, on se ramène à $\ldots = 0$, puis on **factorise** pour utiliser le produit nul.
+Exemple : $x^{2} = 4x \iff x(x - 4) = 0 \iff x = 0$ ou $x = 4$.
+
+## Inéquations
+> Multiplier ou diviser par un nombre négatif change le sens de l'inégalité.
+$$-3x + 6 \geq 0 \iff -3x \geq -6 \iff x \leq 2$$
+L'ensemble des solutions est un intervalle : $]-\infty ; 2]$.
+
+## Signe de $ax + b$
+$ax + b$ s'annule en $x = -\frac{b}{a}$.
+> $ax + b$ est du signe de $a$ à droite de $-\frac{b}{a}$, et du signe contraire à gauche.
+
+## Tableau de signes
+Pour le signe d'un produit ou d'un quotient, on fait une ligne par facteur, puis on applique la règle des signes.
+Exemple : $(x - 2)(x + 1)$ est positif sur $]-\infty ; -1]$ et sur $[2 ; +\infty[$, négatif sur $[-1 ; 2]$.
+- Dans un quotient, la valeur interdite est marquée d'une double barre.
+
+## Résolution graphique
+- Les solutions de $f(x) = k$ : abscisses des points de la courbe à la hauteur $k$.
+- Les solutions de $f(x) < g(x)$ : abscisses où la courbe de $f$ est en dessous de celle de $g$.

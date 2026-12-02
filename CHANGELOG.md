@@ -22,8 +22,11 @@ Graph Math+.**
   Raquettes, Envol, Sudoku, Mémoire, Orbite, Caisses, Solitaire.
 
 ### Cours
-- Fiches de maths et de physique au format `.pmd`, avec un moteur de
-  formules (fractions, racines, puissances, sommes, intégrales, matrices).
+- 58 fiches de maths et de physique-chimie, de la 3e à la 1re (et une de
+  Terminale), rangées par niveau ; le niveau est affiché sur chaque tuile.
+- Format `.pmd` avec un moteur de formules (fractions, racines, puissances,
+  vecteurs, angles, sommes, intégrales).
+- La progression de lecture est liée à chaque fiche, pas à sa place.
 
 ### Outils
 - Chronomètre, minuteur, convertisseur d'unités, gestionnaire de fichiers.

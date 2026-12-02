@@ -1,5 +1,7 @@
-@ordre: 1
+@niveau: 1re
+@ordre: 3
 @sujet: maths
+@lite: oui
 # Dérivées
 
 ## Nombre dérivé
@@ -14,8 +16,6 @@ La fonction $f$ est **dérivable** en $a$ si le taux d'accroissement $\frac{f(a+
 - $(\frac{1}{x})' = -\frac{1}{x^{2}}$ pour $x \neq 0$
 - $(\sqrt{x})' = \frac{1}{2\sqrt{x}}$ pour $x > 0$
 - $(e^{x})' = e^{x}$
-- $(ln\ x)' = \frac{1}{x}$ pour $x > 0$
-- $(cos\ x)' = -sin\ x$ et $(sin\ x)' = cos\ x$
 
 ## Opérations
 Pour $u$ et $v$ deux fonctions dérivables :

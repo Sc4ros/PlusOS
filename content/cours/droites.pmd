@@ -1,0 +1,27 @@
+@niveau: 2de
+@ordre: 8
+@sujet: maths
+# Repérage et droites
+
+## Dans un repère
+Avec $A(x_{A} ; y_{A})$ et $B(x_{B} ; y_{B})$ :
+> Milieu de $[AB]$ : $(\frac{x_{A} + x_{B}}{2} ; \frac{y_{A} + y_{B}}{2})$
+> Distance (repère orthonormé) : $AB = \sqrt{(x_{B} - x_{A})^{2} + (y_{B} - y_{A})^{2}}$
+
+## Équation réduite
+Une droite non parallèle à l'axe des ordonnées a une équation $y = mx + p$.
+- $m$ : coefficient directeur, $m = \frac{y_{B} - y_{A}}{x_{B} - x_{A}}$
+- $p$ : ordonnée à l'origine.
+- Une droite parallèle à l'axe des ordonnées a une équation $x = c$.
+
+## Équation cartésienne
+> Toute droite a une équation $ax + by + c = 0$, avec $(a ; b) \neq (0 ; 0)$.
+Le vecteur $\vec{u}(-b ; a)$ est un **vecteur directeur** de la droite.
+
+## Positions relatives
+- Deux droites $y = mx + p$ et $y = m'x + p'$ sont **parallèles** si $m = m'$.
+- Sinon elles sont sécantes : on trouve le point d'intersection en résolvant le système des deux équations.
+
+## Point sur une droite
+Un point est sur la droite si ses coordonnées vérifient l'équation.
+Exemple : $C(2 ; 7)$ est sur $y = 3x + 1$ car $3 \times 2 + 1 = 7$.

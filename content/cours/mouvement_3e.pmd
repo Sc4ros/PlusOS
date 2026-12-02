@@ -1,0 +1,28 @@
+@niveau: 3e
+@ordre: 13
+@sujet: physique
+# Mouvement et vitesse
+
+## Décrire un mouvement
+Un mouvement se décrit toujours **par rapport à un référentiel** : un passager assis est immobile par rapport au train, mais en mouvement par rapport au quai.
+- **Trajectoire** : la ligne suivie (droite, cercle, courbe).
+- **Vitesse** : uniforme (constante), accélérée ou ralentie.
+
+## Vitesse moyenne
+> $v = \frac{d}{t}$
+- $d$ : distance en m (ou km) ; $t$ : durée en s (ou h) ; $v$ en m/s (ou km/h).
+- On en déduit $d = v \times t$ et $t = \frac{d}{v}$.
+
+## Conversions
+> $1\ m/s = 3,6\ km/h$
+Exemple : $90\ km/h = \frac{90}{3,6} = 25\ m/s$.
+
+## Chronophotographie
+Sur une chronophotographie, les positions sont prises à intervalles de temps égaux.
+- Points également espacés sur une droite : mouvement rectiligne uniforme.
+- Points de plus en plus espacés : mouvement accéléré.
+- Points de plus en plus serrés : mouvement ralenti.
+
+## Sécurité routière
+- Distance d'arrêt = distance de réaction + distance de freinage.
+- La distance de freinage est proportionnelle au **carré** de la vitesse : à vitesse double, elle est multipliée par 4.

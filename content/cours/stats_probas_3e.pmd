@@ -1,0 +1,30 @@
+@niveau: 3e
+@ordre: 10
+@sujet: maths
+# Statistiques et probabilités
+
+## Indicateurs
+- **Moyenne** : somme des valeurs divisée par l'effectif total.
+- Moyenne pondérée : $\frac{n_{1}x_{1} + n_{2}x_{2} + ... }{n_{1} + n_{2} + ...}$
+- **Médiane** : la valeur qui partage la série rangée dans l'ordre en deux groupes de même effectif.
+- **Étendue** : plus grande valeur moins plus petite valeur.
+
+## Exemple
+Notes : 8, 10, 12, 12, 15, 17.
+- Moyenne : $\frac{74}{6} \approx 12,3$
+- Médiane : entre la 3e et la 4e valeur, soit 12.
+- Étendue : $17 - 8 = 9$
+
+## Fréquences
+La fréquence d'une valeur est $\frac{effectif\ de\ la\ valeur}{effectif\ total}$. Elle est entre 0 et 1, et on peut l'écrire en pourcentage.
+
+## Probabilités
+Dans une expérience aléatoire où toutes les issues ont la même chance :
+> $P(A) = \frac{nombre\ d'issues\ favorables}{nombre\ d'issues\ possibles}$
+- Une probabilité est entre 0 (impossible) et 1 (certain).
+- $P(non\ A) = 1 - P(A)$
+- La somme des probabilités de toutes les issues vaut 1.
+
+## Deux épreuves
+Pour deux épreuves à la suite, on utilise un **arbre** ou un **tableau**. La probabilité d'un chemin est le produit des probabilités sur ses branches.
+> Quand on répète l'expérience un grand nombre de fois, la fréquence d'un événement se rapproche de sa probabilité.

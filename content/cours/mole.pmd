@@ -1,0 +1,26 @@
+@niveau: 2de
+@ordre: 15
+@sujet: physique
+# Quantité de matière
+
+## La mole
+On compte les entités chimiques par paquets : une **mole** contient $N_{A}$ entités.
+> Constante d'Avogadro : $N_{A} = 6,02 \times 10^{23}\ mol^{-1}$
+> $n = \frac{N}{N_{A}}$
+$n$ en mol, $N$ le nombre d'entités.
+
+## Masse molaire
+La masse molaire $M$ est la masse d'une mole, en g/mol.
+- Atomes : on la lit dans le tableau périodique, par exemple $M(C) = 12,0$ g/mol, $M(O) = 16,0$ g/mol.
+- Molécule : on additionne, $M(CO_{2}) = 12,0 + 2 \times 16,0 = 44,0$ g/mol.
+
+> $n = \frac{m}{M}$
+Exemple : 9,0 g d'eau, avec $M(H_{2}O) = 18$ g/mol, font $n = 0,50$ mol.
+
+## Masse volumique
+> $\rho = \frac{m}{V}$
+- En g/mL ou kg/L. Eau : $\rho = 1,0$ g/mL.
+- Pour un liquide : $m = \rho \times V$, puis $n = \frac{m}{M}$.
+
+## Densité
+$d = \frac{\rho}{\rho_{eau}}$, sans unité. Un liquide de densité inférieure à 1 flotte sur l'eau (s'il ne s'y mélange pas).

@@ -1,0 +1,27 @@
+@niveau: 2de
+@ordre: 17
+@sujet: physique
+# Transformations de la matière
+
+## Transformation physique
+L'espèce chimique ne change pas, seul son état change : fusion, solidification, vaporisation, liquéfaction, sublimation, condensation.
+- Changement d'état d'un corps pur : la température reste constante.
+> Énergie de changement d'état : $Q = m \times L$, avec $L$ l'énergie massique en J/kg.
+- Fusion, vaporisation, sublimation : le système **reçoit** de l'énergie (endothermique).
+
+## Transformation chimique
+Des espèces disparaissent (réactifs), d'autres apparaissent (produits).
+> L'équation doit être **ajustée** : conservation des éléments et des charges.
+$$2H_{2} + O_{2} \to 2H_{2}O$$
+- Le **réactif limitant** est celui qui est entièrement consommé en premier.
+- Dans les proportions stoechiométriques, tous les réactifs sont consommés.
+- Une réaction peut libérer de l'énergie (exothermique) ou en absorber.
+
+## Synthèse
+On peut fabriquer au laboratoire une espèce chimique qui existe dans la nature (par exemple un arôme). On l'identifie ensuite par chromatographie sur couche mince ou par sa température de fusion.
+
+## Transformation nucléaire
+Le **noyau** change : un élément devient un autre.
+- Conservation du nombre de masse $A$ et du numéro atomique $Z$.
+- Fission (gros noyau qui se casse), fusion (petits noyaux qui s'assemblent, comme dans le Soleil).
+> Les transformations nucléaires libèrent beaucoup plus d'énergie que les transformations chimiques.

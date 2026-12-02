@@ -13,7 +13,7 @@
 #define TEXT_W (PLUS_SAFE_W - 26)
 
 #define SAVE_ID "COURS"
-#define SAVE_VERSION 1
+#define SAVE_VERSION 2
 
 static struct pmd_doc doc;
 static int current = -1;
@@ -21,32 +21,62 @@ static int scroll, target;
 static bool toc_open;
 static plus_ui_list_t toc;
 
-/* Progression : position (pixels) et pourcentage lu, par fiche. */
+/* Progression : position (pixels) et pourcentage lu, par fiche. Dans la
+   sauvegarde, chaque fiche est repérée par une empreinte de son identifiant :
+   ajouter ou retirer des fiches ne mélange pas les progressions. */
 static struct { uint16_t pos; int8_t percent; } progress[LC_COURSES_MAX];
+
+#define ENTRY 5
+
+static uint16_t progress_key(int i)
+{
+    uint32_t h = 2166136261u;                     /* FNV-1a */
+    for(char const *c = lc_courses[i].id; *c; c++) h = (h ^ (uint8_t)*c) * 16777619u;
+    return (uint16_t)((h ^ (h >> 16)) | 1);       /* jamais 0 (entrée vide) */
+}
+
+static int course_count(void)
+{
+    return lc_course_count < LC_COURSES_MAX ? lc_course_count : LC_COURSES_MAX;
+}
 
 static void load_progress(void)
 {
-    uint8_t b[LC_COURSES_MAX * 3];
+    static uint8_t b[LC_COURSES_MAX * ENTRY];
     uint16_t version = 0;
     for(int i = 0; i < LC_COURSES_MAX; i++) { progress[i].pos = 0; progress[i].percent = -1; }
     long n = plus_save_get(SAVE_ID, b, sizeof b, &version);
-    if(n == (long)sizeof b && version == SAVE_VERSION)
-        for(int i = 0; i < LC_COURSES_MAX; i++) {
-            progress[i].pos = (uint16_t)(b[3 * i] | b[3 * i + 1] << 8);
-            progress[i].percent = (int8_t)b[3 * i + 2];
-            if(progress[i].percent > 100) progress[i].percent = -1;
-        }
+    if(n < ENTRY || version != SAVE_VERSION) return;
+    for(long e = 0; e + ENTRY <= n; e += ENTRY) {
+        uint16_t key = (uint16_t)(b[e] | b[e + 1] << 8);
+        if(!key) continue;
+        for(int i = 0; i < course_count(); i++)
+            if(progress_key(i) == key) {
+                progress[i].pos = (uint16_t)(b[e + 2] | b[e + 3] << 8);
+                progress[i].percent = (int8_t)b[e + 4];
+                if(progress[i].percent > 100) progress[i].percent = -1;
+                break;
+            }
+    }
 }
 
 static void store_progress(void)
 {
-    uint8_t b[LC_COURSES_MAX * 3];
-    for(int i = 0; i < LC_COURSES_MAX; i++) {
-        b[3 * i] = (uint8_t)progress[i].pos;
-        b[3 * i + 1] = (uint8_t)(progress[i].pos >> 8);
-        b[3 * i + 2] = (uint8_t)progress[i].percent;
+    static uint8_t b[LC_COURSES_MAX * ENTRY];
+    int k = 0;
+    for(int i = 0; i < course_count(); i++) {
+        if(progress[i].percent < 0) continue;          /* fiche jamais ouverte */
+        uint16_t key = progress_key(i);
+        uint8_t *e = &b[k * ENTRY];
+        e[0] = (uint8_t)key;
+        e[1] = (uint8_t)(key >> 8);
+        e[2] = (uint8_t)progress[i].pos;
+        e[3] = (uint8_t)(progress[i].pos >> 8);
+        e[4] = (uint8_t)progress[i].percent;
+        k++;
     }
-    if(!plus_save_put(SAVE_ID, SAVE_VERSION, b, sizeof b) || plus_save_commit() != PLUS_SAVE_OK)
+    if(!k) return;
+    if(!plus_save_put(SAVE_ID, SAVE_VERSION, b, (size_t)(k * ENTRY)) || plus_save_commit() != PLUS_SAVE_OK)
         plus_log("Progression des cours non sauvegardée");
 }
 
@@ -221,31 +251,58 @@ lc_screen_t const screen_course = {
 
 /* --- Tuiles de l'onglet Cours --- */
 
-#define OPEN(n) static void open_##n(void) { lc_open_course(n); }
-#define VALUE(n) static char const *value_##n(void) { return course_value(n); }
 
 static char const *course_value(int i)
 {
-    static char buf[24];
+    static char buf[32];
     int p = lc_course_progress(i);
-    if(p < 0) return PLUS_TR("Nouveau", "New");
-    if(p >= 100) return PLUS_TR("Terminé", "Done");
-    snprintf(buf, sizeof buf, PLUS_TR("Lu à %d %%", "%d %% read"), p);
+    char const *lv = lc_courses[i].level;
+    if(p < 0) snprintf(buf, sizeof buf, "%s · %s", lv, PLUS_TR("Nouveau", "New"));
+    else if(p >= 100) snprintf(buf, sizeof buf, "%s · %s", lv, PLUS_TR("Terminé", "Done"));
+    else snprintf(buf, sizeof buf, PLUS_TR("%s · Lu à %d %%", "%s · %d %% read"), lv, p);
     return buf;
 }
 
+/* Une fonction par fiche : les tuiles n'ont pas de paramètre. */
+#define OPEN(n) static void open_##n(void) { lc_open_course(n); }
+#define VALUE(n) static char const *value_##n(void) { return course_value(n); }
+
 OPEN(0) OPEN(1) OPEN(2) OPEN(3) OPEN(4) OPEN(5) OPEN(6) OPEN(7)
 OPEN(8) OPEN(9) OPEN(10) OPEN(11) OPEN(12) OPEN(13) OPEN(14) OPEN(15)
+OPEN(16) OPEN(17) OPEN(18) OPEN(19) OPEN(20) OPEN(21) OPEN(22) OPEN(23)
+OPEN(24) OPEN(25) OPEN(26) OPEN(27) OPEN(28) OPEN(29) OPEN(30) OPEN(31)
+OPEN(32) OPEN(33) OPEN(34) OPEN(35) OPEN(36) OPEN(37) OPEN(38) OPEN(39)
+OPEN(40) OPEN(41) OPEN(42) OPEN(43) OPEN(44) OPEN(45) OPEN(46) OPEN(47)
+OPEN(48) OPEN(49) OPEN(50) OPEN(51) OPEN(52) OPEN(53) OPEN(54) OPEN(55)
+OPEN(56) OPEN(57) OPEN(58) OPEN(59) OPEN(60) OPEN(61) OPEN(62) OPEN(63)
 VALUE(0) VALUE(1) VALUE(2) VALUE(3) VALUE(4) VALUE(5) VALUE(6) VALUE(7)
 VALUE(8) VALUE(9) VALUE(10) VALUE(11) VALUE(12) VALUE(13) VALUE(14) VALUE(15)
+VALUE(16) VALUE(17) VALUE(18) VALUE(19) VALUE(20) VALUE(21) VALUE(22) VALUE(23)
+VALUE(24) VALUE(25) VALUE(26) VALUE(27) VALUE(28) VALUE(29) VALUE(30) VALUE(31)
+VALUE(32) VALUE(33) VALUE(34) VALUE(35) VALUE(36) VALUE(37) VALUE(38) VALUE(39)
+VALUE(40) VALUE(41) VALUE(42) VALUE(43) VALUE(44) VALUE(45) VALUE(46) VALUE(47)
+VALUE(48) VALUE(49) VALUE(50) VALUE(51) VALUE(52) VALUE(53) VALUE(54) VALUE(55)
+VALUE(56) VALUE(57) VALUE(58) VALUE(59) VALUE(60) VALUE(61) VALUE(62) VALUE(63)
 
 static void (*const opens[LC_COURSES_MAX])(void) = {
     open_0, open_1, open_2, open_3, open_4, open_5, open_6, open_7,
     open_8, open_9, open_10, open_11, open_12, open_13, open_14, open_15,
+    open_16, open_17, open_18, open_19, open_20, open_21, open_22, open_23,
+    open_24, open_25, open_26, open_27, open_28, open_29, open_30, open_31,
+    open_32, open_33, open_34, open_35, open_36, open_37, open_38, open_39,
+    open_40, open_41, open_42, open_43, open_44, open_45, open_46, open_47,
+    open_48, open_49, open_50, open_51, open_52, open_53, open_54, open_55,
+    open_56, open_57, open_58, open_59, open_60, open_61, open_62, open_63,
 };
 static char const *(*const values[LC_COURSES_MAX])(void) = {
     value_0, value_1, value_2, value_3, value_4, value_5, value_6, value_7,
     value_8, value_9, value_10, value_11, value_12, value_13, value_14, value_15,
+    value_16, value_17, value_18, value_19, value_20, value_21, value_22, value_23,
+    value_24, value_25, value_26, value_27, value_28, value_29, value_30, value_31,
+    value_32, value_33, value_34, value_35, value_36, value_37, value_38, value_39,
+    value_40, value_41, value_42, value_43, value_44, value_45, value_46, value_47,
+    value_48, value_49, value_50, value_51, value_52, value_53, value_54, value_55,
+    value_56, value_57, value_58, value_59, value_60, value_61, value_62, value_63,
 };
 
 int courses_list(lc_app_t const **out, int max)

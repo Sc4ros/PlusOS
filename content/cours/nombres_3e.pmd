@@ -1,0 +1,33 @@
+@niveau: 3e
+@ordre: 1
+@sujet: maths
+# Nombres et calculs
+
+## Fractions
+- Additionner : on met au même dénominateur, $\frac{1}{3} + \frac{1}{4} = \frac{4}{12} + \frac{3}{12} = \frac{7}{12}$
+- Multiplier : $\frac{a}{b} \times \frac{c}{d} = \frac{ac}{bd}$
+- Diviser, c'est multiplier par l'inverse : $\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \times \frac{d}{c}$
+
+> On simplifie toujours le résultat : $\frac{12}{18} = \frac{2}{3}$
+
+## Puissances
+Pour $n$ entier positif, $a^{n} = a \times a \times ... \times a$ ($n$ facteurs) et $a^{-n} = \frac{1}{a^{n}}$, avec $a^{0} = 1$.
+> $a^{m} \times a^{n} = a^{m+n}$
+> $\frac{a^{m}}{a^{n}} = a^{m-n}$ et $(a^{m})^{n} = a^{mn}$
+
+## Puissances de 10
+- $10^{3} = 1000$ et $10^{-3} = 0,001$
+- Préfixes : kilo $10^{3}$, méga $10^{6}$, giga $10^{9}$, milli $10^{-3}$, micro $10^{-6}$, nano $10^{-9}$
+
+> **Écriture scientifique** : $a \times 10^{n}$ avec $1 \leq a < 10$ et $n$ entier.
+Exemple : $45\ 000 = 4,5 \times 10^{4}$ et $0,0072 = 7,2 \times 10^{-3}$.
+
+## Racine carrée
+Pour $a \geq 0$, $\sqrt{a}$ est le nombre positif dont le carré vaut $a$.
+- $\sqrt{49} = 7$ et $(\sqrt{a})^{2} = a$
+- $\sqrt{ab} = \sqrt{a} \times \sqrt{b}$
+- Attention : $\sqrt{a + b} \neq \sqrt{a} + \sqrt{b}$
+
+## Priorités
+Dans l'ordre : parenthèses, puissances, multiplications et divisions, puis additions et soustractions, de gauche à droite.
+$$2 + 3 \times 4^{2} = 2 + 3 \times 16 = 50$$

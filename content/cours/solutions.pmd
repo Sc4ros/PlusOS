@@ -1,0 +1,27 @@
+@niveau: 2de
+@ordre: 16
+@sujet: physique
+# Solutions et concentrations
+
+## Vocabulaire
+Une **solution** est obtenue en dissolvant un **soluté** (solide, liquide ou gaz) dans un **solvant**. Si le solvant est l'eau, la solution est **aqueuse**.
+- Une solution est **saturée** quand on ne peut plus dissoudre de soluté.
+
+## Concentration en masse
+> $C_{m} = \frac{m_{soluté}}{V_{solution}}$ en g/L.
+Exemple : 5,0 g de sel dans 250 mL d'eau : $C_{m} = \frac{5,0}{0,250} = 20$ g/L.
+
+## Dissolution
+Pour préparer une solution de concentration donnée :
+- peser la masse de soluté ;
+- l'introduire dans une **fiole jaugée** ;
+- ajouter de l'eau, agiter, puis compléter jusqu'au trait de jauge.
+
+## Dilution
+On ajoute du solvant : la masse de soluté ne change pas.
+> $C_{mère} \times V_{mère} = C_{fille} \times V_{fille}$
+Facteur de dilution : $F = \frac{C_{mère}}{C_{fille}} = \frac{V_{fille}}{V_{mère}}$.
+On prélève la solution mère avec une **pipette jaugée**, puis on complète dans une fiole jaugée.
+
+## Dosage par étalonnage
+On prépare des solutions de concentrations connues (une **gamme**), et on compare une grandeur (couleur, masse volumique...) avec celle de la solution inconnue.

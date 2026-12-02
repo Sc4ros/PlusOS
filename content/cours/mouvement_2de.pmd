@@ -1,0 +1,28 @@
+@niveau: 2de
+@ordre: 18
+@sujet: physique
+# Mouvement et forces
+
+## Décrire un mouvement
+On choisit un **système** (souvent modélisé par un point) et un **référentiel**.
+- Mouvement rectiligne, circulaire ou curviligne.
+- Uniforme, accéléré ou ralenti.
+
+## Vecteur vitesse
+Entre deux positions $M_{i}$ et $M_{i+1}$ séparées de la durée $\Delta t$ :
+> $\vec{v_{i}} = \frac{\vec{M_{i}M_{i+1}}}{\Delta t}$
+- Direction : celle du déplacement ; norme en m/s.
+- Le vecteur variation de vitesse $\Delta\vec{v} = \vec{v_{i+1}} - \vec{v_{i}}$ indique comment la vitesse change.
+
+## Forces
+Une force se représente par un vecteur (en N).
+- Poids : $\vec{P} = m\vec{g}$, vertical, vers le bas, $g = 9,81$ N/kg.
+- Réaction d'un support, tension d'un fil, frottements.
+> Principe des actions réciproques : si $A$ exerce sur $B$ une force $\vec{F}_{A/B}$, alors $\vec{F}_{B/A} = -\vec{F}_{A/B}$.
+
+## Principe d'inertie
+> Si les forces qui s'exercent sur un système se compensent ($\sum\vec{F} = \vec{0}$), alors il est immobile ou en mouvement rectiligne uniforme, et inversement.
+Si le système n'est pas en mouvement rectiligne uniforme, les forces ne se compensent pas.
+
+## Force et vitesse
+Si la somme des forces n'est pas nulle, la vitesse varie dans la direction et le sens de cette somme. Plus la masse est grande, plus la variation est faible.

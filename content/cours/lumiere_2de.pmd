@@ -1,0 +1,28 @@
+@niveau: 2de
+@ordre: 20
+@sujet: physique
+# Lumière : réfraction et lentilles
+
+## Propagation
+Dans un milieu homogène, la lumière se propage en ligne droite.
+> Dans le vide : $c = 3,00 \times 10^{8}$ m/s. Dans un milieu d'indice $n$ : $v = \frac{c}{n}$.
+
+## Réfraction
+Quand la lumière change de milieu, elle est déviée. Les angles se mesurent par rapport à la **normale**.
+> Loi de Snell-Descartes : $n_{1}\ sin\ i_{1} = n_{2}\ sin\ i_{2}$
+- Indices : air 1,00 ; eau 1,33 ; verre environ 1,5.
+- Réflexion : angle de réflexion = angle d'incidence.
+
+## Dispersion
+L'indice d'un milieu dépend de la couleur : un prisme sépare les couleurs de la lumière blanche.
+- Lumière blanche : spectre **continu**.
+- Lampe à gaz : spectre de **raies**, propre à chaque élément.
+- Longueurs d'onde du visible : de 400 nm (violet) à 800 nm (rouge).
+
+## Lentilles minces convergentes
+- Le **foyer** image $F'$ est à la distance focale $f'$ du centre $O$.
+- Un rayon qui passe par $O$ n'est pas dévié ; un rayon parallèle à l'axe ressort en passant par $F'$.
+> Grandissement $= \frac{\bar{A'B'}}{\bar{AB}} = \frac{\bar{OA'}}{\bar{OA}}$
+
+## L'oeil
+Le cristallin joue le rôle d'une lentille convergente, la rétine celui de l'écran. L'oeil accommode en changeant la distance focale du cristallin.

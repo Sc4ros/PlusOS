@@ -5,8 +5,10 @@
     python tools/pmd2c.py --check   # vérifie qu'il est à jour (CI, tests)
 
 En-tête facultatif d'une fiche (lignes retirées du texte) :
-    @ordre: 1          position dans l'onglet Cours
+    @niveau: 2de       3e, 2de, 1re ou Tle (les fiches sont rangées par niveau)
+    @ordre: 1          position dans le niveau
     @sujet: maths      maths ou physique (choisit l'icône)
+    @lite: oui         la fiche va aussi dans PlusOS Lite (voir pmd2lite.py)
 La première ligne « # Titre » donne le titre.
 """
 import sys
@@ -16,7 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "content" / "cours"
 OUT = ROOT / "launcher" / "src" / "courses_data.c"
 ICONS = {"maths": "ICON_COURSE_MATH", "physique": "ICON_COURSE_PHYS"}
-MAX_COURSES = 16
+MAX_COURSES = 64
+LEVELS = ["3e", "2de", "1re", "Tle"]
 
 
 def c_string(text: str) -> str:
@@ -29,7 +32,7 @@ def c_string(text: str) -> str:
 
 
 def parse(path: Path) -> dict:
-    meta = {"ordre": "99", "sujet": "maths"}
+    meta = {"ordre": "99", "sujet": "maths", "niveau": "1re"}
     body = []
     raw = path.read_text(encoding="utf-8").replace("\r\n", "\n")
     for line in raw.split("\n"):
@@ -43,13 +46,16 @@ def parse(path: Path) -> dict:
     sujet = meta["sujet"].lower()
     if sujet not in ICONS:
         raise SystemExit(f"{path.name} : sujet inconnu « {sujet} »")
+    level = meta["niveau"]
+    if level not in LEVELS:
+        raise SystemExit(f"{path.name} : niveau inconnu « {level} » ({', '.join(LEVELS)})")
     return {"id": path.stem, "order": int(meta["ordre"]), "title": title,
-            "subject": sujet, "text": text}
+            "subject": sujet, "level": level, "text": text}
 
 
 def generate() -> str:
     courses = sorted((parse(p) for p in SRC.glob("*.pmd")),
-                     key=lambda c: (c["order"], c["id"]))
+                     key=lambda c: (LEVELS.index(c["level"]), c["order"], c["id"]))
     if len(courses) > MAX_COURSES:
         raise SystemExit(f"Trop de fiches ({len(courses)} > {MAX_COURSES})")
     parts = [
@@ -61,7 +67,7 @@ def generate() -> str:
     ]
     for c in courses:
         parts.append("    {")
-        parts.append(f'        "{c["id"]}", "{c["title"]}", {ICONS[c["subject"]]},')
+        parts.append(f'        "{c["id"]}", "{c["title"]}", {ICONS[c["subject"]]}, "{c["level"]}",')
         parts.append(c_string(c["text"]))
         parts.append("    },")
     parts += [

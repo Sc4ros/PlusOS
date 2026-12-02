@@ -1,0 +1,29 @@
+@niveau: 2de
+@ordre: 7
+@sujet: maths
+# Vecteurs
+
+## Définition
+Le vecteur $\vec{AB}$ est associé à la translation qui envoie $A$ sur $B$. Il a une direction, un sens et une norme (longueur) $AB$.
+> $\vec{AB} = \vec{CD} \iff ABDC$ est un parallélogramme (éventuellement aplati).
+
+## Somme de vecteurs
+> Relation de Chasles : $\vec{AB} + \vec{BC} = \vec{AC}$
+- Règle du parallélogramme : $\vec{AB} + \vec{AD} = \vec{AC}$ si $ABCD$ est un parallélogramme.
+- $\vec{AB} + \vec{BA} = \vec{0}$, donc $\vec{BA} = -\vec{AB}$.
+- $I$ milieu de $[AB] \iff \vec{AI} = \vec{IB}$.
+
+## Produit par un réel
+$k\vec{u}$ a la même direction que $\vec{u}$, le même sens si $k > 0$, le sens contraire si $k < 0$, et une norme multipliée par $|k|$.
+
+## Coordonnées
+Dans un repère, avec $A(x_{A} ; y_{A})$ et $B(x_{B} ; y_{B})$ :
+> $\vec{AB}(x_{B} - x_{A} ; y_{B} - y_{A})$
+- Somme : on additionne les coordonnées ; $k\vec{u}(kx ; ky)$.
+- Norme dans un repère orthonormé : $||\vec{u}|| = \sqrt{x^{2} + y^{2}}$.
+
+## Colinéarité
+$\vec{u}(x ; y)$ et $\vec{v}(x' ; y')$ sont **colinéaires** s'il existe $k$ tel que $\vec{v} = k\vec{u}$.
+> Déterminant : $\vec{u}$ et $\vec{v}$ colinéaires $\iff xy' - x'y = 0$
+- $(AB) \parallel (CD) \iff \vec{AB}$ et $\vec{CD}$ colinéaires.
+- $A$, $B$, $C$ alignés $\iff \vec{AB}$ et $\vec{AC}$ colinéaires.

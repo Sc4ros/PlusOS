@@ -1,0 +1,29 @@
+@niveau: 1re
+@ordre: 17
+@sujet: physique
+# Lentilles et couleurs
+
+## Lentille mince convergente
+- Centre optique $O$, foyer objet $F$, foyer image $F'$, distance focale $f' = \bar{OF'}$.
+- Vergence : $V = \frac{1}{f'}$ en dioptries, avec $f'$ en m.
+
+## Relations de conjugaison
+> $\frac{1}{\bar{OA'}} - \frac{1}{\bar{OA}} = \frac{1}{\bar{OF'}}$
+> Grandissement : $\frac{\bar{A'B'}}{\bar{AB}} = \frac{\bar{OA'}}{\bar{OA}}$
+Les distances sont **algébriques** : on les compte positivement dans le sens de la lumière.
+- Si le grandissement est négatif, l'image est renversée.
+
+## Construire une image
+- Le rayon qui passe par $O$ n'est pas dévié.
+- Le rayon parallèle à l'axe ressort en passant par $F'$.
+- Le rayon qui passe par $F$ ressort parallèle à l'axe.
+Un objet placé entre $F$ et $O$ donne une image virtuelle, droite et agrandie : c'est la **loupe**.
+
+## Couleurs
+> **Synthèse additive** (lumières) : rouge + vert + bleu = blanc ; rouge + vert = jaune.
+> **Synthèse soustractive** (filtres, peintures) : cyan + magenta + jaune = noir.
+- Un objet éclairé en lumière blanche **diffuse** sa couleur et absorbe les autres.
+- Un filtre transmet sa couleur et absorbe sa couleur complémentaire.
+
+## Couleurs complémentaires
+Rouge et cyan, vert et magenta, bleu et jaune : réunies en lumière, elles donnent du blanc.

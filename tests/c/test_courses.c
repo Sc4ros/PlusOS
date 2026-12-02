@@ -46,7 +46,7 @@ static void test_check_reports_problems(void)
     CHECK(strstr(err, "ligne 1") != NULL);
     CHECK(pmd_check("ok\n$\\inconnu{x}$\n", err, sizeof err) > 0);
     CHECK(strstr(err, "inconnu") != NULL);
-    CHECK(pmd_check("Un cœur\n", err, sizeof err) > 0);   /* œ absent de la police */
+    CHECK(pmd_check("Un niño\n", err, sizeof err) > 0);   /* ñ absent de la police */
 }
 
 static void test_all_courses_valid(void)
@@ -117,9 +117,9 @@ static void test_reader_and_progress(void)
 {
     start_launcher();
     key(PLUS_KEY_TAB_NEXT);                   /* Cours */
-    lc_app_t const *apps[16];
-    CHECK_EQ(catalog_list(CAT_COURSES, apps, 16), lc_course_count);
-    CHECK(!strcmp(apps[0]->value(), "Nouveau"));
+    lc_app_t const *apps[LC_COURSES_MAX];
+    CHECK_EQ(catalog_list(CAT_COURSES, apps, LC_COURSES_MAX), lc_course_count);
+    CHECK(!strcmp(apps[0]->value(), "3e · Nouveau"));   /* les fiches de 3e d'abord */
     key(PLUS_KEY_OK);
     CHECK(nav_top() == &screen_course);
 
@@ -152,7 +152,7 @@ static void test_reader_and_progress(void)
     frames(30);
     key(PLUS_KEY_BACK);
     CHECK_EQ(lc_course_progress(0), 100);
-    CHECK(!strcmp(apps[0]->value(), "Terminé"));
+    CHECK(!strcmp(apps[0]->value(), "3e · Terminé"));
 }
 
 static void test_transitions(void)
@@ -187,12 +187,28 @@ static void shot(char const *name)
     golden_take(name);
 }
 
+static int course_index(char const *id)
+{
+    for(int i = 0; i < lc_course_count; i++)
+        if(!strcmp(lc_courses[i].id, id)) return i;
+    return -1;
+}
+
 static void test_render_courses(void)
 {
     start_launcher();
     key(PLUS_KEY_TAB_NEXT);
     shot("course_tab");
-    for(int i = 0; i < lc_course_count; i++) {
+    /* Quelques fiches représentatives (toutes sont vérifiées par
+       all_courses_valid) : une par niveau, et les formules variées. */
+    static char const *const ids[] = {
+        "derivees", "suites", "probabilites", "newton", "pythagore_thales", "trigo_3e",
+        "second_degre", "vecteurs", "mole",
+    };
+    for(size_t k = 0; k < sizeof ids / sizeof *ids; k++) {
+        int i = course_index(ids[k]);
+        CHECK(i >= 0);
+        if(i < 0) continue;
         lc_open_course(i);
         char name[32];
         snprintf(name, sizeof name, "course_%s", lc_courses[i].id);
@@ -203,7 +219,7 @@ static void test_render_courses(void)
         shot(name);
         nav_home();
     }
-    lc_open_course(2);
+    lc_open_course(course_index("probabilites"));
     key(PLUS_KEY_OK);
     shot("course_toc");
     nav_home();

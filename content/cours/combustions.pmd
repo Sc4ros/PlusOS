@@ -1,0 +1,27 @@
+@niveau: 1re
+@ordre: 19
+@sujet: physique
+# Combustions et énergie chimique
+
+## Combustion complète
+Un combustible réagit avec le dioxygène (le comburant). Pour un hydrocarbure ou un alcool, la combustion complète donne du dioxyde de carbone et de l'eau.
+$$CH_{4} + 2O_{2} \to CO_{2} + 2H_{2}O$$
+$$C_{2}H_{6}O + 3O_{2} \to 2CO_{2} + 3H_{2}O$$
+> Une combustion **incomplète** (manque de dioxygène) produit du monoxyde de carbone CO, un gaz mortel, et des suies.
+
+## Énergie libérée
+Une combustion est **exothermique** : elle libère de l'énergie.
+> $E = n \times E_{comb}$ où $E_{comb}$ est l'énergie molaire de combustion, en J/mol.
+- Pouvoir calorifique : énergie libérée par kilogramme de combustible.
+
+## Énergie de liaison
+Rompre une liaison demande de l'énergie ; en former une en libère.
+> Énergie de réaction $\approx$ énergie des liaisons rompues - énergie des liaisons formées.
+Si le résultat est négatif, la réaction libère de l'énergie.
+
+## Combustibles et environnement
+- Combustibles fossiles : pétrole, gaz naturel, charbon. Leur combustion rejette du $CO_{2}$, un gaz à effet de serre.
+- Biocombustibles : bois, bioéthanol. Ils libèrent du $CO_{2}$ qui a été capté récemment par les plantes.
+
+## Sécurité
+Pour un feu : combustible, comburant et source d'énergie (le triangle du feu). Supprimer l'un des trois éteint le feu.

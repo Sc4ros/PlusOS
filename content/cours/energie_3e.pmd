@@ -1,0 +1,29 @@
+@niveau: 3e
+@ordre: 14
+@sujet: physique
+# Énergie
+
+## Formes d'énergie
+L'énergie se mesure en **joules** (J). Elle existe sous plusieurs formes : cinétique (mouvement), potentielle (position), thermique, chimique, électrique, lumineuse, nucléaire.
+
+## Énergie cinétique
+> $E_{c} = \frac{1}{2}mv^{2}$
+- $m$ en kg, $v$ en m/s, $E_{c}$ en J.
+- À vitesse double, l'énergie cinétique est multipliée par 4.
+
+## Énergie de position
+Un objet de masse $m$ à une hauteur $h$ a une énergie de position :
+> $E_{p} = mgh$ avec $g \approx 9,8\ N/kg$ sur Terre.
+
+## Conservation et conversion
+- L'énergie ne se crée pas et ne disparaît pas : elle se **convertit** d'une forme à une autre.
+- Pendant une chute sans frottements, $E_{p}$ se convertit en $E_{c}$ ; l'énergie mécanique $E_{m} = E_{c} + E_{p}$ reste constante.
+- Avec des frottements, une partie devient de l'énergie thermique.
+
+## Chaîne énergétique et rendement
+Une chaîne énergétique montre le réservoir, les convertisseurs et les transferts.
+> Rendement $= \frac{énergie\ utile}{énergie\ reçue}$, toujours inférieur à 1.
+
+## Sources d'énergie
+- **Renouvelables** : soleil, vent, eau, biomasse, géothermie.
+- **Non renouvelables** : pétrole, charbon, gaz, uranium.

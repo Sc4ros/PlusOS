@@ -10,7 +10,7 @@
 #define COLS 4
 #define ROWS 3
 #define PER_PAGE (COLS * ROWS)
-#define MAX_APPS 32
+#define MAX_APPS 64
 
 #define TAB_Y (PLUS_UI_BAR_H + 2)
 #define TAB_H 15

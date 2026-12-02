@@ -1,0 +1,26 @@
+@niveau: 2de
+@ordre: 5
+@sujet: maths
+# Variations et extremums
+
+## Fonction croissante, décroissante
+Sur un intervalle $I$ :
+> $f$ est **croissante** si pour tous $a < b$ de $I$, $f(a) \leq f(b)$.
+> $f$ est **décroissante** si pour tous $a < b$ de $I$, $f(a) \geq f(b)$.
+Une fonction croissante conserve l'ordre ; une fonction décroissante l'inverse.
+
+## Tableau de variations
+On le dresse à partir de la courbe ou d'une étude : une flèche qui monte pour croissante, qui descend pour décroissante, avec les valeurs aux bornes.
+
+## Maximum et minimum
+- $M$ est le **maximum** de $f$ sur $I$ si $f(x) \leq M$ pour tout $x$ de $I$, et si $M$ est atteint.
+- $m$ est le **minimum** si $f(x) \geq m$ pour tout $x$ de $I$, et si $m$ est atteint.
+- On les lit en haut et en bas des flèches du tableau.
+
+## Exemple
+$f(x) = (x - 1)^{2} + 3$ sur $\R$.
+- $(x - 1)^{2} \geq 0$, donc $f(x) \geq 3$, et $f(1) = 3$.
+- Donc 3 est le minimum de $f$, atteint en $x = 1$.
+
+## Avec la calculatrice
+Menu graphique : tracer la courbe, puis lire les extremums. Le tableau de valeurs aide à trouver les bornes, mais une lecture graphique reste une **conjecture** à justifier.
